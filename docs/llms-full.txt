@@ -1,0 +1,1760 @@
+# Hackly 2.0.0 — the documentation
+
+Source: https://hackly.web.ap.it/
+
+# The API: everything the panel does, over HTTP
+
+URL: https://hackly.web.ap.it/docs/api/
+
+The Hackly REST API: personal access tokens and their abilities, the resources of /api/v1 (targets, repositories, scans, findings, penetration tests, compliance, posture, digest, scanner health), the CI gate, and the OpenAPI reference.
+
+Tokens
+
+Personal access tokens live on Profile & security → API tokens; each user sees only their own. A token is shown once and stored hashed. Send it as a bearer token:
+
+Terminal
+curl -H "Authorization: Bearer hk_…" -H "Accept: application/json" https://hackly.acme.dev/api/v1/me
+
+AbilityCan
+readRead everything: assets, scans, findings, reports, compliance, the digest, the CI gate
+writeRead, and change: create and verify targets, register repositories, start and cancel scans, triage and share findings, run penetration tests
+* (full)All of it, and manage the user’s own tokens
+
+From the shell: php artisan hackly:token you@acme.dev --ability=read --name=ci.
+
+Resources
+
+PathWhat
+/me, /profiles, /scanner-health, /digestYou, the scan profiles, the state of the scanners, the weekly snapshot
+/targetsCreate, verify, check, pause, link repositories, scan
+/repositories, /github-credentialsRegister, refresh, link targets, scan; tokens, validated
+/scans, /repo-scansRead, cancel, run again, reports as pdf or markdown
+/findingsFilter, read as Markdown or as an AI prompt, triage one or many, share
+/penetration-testsCreate, authorize, check, run
+/posture, /compliance, /reports/postureThe grade and the packs, by subject, and their reports
+/gates/ciPass or fail, for a pipeline
+
+The interactive reference is the API reference, from the same OpenAPI document a running Hackly serves at /api/docs and /api/openapi.yaml.
+
+The CI gate
+
+GET /api/v1/gates/ci answers one question for a pipeline: are there open findings at or above a severity? It fails when there are, and — with require_scan=1 — when Hackly has never completed a scan.
+
+ParameterDefault
+thresholdhighhigh, medium or low
+include_acknowledgedfalseCount acknowledged findings as blocking too
+require_scanfalseFail when no scan has ever completed
+failfalseAnswer 422 instead of 200 when the gate fails
+
+GitHub Actions
+# .github/workflows/deploy.yml — after the deploy, scan, and stop the pipeline on open highs
+- name: Hackly gate
+ run: |
+ curl -fsS -H "Authorization: Bearer ${{ secrets.HACKLY_TOKEN }}" \
+ "https://hackly.acme.dev/api/v1/gates/ci?threshold=high&require_scan=1&fail=1"
+
+The answer says why: pass, a reason, counts by severity, and up to 25 blocking findings with their subject.
+
+A whole flow
+
+Terminal
+# a target, its token, and a scan once DNS is published
+curl -X POST …/api/v1/targets -d '{"value": "shop.acme.dev"}'
+curl -X POST …/api/v1/targets/{id}/verification # → data.verification: {"host", "value": "hackly-verify=…", "scanner_ip"}
+curl -X POST …/api/v1/targets/{id}/verification/check
+curl -X POST …/api/v1/targets/{id}/scans -d '{"profile": "standard", "include_repositories": true}'
+
+# later: what is open and high
+curl "…/api/v1/findings?status=open&severity=high"
+
+---
+
+# Every command, from the shell
+
+URL: https://hackly.web.ap.it/docs/commands/
+
+The Artisan commands of Hackly: hackly:user, hackly:scan, hackly:repo-scan, hackly:token, hackly:check-binaries, hackly:digest, hackly:update-databases, hackly:cleanup-outputs, hackly:dispatch-due, app:update, and the worker and scheduler.
+
+CommandPurpose
+hackly:user {email}Create a user, or change the password of one. --name=, --password=, --generate (print a random one, once), --reset-2fa
+hackly:scan {target}Scan a verified target, by domain or UUID. --profile=quick|standard|deep, --include-repos, --repo-profile=
+hackly:repo-scan {repository}Scan a repository, by owner/name or UUID. --profile=, --include-targets, --target-profile=deep
+hackly:token {email}Issue a personal API token, shown once. --ability=full|write|read, --name=
+hackly:check-binariesWhich scanners the current user can run; fails while one is missing
+hackly:digestSend the weekly digest now; --dry-run prints it
+hackly:update-databasesRefresh Nuclei templates, the Trivy database and Semgrep rules; --only=nuclei,trivy,semgrep. Daily at 03:30
+hackly:cleanup-outputsDelete raw scanner output older than --days=14. Hourly
+hackly:dispatch-dueDispatch scan tasks left pending — after a worker was down. --limit=20
+app:update …status, check, apply [--force], channel stable|beta, auto on|off. See Updates
+queue:workRuns the scans. Keep one running
+schedule:run / schedule:workThe digest, cleanup, the scanners’ databases and the updates
+
+Examples
+
+Terminal
+# a new server: a user, a token for CI, the scanners checked as the worker
+php artisan hackly:user ops@acme.dev --name="Ops" --generate
+php artisan hackly:token ops@acme.dev --name=ci --ability=read
+sudo -u www-data php artisan hackly:check-binaries
+
+# after a deploy: scan the domain and its code
+php artisan hackly:scan acme.dev --profile=standard --include-repos
+
+# a quiet Sunday
+php artisan hackly:digest --dry-run
+
+Scans start only when asked — from here, the panel or the API. There is no recurring scan schedule.
+
+---
+
+# Hackly compared with Aikido, Detectify and the rest
+
+URL: https://hackly.web.ap.it/docs/compared/
+
+An honest fit comparison of Hackly with Aikido, Detectify, Snyk, Semgrep, GitHub Advanced Security, SonarQube and DefectDojo: what each is for, where it is ahead, and where a small self-hosted scanner still fits.
+
+Read against the public pages of Aikido and Detectify in October 2026. Modules and plan limits change: those pages say what a subscription includes today.
+
+Aikido
+
+Aikido is a commercial application-security platform. One product covers SAST across major languages, dependency scanning with reachability, secrets, malware and license risk in open source, infrastructure as code, containers, cloud posture, dynamic testing including authenticated DAST, API discovery and fuzzing, attack-surface monitoring, AI pentesting, autofix pull requests and runtime protection. There is a free tier; local scanning and on-prem deployment exist on higher plans. By default it is hosted: it clones repositories into short-lived environments, scans them, and discards the clone.
+
+Where Aikido is ahead: languages a PHP ruleset and a set of Laravel checks do not cover; a pull request with a proposed fix (Hackly copies a finding as a prompt and leaves the repository as it was); cloud accounts, Kubernetes, containers and runtime traffic, which Hackly does not see; authenticated DAST and API fuzzing as products (a Hackly penetration test submits one declared account, once); reporting inside CI on every pull request (Hackly runs when someone starts a scan, with a CI gate on the results).
+
+Noise handling is smaller in Hackly on purpose: findings deduplicated across tools, some unreachable PHP dependencies marked, placeholder secrets dropped. A heuristic for Laravel apps, not a general false-positive engine. Part of Aikido’s surface testing is Nuclei-based; Hackly runs Nuclei too, with nmap, ZAP, Nikto and WPScan. The engines are not the difference — what is wrapped around them is, and whose machine the job runs on.
+
+Where Hackly fits: when the findings must stay on a server you administer and the apps are Laravel. MIT license; findings, GitHub tokens and raw output stay on your disk; you pay with the host, the binaries and a worker. Every domain scan waits for a DNS record that proves control — the reason the tool exists, and a limitation when the asset is a tenant you do not control.
+
+Detectify
+
+Detectify is a hosted attack-surface and application-testing platform: Surface Monitoring maps domains, subdomains, addresses, technologies and ports and tests what it finds; Application Scanning is authenticated DAST with crawling and payload fuzzing; API Scanning covers REST and GraphQL; Internal Scanning reaches systems off the internet; PCI ASV scanning is an approved-scanning-vendor test. Its payloads come from its own research and a community of ethical hackers.
+
+Where Detectify is ahead: the public internet, watched continuously, with payloads written by people who hunt bugs. Hackly’s subdomain discovery is a wordlist, Certificate Transparency and takeover fingerprints; nothing watches for a hostname that appears tomorrow, and nothing fuzzes an API the way a dedicated engine does.
+
+Where Hackly fits: the repository half — Semgrep, Trivy, Gitleaks, Composer audit and the Laravel checks are not in that product — and a self-hosted history. Hackly’s PCI DSS pack is evidence, not an ASV scan: when a bank asks for an ASV, use an ASV. The two can sit side by side: Detectify on the public surface you want watched daily, Hackly on the code and on the hosts where you can prove DNS and want the raw output on your own disk. Intruder and Probely sit in the same hosted-external neighbourhood.
+
+The rest of the neighbourhood
+
+ToolWhat it is forAhead of HacklyWhere Hackly still fits
+AikidoHosted platform from code through cloud to runtimeMany languages, autofix pull requests, cloud and containers, authenticated DAST, API fuzzing, CIYour own server, a hard DNS gate, a Laravel and PHP stack you can read
+DetectifyHosted continuous attack surface, authenticated DAST, API fuzzing, PCI ASVAsset discovery, payload research, subdomain takeover, testing that keeps runningRepository scanning, a self-hosted history, scans that cannot start without DNS proof
+SnykDeveloper security: dependencies, SAST, containers, IaC, licenses, fix pull requestsRemediation across ecosystems, in a workflow developers already live inPorts, TLS, mail and ZAP against a host you verified
+SemgrepSAST, secrets and supply chain, with custom rules and pull-request commentsThe rules, the assistant, and languages other than PHPSemgrep is one task inside a scan that also runs ZAP, Nuclei and Composer
+GitHub Advanced SecurityCodeQL, Dependabot, secret scanning and push protection, on the pull requestThe merge gate, with no extra serverThe deployed host. Using both is coherent: GitHub on the merge, Hackly on the domain
+SonarQubeQuality gate and security hotspots; a self-hosted edition existsBlocking a build, code quality, broader language supportAnything about the running site: ports, mail, TLS, Nuclei, ZAP
+DefectDojoOpen-source system of record for findings from many scannersTracking a pentest programme over years: engagements, SLAs, client reportsThe scan itself. Triage here is four states and a note — enough for one team, thin for a consultancy
+
+What this page will not pretend
+
+ Hackly orchestrates nmap, Nuclei, ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks, Checkov and Composer. Those projects own the detection. Hackly owns the queue, the history, triage that survives the next scan, the link between a domain and a repository, and the DNS gate.
+
+ A one-off Nuclei run does not need this application installed.
+
+ A human penetration test, a GRC suite, a WAF and a cloud-posture product remain separate purchases. The compliance score is none of those.
+
+ SAST here is PHP-shaped: Semgrep starts from p/php, and Checkpoint and the Laravel checks assume a Laravel tree. Other stacks are second-class, and saying otherwise would be advertising.
+
+---
+
+# Compliance: evidence from scans you already ran
+
+URL: https://hackly.web.ap.it/docs/compliance/
+
+Compliance in Hackly: the posture score and how it is computed, twelve framework packs (DORA, SOC 2, NIS2, ISO 27001, PCI DSS, GDPR, NIST CSF 2.0, OWASP Top 10, CIS v8, HIPAA, Cyber Essentials, Essential Eight), scopes, reports and the API.
+
+The posture score
+
+It starts at 100, and loses points for what is open:
+
+ForPointsAt most
+each open High finding−15−60
+each acknowledged High−5−20
+each open Medium−5−25
+each open Low−1−10
+each target not verified−5−15
+a workspace with assets and no completed scan in 30 days−10
+
+90 and above is an A, 75 a B, 60 a C, 40 a D, below that an F. The method is printed on the page and in every report, so nobody has to take the letter on trust.
+
+The packs
+
+DORA, SOC 2, NIS2, ISO/IEC 27001, PCI DSS, GDPR, NIST CSF 2.0, OWASP Top 10, CIS Controls v8, HIPAA, Cyber Essentials and the Essential Eight. Each maps the controls Hackly can observe — TLS, mail authentication, exposed services, vulnerable dependencies, secrets in code, debug exposure… — to the findings that bear on them. Every control is one of:
+
+StatusMeaning
+MetA scan covered it, and nothing open or acknowledged bears on it
+PartialOnly Low findings are unresolved against it
+GapA High or Medium finding is unresolved against it
+Not assessedHackly could look, but no completed scan has covered it yet
+Out of scopeA control Hackly cannot observe — policies, people, vendors, access reviews. Never counted as a pass
+
+A pack’s score counts met as one and partial as half, over the controls that were assessed.
+
+ The PCI DSS pack is not an ASV scan, and a bank that asks for an ASV will not accept it. Use an approved scanning vendor when that is the requirement. See Compared with other tools.
+
+Scope
+
+All is the whole workspace. Every other line of the scope select is one subject:
+
+ a target with no repository, shown as its domain;
+
+ a repository with no target, shown as owner/repo;
+
+ a linked pair, shown as shop.acme.dev + acme/shop, with the findings of both.
+
+The grade, the framework cards and the downloads follow the line you pick.
+
+Reports
+
+Posture PDF and Markdown for the grade and its evidence; each framework card has its own PDF and Markdown, control by control. The Markdown is meant to be pasted into a ticket, a wiki or an auditor’s spreadsheet.
+
+From the API
+
+HTTP
+GET /api/v1/posture?subject=pair:{targetUuid}:{repositoryUuid}
+GET /api/v1/compliance # every framework, scored
+GET /api/v1/compliance/iso-27001?subject=target:{uuid}
+GET /api/v1/compliance/iso-27001/report/pdf
+GET /api/v1/reports/posture/markdown
+
+Framework ids: dora, soc2, nis2, iso-27001, pci-dss, gdpr, nist-csf, owasp-top-10, cis-v8, hipaa, cyber-essentials, essential-eight. subject is omitted for everything, or target:{uuid}, repository:{uuid}, pair:{targetUuid}:{repositoryUuid}; an unknown subject, or a pair that is not linked, is a 404.
+
+---
+
+# Configuration: every setting, in .env
+
+URL: https://hackly.web.ap.it/docs/configuration/
+
+Hackly configuration reference: safety (allowlist, private targets, egress IP), rate limits and quiet hours, scanner paths and timeouts, repository scanning, penetration tests, the digest, the scanners’ databases, and updates.
+
+Application
+
+.env
+APP_URL=https://hackly.acme.dev
+APP_TIMEZONE=Europe/Rome # the digest and the nightly jobs follow it
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+SANCTUM_TOKEN_PREFIX=hk_ # the prefix of API tokens
+DB_QUEUE_RETRY_AFTER=1020 # longer than HACKLY_JOB_TIMEOUT
+HACKLY_JOB_TIMEOUT=960 # longer than the slowest scanner (ZAP ~900s)
+
+Safety
+
+.env
+HACKLY_ALLOWLIST_ONLY=false
+HACKLY_ALLOWLIST=acme.dev,shop.acme.dev
+HACKLY_ALLOW_PRIVATE_TARGETS=true # false in production
+# HACKLY_EGRESS_IP=203.0.113.10 # the scanner IP shown to operators, when it cannot be detected
+
+Rate limits and quiet hours
+
+.env
+HACKLY_PER_TARGET_PER_MINUTE=2
+HACKLY_GLOBAL_CONCURRENT=5
+HACKLY_JITTER_SECONDS=5
+HACKLY_TASK_SPACING_SECONDS=10
+HACKLY_DEEP_COOLDOWN_HOURS=24
+HACKLY_QUIET_HOURS_ENABLED=false
+HACKLY_QUIET_HOURS_START=0
+HACKLY_QUIET_HOURS_END=6
+HACKLY_QUIET_HOURS_TZ=UTC
+
+Scanner paths
+
+.env
+HACKLY_DIG=dig
+HACKLY_WHOIS=whois
+HACKLY_NMAP=nmap
+HACKLY_NUCLEI=nuclei
+HACKLY_ZAP=zap.sh # macOS: found in /Applications/ZAP.app by itself
+HACKLY_NIKTO=nikto
+HACKLY_WPSCAN=wpscan
+HACKLY_GIT=git
+HACKLY_COMPOSER=composer
+HACKLY_SEMGREP=semgrep
+HACKLY_TRIVY=trivy
+HACKLY_GITLEAKS=gitleaks
+HACKLY_CHECKOV=checkov
+# HACKLY_BINARY_SEARCH_DIRS=/home/hackly/.local/bin,/opt/tools/bin
+
+Scanner behaviour
+
+ScannerSettings
+nmapHACKLY_NMAP_TOP_PORTS (50), HACKLY_NMAP_TIMING (T3), HACKLY_NMAP_DELAY_MS (100), HACKLY_NMAP_TIMEOUT (840)
+SubdomainsHACKLY_SUBDOMAIN_TIMEOUT, HACKLY_CT_LOGS_ENABLED
+Mail and TLSHACKLY_MAIL_SECURITY_TIMEOUT, HACKLY_MAIL_CHECK_MTA_STS, HACKLY_SPF_MAX_LOOKUPS, HACKLY_TLS_TIMEOUT
+Origin and fingerprintHACKLY_ORIGIN_EXPOSURE_TIMEOUT, HACKLY_TECH_FINGERPRINT_TIMEOUT
+Path discoveryHACKLY_PATH_TIMEOUT, HACKLY_PATH_RATE_LIMIT, HACKLY_PATH_MAX_PATHS, HACKLY_PATH_TAGS
+NucleiHACKLY_NUCLEI_RATE_LIMIT, HACKLY_NUCLEI_CONCURRENCY, HACKLY_NUCLEI_TIMEOUT, HACKLY_NUCLEI_TAGS, HACKLY_NUCLEI_TEMPLATES, HACKLY_NUCLEI_HOME
+OWASP ZAPHACKLY_ZAP_TIMEOUT, HACKLY_ZAP_MAX_DURATION
+WPScan and NiktoHACKLY_WPSCAN_TIMEOUT, HACKLY_WPSCAN_THROTTLE_MS, HACKLY_WPSCAN_ENUMERATE, HACKLY_WPSCAN_API_TOKEN, HACKLY_NIKTO_TIMEOUT, HACKLY_NIKTO_MAX_TIME
+
+Repository scanning
+
+.env
+HACKLY_REPO_WORKSPACE=storage/app/repo-scans
+HACKLY_REPO_OUTPUTS=storage/app/repo-scan-outputs
+HACKLY_REPO_CLEANUP=true # remove the clone when the scan is finalized
+HACKLY_REPO_CLONE_DEPTH=1
+HACKLY_REPO_CLONE_TIMEOUT=300
+HACKLY_SEMGREP_CONFIG=p/php
+HACKLY_OSV_ENABLED=true
+HACKLY_REPO_HIDE_UNREACHABLE=false
+HACKLY_REPO_DROP_NOISE=false
+HACKLY_REPO_SUPPRESS_RULES=
+HACKLY_REPO_SECRET_PLACEHOLDERS=changeme,change-me,your-api-key,your_api_key,xxx,todo,placeholder,example,dummy,test1234,password,secret
+
+Each repository tool has a timeout too: HACKLY_SEMGREP_TIMEOUT, HACKLY_TRIVY_TIMEOUT, HACKLY_GITLEAKS_TIMEOUT, HACKLY_CHECKOV_TIMEOUT, HACKLY_COMPOSER_AUDIT_TIMEOUT, HACKLY_LARAVEL_AUDIT_TIMEOUT, HACKLY_CHECKPOINT_TIMEOUT, HACKLY_LARAVEL_LIVE_TIMEOUT, and HACKLY_REPO_JOB_TIMEOUT for the whole job.
+
+Penetration tests
+
+.env
+HACKLY_PENTEST_AUTH_MINUTES=30 # the one-off TXT token, for a target not verified
+HACKLY_PENTEST_COOLDOWN_HOURS=6
+HACKLY_PENTEST_ZAP_MINUTES=12
+HACKLY_PENTEST_ZAP_TIMEOUT=900
+HACKLY_PENTEST_NUCLEI_TIMEOUT=900
+
+The digest and the scanners’ databases
+
+.env
+HACKLY_DIGEST_ENABLED=true
+HACKLY_DIGEST_TIME=08:00 # Sundays
+HACKLY_DIGEST_TIMEZONE= # empty: APP_TIMEZONE
+HACKLY_DB_UPDATE_ENABLED=true
+HACKLY_DB_UPDATE_TIME=03:30 # daily: Nuclei templates, the Trivy database, Semgrep rules
+HACKLY_DB_UPDATE_TIMEZONE=
+HACKLY_DB_UPDATE_TIMEOUT=900
+
+Updates
+
+The APP_UPDATE_* settings are on Updates.
+
+---
+
+# Documentation
+
+URL: https://hackly.web.ap.it/docs/
+
+The Hackly documentation: install it, verify a domain, scan it and its GitHub code, triage findings, run a penetration test, score compliance, and run Hackly in production.
+
+QuickstartPHP 8.3, Composer and git: clone, set up, create a user, install the scanners, start a worker.
+ How it worksOne week of a team, screen by screen: from a new domain to a fixed finding.
+ Targets & ownershipDomains, the DNS TXT gate, the scanner IP, the allowlist and private addresses.
+ ScansQuick, Standard and Deep, what each one runs, modes, limits and reports.
+ Findings & triageFour states and a note, deduplication, reachability, sharing.
+ What’s new in 2.0A new panel on shadcn/ui, a command palette, two-factor rebuilt, the same data.
+
+Hackly in one minute
+
+Running nmap or Nuclei once needs no application. Running them every week, for a team, against the right hosts, does: someone has to know what you are allowed to scan, what was found last time, which of it is real, who owns it, and whether it came back. Hackly is that application, on a server of your own:
+
+ Targets — domains, each locked until its DNS carries a TXT record Hackly gave you.
+
+ Repositories — GitHub code, cloned shallow through a token that only needs to read, scanned, then removed.
+
+ Scans — profiles that say what they run; every scanner a queued, rate-limited job; live progress; PDF and Markdown reports.
+
+ Findings — one list from every tool, deduplicated, ranked, triaged, and remembered across scans.
+
+ Penetration tests and compliance — an engagement on a host you already proved, and twelve evidence packs scored from what the scans found.
+
+Where to go next
+
+RepositoriesGitHub tokens, what a repository scan runs, reachability and noise filters.
+Linked appsA domain and the repository that deploys there, scanned and scored as one.
+Penetration testsAn engagement on a verified host: scope, test account, what always runs.
+ComplianceThe posture grade and twelve packs, by workspace or by application.
+In productionThe worker, the scheduler, Supervisor, mail, the allowlist, updates.
+APIPersonal tokens, abilities, the CI gate and the OpenAPI reference.
+
+ Only scan what you are authorized to assess. Unauthorized scanning may be illegal where you are, and where the target is. The DNS gate proves that someone controls a domain; it is not a permission, and it does not replace a scoped agreement with whoever owns the host.
+
+ Prefer to read it all at once? The whole documentation is one plain-text file for you or your agent: llms-full.txt. Its index is llms.txt. The API reference is its own page.
+
+---
+
+# Findings: one list, four states, a memory
+
+URL: https://hackly.web.ap.it/docs/findings/
+
+Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.
+
+Open a finding beside the list, read it, triage it, share it.
+
+The four states
+
+StatusMeaning
+OpenReported, not triaged yet
+AcknowledgedSomeone owns it. It stays under Needs attention on the Overview until it is fixed
+FixedMarked by you. A target finding also closes on its own when a later scan of the same checks no longer reports it
+False positiveDismissed, with a note that is required and stays on the finding. Found again, it stays dismissed
+
+A Fixed finding that a later scan reports again is reopened: regressions surface without anyone looking for them. A false positive is the exception, on purpose — the note says why it is not a problem, and a scanner repeating itself does not change that.
+
+Passed checks — a Checkpoint check that found nothing, a header that is set — are recorded too, and hidden until you ask for them with the Passed checks filter.
+
+The list
+
+ Tabs by status: Open, Acknowledged, Fixed, False positive, All.
+
+ Filters: severity, scanner, target, repository, reachability, passed checks; a search on the title and the CVE; sorting by severity, date or title. They live in the address, so a filtered view can be bookmarked or sent.
+
+ Bulk triage: select rows, then acknowledge, fix or dismiss them together — one note for all when it is a false positive.
+
+ CSV exports what the filters show: id, severity, status, title, subject, source, category, CVE, reachability, first seen, last update and the false-positive note.
+
+Findings are deduplicated: the same issue reported by two tools, or by two scans, is one finding with every tool listed — not two rows.
+
+A finding
+
+A row opens the finding beside the list, so the list keeps its place. The triage buttons are at the top; below, the target or repository it belongs to, the scan that last detected it, when it was first seen and last updated, its CVE or advisory, reachability, confidence and the noise filter for dependencies, the evidence as the scanner reported it, and — when there is one — a command to reproduce it. A finding also has a page of its own at /findings/{id}.
+
+Copy it, for a person or an AI
+
+ Copy Markdown puts the whole finding on the clipboard — severity, subject, evidence, references, and the false-positive note if any — for an issue tracker or a chat.
+
+ Copy AI prompt wraps the same write-up in a request for the root cause, a fix, and how to verify it. Paste it into the assistant of your choice; Hackly sends nothing anywhere.
+
+Share a public link
+
+Create public link publishes a read-only page of the finding at /f/ and forty random characters — for a contractor or a vendor without an account. It does not say who published it. Unshare and the address stops working; sharing again makes a new one. The page can be fetched as text too:
+
+URL
+https://hackly.acme.test/f/{hash}?format=markdown
+https://hackly.acme.test/f/{hash}?format=prompt
+
+From the API
+
+HTTP
+GET /api/v1/findings?status=open&severity=high
+GET /api/v1/findings/{id}/markdown
+GET /api/v1/findings/{id}/prompt
+PATCH /api/v1/findings/{id} {"status": "false_positive", "note": "Test fixture, not a real key."}
+POST /api/v1/findings/triage {"ids": ["…", "…"], "status": "ack"}
+POST /api/v1/findings/{id}/share
+
+The CI gate turns the open findings into a pass or a fail for a pipeline.
+
+---
+
+# Hackly — Security scanning for what you own
+
+URL: https://hackly.web.ap.it/
+
+Verify the domains you own, scan them and their GitHub code, triage what matters, prove it to an auditor. Self-hosted, open source, built for Laravel teams.
+
+v2.0.0A new panel, built on shadcn/ui — and the same database
+ Scan what you own.Fix what matters.
+
+ Hackly scans your domains and their GitHub code from a server of your own. It waits for a DNS record before it touches a domain, runs the open-source scanners you already trust, and turns their output into one list to triage — then into the evidence an auditor asks for.
+
+ Install Hackly
+ Watch it work
+
+ $git clone https://github.com/andreapollastri/hackly.git && cd hackly && composer run setup
+ PHP 8.3, one worker
+
+ Only for what you are authorized to assess. Unauthorized scanning may be illegal. Hackly makes you prove control of a domain before it scans it.
+
+ real screens, in motion
+
+ The scanners it runs for you, on your server
+ nmap
+Nuclei
+OWASP ZAP
+Nikto
+WPScan
+Semgrep
+Trivy
+Gitleaks
+Checkov
+Composer audit
+Checkpoint
+
+ Why
+ Scanners are easy to run.
+Owning the result is not.
+
+ One Nuclei run needs no app. A team needs to know what it may scan, what each scanner found last week, which of it is real, who owns it, and whether it came back.
+
+ “is this domain even ours?”
+
+ Ownership first, always
+
+ A domain is scanned only after its DNS carries the TXT record Hackly gave you. A repository, only through a token that can read it. No record, no scan.
+
+ “which of these 400 is real?”
+
+ Triage, not noise
+
+ Findings from every tool in one list, deduplicated, with PHP reachability and noise filters. Four states and a note; a regression reopens on its own.
+
+ “who else has our tokens?”
+
+ Your server, your data
+
+ MIT licensed and self-hosted. Findings, raw output and GitHub tokens stay in your database — the tokens encrypted with your key.
+
+ How it works
+ From “is it ours?” to “it’s fixed”
+
+ The loop a team runs every week: prove it, scan it, triage it, scan it again. Hackly keeps the history in between.
+
+ A scan from the shell, a gate in CI
+hackly@scanner:~/hackly$ php artisan hackly:scan acme.dev --profile=standard --include-repos
+Scan 9e2b6c41-0d7a-4f1e-b8c3-5a2f9d1e7c60 started — 9 job(s) dispatched to the queue.
+1 linked repo scan(s) queued.
+ci@runner:~$ curl -s -H "Authorization: Bearer $HACKLY_TOKEN" "https://hackly.acme.test/api/v1/gates/ci?threshold=high"
+{"data": {
+ "pass": false,
+ "reason": "2 open findings at or above high.",
+ "counts": { "high": 2, "medium": 7, "low": 11 },
+ "findings": [ { "title": "MySQL port exposed to the internet", "severity": "high", … } ]
+}}
+
+ One finding, from the scan to the fix
+
+ A domain
+
+ acme.devTXT hackly-verify=…verified
+
+ The token is stable: reopening the target never invalidates a record you published. Until it is found, Start scan stays locked.
+
+ A scan
+
+ queuenmap · nuclei · zapfindingstriage
+
+ Each scanner is a job of its own, spaced and rate-limited. Its output is parsed, deduplicated against what is already known, and kept raw on disk.
+
+ Its code
+
+ acme/shopgit clone --depth 1semgrep · trivy · gitleaksfindings
+
+ A shallow clone through a read-only token, scanned, then removed. Its Laravel routes are remembered for the next DAST of the linked domain.
+
+ Install
+composer run setup, a worker and the scheduler. Two scripts install the scanners on Ubuntu.
+
+ Prove it
+Add a domain and publish its TXT record. Add a repository with a token that can read it.
+
+ Scan
+Quick, Standard or Deep, from the panel, the shell or the API. Link a domain to its code and scan both.
+
+ Triage
+High first. Acknowledge, fix, or dismiss with a note. Scan again: what is gone closes, what returns reopens.
+
+ 01 — Ownership
+ No DNS record, no scan
+
+ Every target starts locked. Hackly shows the exact TXT record to publish, with copy buttons, and checks it for you. The address the scanner comes from is on the same screen, so the host can allowlist it.
+
+ A stable token: reopening a target never invalidates a published record
+
+ An optional allowlist, and private addresses refused when you turn them off
+
+ The reference of the agreement that authorizes the test, kept with the target
+
+ Repositories through a GitHub token that only needs to read
+
+ Targets and ownership
+
+ proof, then the scan
+
+ 02 — Findings
+ One list, ranked, that remembers
+
+ Every scanner reports into the same list, High first, with the asset each finding belongs to. Open one beside the list: where it lives, which scan saw it last, CVE links, PHP reachability and the evidence.
+
+ Open, Acknowledged, Fixed, False positive — a false positive needs a note
+
+ A fixed finding that comes back reopens; a target finding a later scan no longer sees closes
+
+ Triage many at once, filter, export CSV
+
+ Copy as Markdown or as a prompt for an AI; a public link you can turn off
+
+ Findings and triage
+
+ 03 — What it scans
+ Domains and their code.
+Same control plane.
+
+ DAST for verified domains, SAST and SCA for GitHub repositories. Link a domain to the repository that deploys there and Hackly treats them as one application.
+
+ Target scanners
+
+ For domains you verified. Soft, rate-limited, spaced.
+
+ 01DNS / WHOISquick+Records, DNSSEC, CAA, zone transfer and wildcards, with dig and whois.
+
+ 02Mail & TLSquick+SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and the certificate of the domain.
+
+ 03Portsquick+nmap top ports with light service detection.
+
+ 04Tech fingerprintquick+PHP and Laravel headers, cookies, CORS and debug pages.
+
+ 05Subdomains & originstandard+A wordlist plus Certificate Transparency; whether the origin answers past the edge.
+
+ 06Path discoverystandard+Sensitive paths — .env, Telescope, backups — and routes learned from the linked repository.
+
+ 07Nucleistandard+OWASP, PHP, Laravel and dotenv templates.
+
+ 08OWASP ZAPdeepA baseline DAST pass, with a cooldown between deep runs.
+
+ 09Penetration testengagementNuclei, a longer ZAP, Nikto and WPScan, the declared API, logins and ports.
+
+ Repository scanners
+
+ For GitHub repositories, on a shallow clone that is removed afterwards.
+
+ 01Gitleaksquick+Secrets in the snapshot of the repository, placeholders dropped.
+
+ 02Composer + OSVquick+composer audit and OSV advisories for composer.lock.
+
+ 03Laravel auditquick+A committed .env, debug packages, Telescope and Horizon exposure, mass assignment.
+
+ 04Checkpointquick+All 30 Checkpoint checks: CVEs, secrets, injections, sessions, supply chain.
+
+ 05Semgrepstandard+SAST with the PHP ruleset, or the one you configure.
+
+ 06Trivystandard+Dependency vulnerabilities from lockfiles and images.
+
+ 07Composer outdatedstandard+Abandoned packages, a major behind, Laravel out of security support.
+
+ 08Laravel live probesstandard+HTTP probes on the linked domains, when a scan includes them.
+
+ 09CheckovdeepDocker, Terraform and GitHub Actions — skipped when there are none.
+
+ Profiles, modes and limits
+
+ 04 — Penetration tests
+ An engagement, on a host you already proved
+
+ A penetration test reuses the target’s standing DNS check: no new record, no one to ask for a DNS change. Declare the stack, the API document, the login pages and one test account; Hackly covers the whole origin, then a deep scan of the linked code.
+
+ Every declared URL must stay on the authorized host
+
+ The test account is posted once; nothing guesses passwords
+
+ A cooldown per target between runs
+
+ Penetration tests
+
+ 05 — Compliance
+ Evidence from scans you already ran
+
+ A posture grade with its method printed beside it, and twelve packs — DORA, SOC 2, NIS2, ISO/IEC 27001, PCI DSS, GDPR, NIST CSF 2.0, OWASP Top 10, CIS v8, HIPAA, Cyber Essentials, Essential Eight — scored control by control, for the whole workspace or one application.
+
+ It is a worksheet for an auditor, not a certification. A control Hackly cannot observe is out of scope, never a pass.
+
+ Compliance
+
+ 06 — The panel
+ Minimal, fast, and dark when you are
+
+ Hackly 2.0 is a new interface on shadcn/ui: keyboard first, live where it matters, and every screen designed in light and dark.
+
+Overview
+Open issues, what is new this month, and what nobody owns yet.
+
+Live scans
+Every scanner a job of its own; the page follows them, then stops asking.
+
+Repositories
+GitHub code with its token, last scan, findings and linked domains.
+
+Scanner health
+Which tools the worker can run, as the queue user, and the limits in force.
+
+Command palette
+⌘K jumps to any target, repository, finding or penetration test.
+
+Updates
+The newest build of its channel every night, with a backup and a rollback.
+
+ 1TXT record before a domain scan
+
+ 18scanners and checks
+
+ 12compliance packs
+
+ 4triage states, one note
+
+ 0accounts anywhere else
+
+ Where it fits
+ Honest about the neighbourhood
+
+ Hosted platforms cover more languages, the cloud and the pull request. Hackly is the small self-hosted one, and says so.
+
+ hosted platformAikido, Snyk
+Ahead on languages, autofix pull requests, cloud and containers. Hackly keeps the output and the tokens on your server.
+self-hosted
+ external testingDetectify, Intruder
+Ahead on continuous discovery and payload research. Hackly adds the code, and will not scan without DNS proof.
+DNS gate
+ on the pull requestGitHub Advanced Security
+The merge gate, with no server to run. Hackly looks at the deployed host, and offers a CI gate of its own.
+the live host
+ system of recordDefectDojo
+Years of pentest programmes, SLAs, client reports. Hackly runs the scans themselves; triage is four states and a note.
+the scan itself
+
+ Quickstart
+ From a clone to your first scan
+
+ A Linux server or your laptop, PHP 8.3 and Composer. Pick a step to watch it run.
+
+Click the terminal to skip to the end of a step. The full walkthrough, with MySQL, PostgreSQL and a deploy with Cipi, is in the Quickstart.
+
+Step 1 — Clone and set up
+hackly@scanner:~$ git clone https://github.com/andreapollastri/hackly.git && cd hackly
+Cloning into 'hackly'…
+hackly@scanner:~/hackly$ composer run setup
+Installing dependencies from lock file done
+ ✓ .env written from .env.example
+ INFO Application key set successfully.
+ INFO Running migrations.
+migrate done
+
+ Read the full guide
+
+ QuestionsAsked before installing
+
+ Is Hackly free?
+Yes. Hackly is open source under the MIT license. You pay for the server it runs on, and nothing else: no seats, no scan quota, no account anywhere.
+Can I scan any website with it?
+No, and that is the point. A domain is scanned only after its DNS carries a TXT record that Hackly gave you, which only someone who controls that domain can publish. A repository is scanned only through a GitHub token that can read it. Scan only what you are authorized to assess: the DNS record proves control, not permission.
+What do I need to install it?
+PHP 8.3 or newer, Composer and git, SQLite (or MySQL, MariaDB, PostgreSQL), one queue worker and the scheduler. The scanners themselves — nmap, Nuclei, OWASP ZAP, Semgrep, Trivy and the others — are installed by two scripts on Ubuntu; anything missing is skipped and named, never faked. See the Quickstart.
+Is it only for Laravel?
+The external scans — DNS, mail, TLS, ports, Nuclei, ZAP, Nikto, WPScan — work on any stack. The repository checks are PHP-shaped: Composer audit, OSV, the Laravel checks and Checkpoint assume a Laravel tree, and Semgrep starts from the PHP ruleset. A Python or Go repository gets Gitleaks, Trivy and Checkov, and a thin result. See Compared with other tools.
+Where do the findings go?
+Nowhere but your database. Findings, raw scanner output and GitHub tokens (encrypted with your APP_KEY) stay on the server. A finding leaves it only if you share its public link, copy it, or export a report.
+Does it scan on a schedule?
+No. A scan starts when someone presses Start scan, runs hackly:scan, or calls the API — from a deploy pipeline, for instance. The scheduler only sends the Sunday digest, refreshes the scanners’ databases and runs the updates.
+I run Hackly 1.x. Is 2.0 a migration?
+No data migration. 2.0 replaces the Filament panel with a new one on the same database: targets, scans, findings, tokens, two-factor and API tokens carry over. An installation that updates itself moves to 2.0 on its own. See Upgrading to 2.0.
+How does it stay up to date?
+Every night it installs the newest build of its channel, stable or beta, when the installation is a git checkout or a deploy with releases. Each update backs up the database first and goes back if a step fails. See Updates.
+
+ Scan what you own.
+Fix what matters.
+
+ One server, one worker, the scanners you already trust. Your first verified scan can finish this afternoon.
+
+ $git clone https://github.com/andreapollastri/hackly.git && cd hackly && composer run setup
+
+ Get started Star on GitHub
+
+---
+
+# One week at Acme, screen by screen
+
+URL: https://hackly.web.ap.it/docs/how-it-works/
+
+How Hackly works, followed through one week of a team: a new domain is verified and scanned, its repository linked and scanned, the findings triaged, fixed and scanned again, and the posture sent to an auditor.
+
+Monday — a domain, proved
+
+Maria adds acme.dev under Targets. It starts locked: Hackly will not send a single packet to a domain until its DNS carries the record it asks for. The target page shows that record — a TXT on the domain itself, hackly-verify= followed by a token — with copy buttons, and the IP address the scans will come from.
+
+The token is stable: closing the page, or coming back next week, never invalidates a record already published.
+She publishes the record at the DNS provider, adds the scanner IP to the firewall’s allowlist, and presses Check DNS now. The target turns verified.
+
+The first scan
+
+Start scan offers three profiles, each listing what it runs. She picks Standard: DNS and WHOIS, mail security, TLS, the top ports, a technology fingerprint, subdomains, origin exposure, path discovery and Nuclei.
+
+Every scanner is a queued job of its own. The page follows them while they run and stops asking once they are done.
+Twenty minutes later the scan is done and a notification says so: 2 high · 5 medium · 9 low. MySQL answers on 3306 from the internet; a .env.backup answers on the shop; DMARC is p=none. The report goes out as a PDF to the developer who owns the server.
+
+Tuesday — the code behind it
+
+A developer adds a GitHub token under Settings → GitHub tokens — fine-grained, read-only, on the shop’s repositories — and registers acme/storefront. On the repository page, Linked targets gets acme.dev: this is the code that runs there.
+
+A repository scan clones shallow, runs its scanners, keeps the findings and the Laravel routes, and removes the clone.
+The link changes three things. The next scan of the domain also requests the routes Hackly learned from the code. A scan of either can include the other. And compliance scores them as one application, acme.dev + acme/storefront. See Linked apps.
+
+Wednesday — triage
+
+Findings is one list for every scanner, High first. Some of it is the same problem seen twice — Trivy and OSV report the same CVE in the same package — and is already one finding. Some is noise Hackly can tell: a dependency only in require-dev is marked unreachable; a secret that is clearly a placeholder is dropped.
+
+Four states and a note. Copy a finding as a prompt for an AI, or share a read-only link you can turn off.
+
+ The exposed MySQL port: Acknowledged — the developer owns it, and it stays under Needs attention until it is fixed.
+
+ The .env.backup: deleted from the server, marked Fixed.
+
+ A “secret” in a test fixture: False positive, with the note Hackly requires. If a later scan finds it again, it stays dismissed and the note stays with it.
+
+Thursday — scan again
+
+Run again on the scan repeats it with the same profile. The .env.backup is not found this time: the target finding closes on its own. If someone puts it back next month, the fixed finding reopens — regressions surface without anyone looking for them. Each scan keeps its own count of High, Medium and Low, so the history stays true after the next one.
+
+Friday — the auditor
+
+The shop is in scope for an ISO/IEC 27001 audit. Compliance, scoped to acme.dev + acme/storefront, scores the evidence Hackly already has: control by control, met, partial, a gap, not assessed, or out of scope. Maria downloads the pack as a PDF for the auditor, with the method printed in it.
+
+Evidence from scans already run. Not a certification: a control Hackly cannot see is out of scope, never a pass.
+
+Sunday — the digest
+
+At eight in the morning everyone gets the week by email — the grade, open findings by severity, what is new, what was fixed or dismissed and why, failed scans, and anything without a scan in thirty days. The same snapshot is in the bell of the panel. See Notifications & digest.
+
+Underneath
+
+PieceWhat it is
+The panelLaravel 13, Inertia and React with shadcn/ui; the same session for the panel, a Sanctum token for the API
+The queueThe database queue: every scanner task is a job, with soft rate limits per target, a global concurrency, jitter and spacing between tasks
+The scannersPrograms on the server — nmap, Nuclei, ZAP, Semgrep, Trivy… — run as the worker’s user, their raw output kept on disk for a while
+The parsersOne per scanner: output becomes findings with a severity, a fingerprint for deduplication, evidence and references
+The schedulerOutput cleanup, the Sunday digest, a daily refresh of Nuclei templates, the Trivy database and Semgrep rules, and the nightly update
+
+---
+
+# A domain and its code, as one application
+
+URL: https://hackly.web.ap.it/docs/linked-apps/
+
+Linking a Hackly target to the GitHub repository that deploys there: what the link changes for target scans, repository scans, penetration tests, routes and compliance; from the panel and the API.
+
+Create a link
+
+From either side: Linked repositories on a target, Linked targets on a repository, or the repositories of a penetration test. A target can have several repositories (a front end and an API), and a repository several targets (production and staging).
+
+HTTP
+PUT /api/v1/targets/{id}/repositories {"repository_ids": ["…", "…"]}
+PUT /api/v1/repositories/{id}/targets {"target_ids": ["…"]}
+
+What the link changes
+
+WhereWith a link
+Target scanAlso scan linked repositories is on by default in the Start scan dialog. CLI: --include-repos
+Repository scanAlso deep-scan linked targets is on when a linked target is verified: DAST of the domain plus the Laravel live probes. CLI: --include-targets
+Penetration testAlways queues a deep scan of each linked, active repository. That scan does not start a second DAST of the same host
+RoutesA repository scan remembers the Laravel routes and the Next.js app/ and pages/ routes it found. The next DAST and penetration test of the linked domain request them. An ordinary page that answers is not a finding
+ComplianceThe pair is one line, shop.acme.dev + acme/shop, with the findings of both. An unlinked target or repository is a line of its own
+
+Routes are stored when the repository scan finishes: a penetration test started in the same minute uses the routes of the previous scan, while the deep code scan queued beside it is fresh.
+
+Scan modes
+
+GoalPanelShell
+Target onlyStart scan, the toggle offhackly:scan acme.dev
+Target and its codeStart scan, Also scan linked repositories onhackly:scan acme.dev --include-repos
+Repository onlyScan now, the toggle offhackly:repo-scan acme/shop
+Repository and its domainsScan now, Also deep-scan linked targets onhackly:repo-scan acme/shop --include-targets
+Penetration testPenetration tests → StartPOST /api/v1/penetration-tests/{id}/run
+
+The Laravel live probes run only in a repository scan that includes its linked targets. A repository scan queued by a penetration test is a deep code scan and does not start them again.
+
+---
+
+# Notifications, and the week by email
+
+URL: https://hackly.web.ap.it/docs/notifications-and-digest/
+
+Hackly notifications: a scan that completes or fails, the bell and the notifications page; the weekly digest by email every Sunday — grade, open findings, what is new, fixed or dismissed, failed scans and stale assets — and hackly:digest.
+
+The bell
+
+Every user gets a notification when a scan of a target or a repository completes — with its High, Medium and Low — or fails, with the reason, and one when the weekly digest is ready. The bell counts the unread ones; a click opens the scan. Mark all read clears the count, and the bin beside it clears the list.
+
+The weekly digest
+
+Every Sunday at 08:00 — HACKLY_DIGEST_TIME, in HACKLY_DIGEST_TIMEZONE or else the application’s timezone — every user receives the last seven days by email:
+
+ the posture grade and score;
+
+ open findings by severity, and what is new this week;
+
+ what was fixed, and what was dismissed as a false positive — with its note;
+
+ scans that failed;
+
+ what needs a look: targets not verified, paused assets, and anything without a completed scan in 30 days.
+
+The same snapshot is in the bell, and at GET /api/v1/digest. HACKLY_DIGEST_ENABLED=false turns it off.
+
+Terminal
+php artisan hackly:digest --dry-run # print it, send nothing
+php artisan hackly:digest # send it now
+
+The scheduler has to run for the digest to go out, and the mailer has to be real — MAIL_MAILER=log only writes it to the log. See In production.
+
+---
+
+# Penetration tests: one engagement, on a host you proved
+
+URL: https://hackly.web.ap.it/docs/penetration-tests/
+
+Penetration tests in Hackly: an engagement on a DNS-verified target, what you can declare (technology, OpenAPI, logins, URLs, ports, a test account), what always runs, the authorization, the cooldown and the API.
+
+Declare the scope, check the authorization, start.
+
+The authorization
+
+The target must already be DNS-verified and active. That standing check is the authorization: start the test without publishing another TXT record, and without asking anyone to change DNS for this run.
+
+A target that is not verified gets a one-off token instead — a hackly-pentest= TXT record, valid for HACKLY_PENTEST_AUTH_MINUTES (30) and consumed when the test starts. Either way, the screen shows the scanner IP to allowlist, as for any scan.
+
+Between two tests of the same target there is a cooldown of HACKLY_PENTEST_COOLDOWN_HOURS (6).
+
+What you can declare
+
+FieldWhat it is for
+TechnologyLaravel, PHP, WordPress, Drupal, Django, Ruby on Rails, Spring, ASP.NET, Node.js, Next.js, or other / mixed — it picks the Nuclei tags and forces WPScan for WordPress
+Stack notesAnything that helps read the results: versions, a CDN, a WAF
+Swagger / OpenAPI URLThe API document, fetched and its endpoints requested
+Login areasUp to fifteen login pages, reviewed for the usual weaknesses
+Other URLs and portsPages and up to forty extra ports to include
+A test accountA username and password, posted once to a login page; the session cookie it gets is reviewed. Stored encrypted
+Notes, authentication, out of scopeFor the people who run the test and read its results: how sign-in works, what not to touch
+Linked repositoriesThe code of this host; each gets a deep code scan with the test
+
+Every URL must stay on the authorized host: a login page on another domain is refused, not followed.
+
+What always runs
+
+The declared URLs are extra. A test always covers the whole origin:
+
+ The technology fingerprint, path discovery and TLS;
+
+ pentest_surface — the exposures typical of the declared technology;
+
+ pentest_api — the OpenAPI document and its endpoints;
+
+ pentest_login — the login pages, and the test account once;
+
+ pentest_ports — a fixed professional port set plus the ports you named;
+
+ nuclei_pentest — Nuclei across Laravel, PHP, front ends, Apache, Nginx and WordPress;
+
+ wpscan — WordPress core, plugins, themes and known vulnerabilities, with no password list;
+
+ nikto — web-server checks;
+
+ zap_pentest — a longer OWASP ZAP pass than Deep’s;
+
+ a deep repository scan of each linked, active repository.
+
+A missing wpscan or nikto skips that task. HACKLY_WPSCAN_API_TOKEN is optional: it only loads WPScan’s vulnerability data.
+
+ Nothing guesses passwords. The test account is submitted once; WPScan never receives a password list; there is no brute force anywhere in Hackly.
+
+The results
+
+Each run is a scan with the Penetration test profile, listed under Runs, with its tasks, findings and the same PDF and Markdown reports as any scan. The findings join the target’s list and its triage.
+
+From the API
+
+HTTP
+POST /api/v1/penetration-tests {"asset_id": "…", "label": "Q4 review", "technology": "laravel", "swagger_url": "https://api.acme.dev/openapi.json"}
+POST /api/v1/penetration-tests/{id}/run # the target is already verified
+POST /api/v1/penetration-tests/{id}/authorization # otherwise: a one-off TXT token…
+POST /api/v1/penetration-tests/{id}/authorization/check
+
+The answers include scanner_ip, the address to allowlist.
+
+---
+
+# Running Hackly in production
+
+URL: https://hackly.web.ap.it/docs/production/
+
+The production checklist for Hackly: environment, HTTPS, a real mailer, the worker and its timeout, the scheduler, the scanners as the worker’s user, the egress IP, the allowlist and private targets, backups and updates.
+
+The checklist
+
+ APP_ENV=production, APP_DEBUG=false, and APP_URL set to the real HTTPS address. Serve only over HTTPS; Hackly sends HSTS on secure requests.
+
+ A real mailer (MAIL_MAILER=smtp, or your provider’s) and MAIL_FROM_ADDRESS: two-factor codes by email and the Sunday digest depend on it.
+
+ Change or remove the seeded admin. admin@hackly.test / password exists only if you ran db:seed; create real users with hackly:user, and turn on two-factor for everyone.
+
+ One persistent worker under Supervisor or systemd, --timeout=960, with HACKLY_JOB_TIMEOUT=960 and DB_QUEUE_RETRY_AFTER=1020.
+
+ The scheduler every minute: the digest, output cleanup, the scanners’ databases and the updates.
+
+ The scanners installed with the two scripts, then hackly:check-binaries as the worker’s user.
+
+ HACKLY_EGRESS_IP set to the address operators should allowlist, if the server has more than one or sits behind NAT.
+
+ HACKLY_ALLOW_PRIVATE_TARGETS=false, and HACKLY_ALLOWLIST_ONLY=true with an explicit allowlist when the set of domains is known.
+
+ GitHub tokens only through the panel (or the API): they are encrypted at rest there, nowhere else.
+
+ Back up the database and .env — APP_KEY decrypts the tokens and the two-factor secrets.
+
+ Install from a git clone or a deploy with releases (Cipi, Deployer), so Hackly can update itself; give the scheduler’s user git, composer and the database client tools.
+
+The worker under Supervisor
+
+/etc/supervisor/conf.d/hackly-worker.conf
+[program:hackly-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/hackly/artisan queue:work --timeout=960 --tries=1 --sleep=3
+directory=/var/www/hackly
+user=www-data
+numprocs=1
+autostart=true
+autorestart=true
+stopwaitsecs=1000
+redirect_stderr=true
+stdout_logfile=/var/www/hackly/storage/logs/worker.log
+
+One worker is enough for a team: the rate limits keep a few tasks in flight at a time anyway. More workers make sense when many targets are scanned at once; raise HACKLY_GLOBAL_CONCURRENT with them.
+
+Disk
+
+Raw scanner output is kept in storage/app for fourteen days, then removed by hackly:cleanup-outputs, which the scheduler runs every hour. Repository clones are removed when their scan finishes. Nuclei and Semgrep keep their templates and rules in storage/app/nuclei-home and storage/app/semgrep-home, Trivy its database in its cache directory.
+
+Network
+
+Scans leave from the server’s address: targets must be reachable from it, and their firewalls may need it allowlisted. The panel needs inbound HTTPS only. Outbound, the worker reaches the targets, GitHub, the OSV and Packagist APIs, and the scanners’ update servers for their databases.
+
+---
+
+# From a clone to your first scan
+
+URL: https://hackly.web.ap.it/docs/quickstart/
+
+Install Hackly: PHP 8.3, Composer and git; composer run setup; the first user; the scanners on Ubuntu; a queue worker under Supervisor and the scheduler; MySQL or PostgreSQL; a deploy with Cipi; the demo workspace.
+
+Click the terminal to skip to the end of a step. The full walkthrough, with MySQL, PostgreSQL and a deploy with Cipi, is in the Quickstart.
+
+Step 1 — Clone and set up
+hackly@scanner:~$ git clone https://github.com/andreapollastri/hackly.git && cd hackly
+Cloning into 'hackly'…
+hackly@scanner:~/hackly$ composer run setup
+Installing dependencies from lock file done
+ ✓ .env written from .env.example
+ INFO Application key set successfully.
+ INFO Running migrations.
+migrate done
+
+Requirements
+
+WhatNotes
+PHP8.3 or newerwith the usual Laravel extensions, plus sqlite3, pdo_mysql or pdo_pgsql for your database
+Composer2.xalso used by the repository scanners (composer audit, composer outdated)
+gitany recentfor repository clones and for the updates
+DatabaseSQLite, MySQL, MariaDB or PostgreSQLSQLite is the default and is enough for one team
+A queue workerphp artisan queue:workevery scanner runs as a queued job: without a worker, nothing scans
+The schedulerschedule:run every minutethe Sunday digest, the scanners’ databases, output cleanup and the updates
+Node.jsnot neededthe panel ships built in public/build; npm is only for working on the panel itself
+
+The scanners — dig, whois, nmap, nuclei, zap.sh, nikto, wpscan, semgrep, trivy, gitleaks, checkov — are optional one by one: a missing binary skips its task and says which one, and the rest of the scan runs. See Scanner binaries.
+
+Install
+
+Terminal
+git clone https://github.com/andreapollastri/hackly.git
+cd hackly
+composer run setup
+
+composer run setup installs the dependencies, writes .env from .env.example, generates APP_KEY, creates database/database.sqlite and migrates. For production, install without the development packages:
+
+Terminal
+composer install --no-dev --optimize-autoloader
+cp .env.example .env && php artisan key:generate
+php artisan migrate --force
+
+ Keep APP_KEY. It encrypts the GitHub tokens and the two-factor secrets at rest. A new key makes them unreadable: tokens have to be added again, and two-factor reset with hackly:user --reset-2fa.
+
+MySQL, MariaDB or PostgreSQL
+
+Set the connection in .env before migrating:
+
+.env
+DB_CONNECTION=mysql # or mariadb, pgsql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=hackly
+DB_USERNAME=hackly
+DB_PASSWORD=…
+
+The queue and the cache use the database too (QUEUE_CONNECTION=database, CACHE_STORE=database): there is no Redis or Horizon to run.
+
+The first user
+
+Terminal
+php artisan hackly:user you@acme.dev --name="Maria Rossi" --generate
+
+The password is generated and printed once; --password=… sets one instead (twelve characters or more), and without either the command asks. Every user administers the whole workspace: there are no roles. Sign in, then turn on two-factor authentication from Profile & security — see Users & two-factor.
+
+php artisan migrate --seed creates admin@hackly.test with the password password instead: convenient on a laptop, and the first thing to change anywhere else.
+
+The scanners
+
+On Ubuntu, two scripts install everything system-wide, where the queue worker’s user can run it:
+
+Terminal
+sudo bash scripts/install-scanner-binaries-ubuntu.sh # dig, whois, nmap, nuclei, nikto, wpscan, ZAP
+sudo bash scripts/install-repo-scanners.sh # semgrep, trivy, gitleaks, checkov
+sudo -u www-data php artisan hackly:check-binaries
+
+Run the check as the user of the worker (here www-data): a tool installed in root’s home is not on the worker’s PATH. The same table is in the panel at Settings → Scanner health.
+
+A worker and the scheduler
+
+Keep one worker running. With Supervisor:
+
+/etc/supervisor/conf.d/hackly-worker.conf
+[program:hackly-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /var/www/hackly/artisan queue:work --timeout=960 --tries=1 --sleep=3
+directory=/var/www/hackly
+user=www-data
+numprocs=1
+autostart=true
+autorestart=true
+stopwaitsecs=1000
+redirect_stderr=true
+stdout_logfile=/var/www/hackly/storage/logs/worker.log
+
+The timeout must outlast the slowest scanner (ZAP, about fifteen minutes): HACKLY_JOB_TIMEOUT=960 and DB_QUEUE_RETRY_AFTER=1020 are the defaults to match. Then the scheduler, every minute, as the same user:
+
+crontab -u www-data -e
+* * * * * cd /var/www/hackly && php artisan schedule:run >> /dev/null 2>&1
+
+A web server in front — Nginx or Caddy with PHP-FPM, pointing at public/ — and Hackly is up. Set APP_URL to its address, and a real mailer for the email codes and the digest. The checklist is in In production.
+
+With Cipi
+
+Cipi provisions the server, the PHP version, the database, the worker, the scheduler and HTTPS, and deploys from the repository. Create a Laravel app pointing at andreapollastri/hackly, then run the scanner scripts once on that server. A deploy with releases is one of the two layouts Hackly can update itself on.
+
+Your first scan
+
+ Add a target. Targets → Add target, and a domain you control. A pasted URL is reduced to its host.
+
+ Publish the TXT record the target page shows, at your DNS provider. Allowlist the scanner IP shown beside it if the host drops unknown clients.
+
+ Check DNS now. When the record is found, the target is verified and Start scan unlocks.
+
+ Start a scan with the Standard profile. Each scanner appears as a task and finishes on its own; the page follows them.
+
+ Triage the findings, High first. How it works follows one of them to the fix.
+
+Try it on a laptop
+
+Terminal
+composer run setup
+php artisan db:seed # admin@hackly.test / password
+php artisan db:seed --class=DemoSeeder # a fictional workspace: Acme, its domains, repositories, scans and findings
+composer run dev # the server, a queue listener and the logs
+
+The demo workspace is what the screenshots of this site show: every name, domain and finding in it is invented. composer run dev also starts Vite, for working on the panel; that needs npm install first.
+
+---
+
+# GitHub repositories: the code behind the domain
+
+URL: https://hackly.web.ap.it/docs/repositories/
+
+Repository scanning in Hackly: GitHub tokens and their permissions, adding a repository, what a repository scan runs, deduplication, PHP reachability and noise filters, the clone and its cleanup, CLI.
+
+A repository, its scan, and the domains it runs on.
+
+GitHub tokens
+
+Settings → GitHub tokens → Add token, or inline while adding a repository. Hackly only reads: the narrowest token that can clone the repository is the right one.
+
+TokenPermissions
+Fine-grained (recommended)Contents: Read and Metadata: Read, on the selected repositories
+Classicrepo for private repositories, public_repo for public ones only
+
+Tokens are encrypted at rest with APP_KEY and never shown again; the list shows a label, a status and the repositories using each one. Validate asks GitHub, now, whether a token still works — worth doing when a fine-grained token nears its expiry date.
+
+Add a repository
+
+Repositories → Add repository: owner/repo or a github.com URL, and the token to read it with. Hackly checks it against the GitHub API and stores its visibility, default branch and main language. Then, on its page, link the targets where this code is deployed — see Linked apps.
+
+What a repository scan runs
+
+ProfileTasks
+Quickgitleaks_secrets, composer_osv, laravel_php_audit, checkpoint
+StandardQuick + semgrep_sast, trivy_sca, composer_outdated, and laravel_live_pentest when the scan includes linked targets
+DeepStandard + checkov_iac
+
+TaskWhat it looks for
+GitleaksSecrets in the snapshot of the repository
+Composer + OSVcomposer audit, and OSV advisories for every package in composer.lock
+Laravel PHP auditA committed .env, debug packages in production dependencies, Telescope and Horizon exposure, mass-assignment risks
+CheckpointAll 30 Checkpoint checks: Composer and npm CVEs, secrets, SQL injection, XSS, CSRF, SSRF, XXE, mass assignment, sessions, supply chain, outdated and abandoned packages — each recorded, passed or not
+SemgrepSAST with p/php, or the ruleset in HACKLY_SEMGREP_CONFIG
+TrivyVulnerable dependencies from lockfiles and images
+Composer outdatedDependency health: abandoned packages, direct dependencies a major behind, Laravel out of security support
+Laravel live probesHTTP probes on the linked, verified targets: debug pages, exposed tools, configuration leaks
+CheckovDockerfiles, Terraform and GitHub Actions workflows; skipped when there are none
+
+A missing tool skips its task and names the binary; the others still run. Composer, OSV, the Laravel audit and Checkpoint need nothing but PHP and Composer.
+
+From output to findings
+
+ Deduplication across tools — the same package and CVE from Trivy and OSV is one finding, with both tools listed.
+
+ PHP reachability — for a vulnerable Composer package, Hackly looks for its namespaces in app/, routes/ and config/, and knows Laravel’s package auto-discovery. A package only in require-dev is unreachable in production. Reachable, unreachable or unknown is a filter on the findings list.
+
+ Noise filters — placeholder secrets (changeme, your-api-key, example… — the list is HACKLY_REPO_SECRET_PLACEHOLDERS), paths outside the application, and rules you suppress are marked as noise.
+
+ Every finding keeps its reachability, confidence, whether it was filtered as noise, and the tools that reported it.
+
+.env
+HACKLY_REPO_HIDE_UNREACHABLE=false # true: unreachable dependency findings are not stored
+HACKLY_REPO_DROP_NOISE=false # true: noise is dropped instead of marked
+HACKLY_REPO_SUPPRESS_RULES= # comma-separated rule ids to treat as noise
+HACKLY_SEMGREP_CONFIG=p/php
+
+ Reachability is a heuristic, and a good one for Laravel applications: it reads namespaces, not call graphs. Treat unreachable as “probably not loaded”, not as a proof.
+
+The clone
+
+A scan clones the default branch with --depth 1 into storage/app/repo-scans, through the token, and removes the clone when the scan is finalized (HACKLY_REPO_CLEANUP=true). The raw output of each tool stays under storage/app/repo-scan-outputs until hackly:cleanup-outputs removes it. When the scan finishes, the Laravel routes and Next.js pages it found are remembered for the next DAST and penetration test of the linked targets.
+
+From the shell and the API
+
+Terminal
+php artisan hackly:repo-scan acme/storefront --profile=standard
+php artisan hackly:repo-scan acme/storefront --include-targets --target-profile=deep
+
+HTTP
+POST /api/v1/github-credentials {"name": "Acme bot", "token": "github_pat_…"}
+POST /api/v1/repositories {"full_name": "acme/storefront", "github_credential_id": "…"}
+POST /api/v1/repositories/{id}/scans {"profile": "standard", "include_targets": true}
+
+---
+
+# The scanners Hackly runs, and where it finds them
+
+URL: https://hackly.web.ap.it/docs/scanner-binaries/
+
+The programs Hackly drives — dig, whois, nmap, Nuclei, OWASP ZAP, Nikto, WPScan, git, Composer, Semgrep, Trivy, Gitleaks, Checkov — the two install scripts for Ubuntu, hackly:check-binaries, Scanner health, and the daily refresh of their databases.
+
+For targets
+
+BinaryUsed bySetting
+dig, whoisDNS / WHOIS, mail securityHACKLY_DIG, HACKLY_WHOIS
+nmapPorts, and the penetration test’s port setHACKLY_NMAP
+nucleiNuclei templates, path discovery, the penetration testHACKLY_NUCLEI
+zap.shDeep DAST, and a longer pass in a penetration testHACKLY_ZAP
+niktoWeb-server checks in a penetration testHACKLY_NIKTO
+wpscanWordPress core, plugins and themes in a penetration test; never a password listHACKLY_WPSCAN
+
+On macOS, Hackly finds ZAP at /Applications/ZAP.app/Contents/Java/zap.sh by itself.
+
+For repositories
+
+BinaryUsed bySetting
+gitThe cloneHACKLY_GIT
+composercomposer audit, composer outdatedHACKLY_COMPOSER
+semgrepSASTHACKLY_SEMGREP
+trivySCAHACKLY_TRIVY
+gitleaksSecretsHACKLY_GITLEAKS
+checkovInfrastructure as codeHACKLY_CHECKOV
+
+OSV, the Laravel audit and Checkpoint are part of Hackly: a repository scan with only git and Composer on the server still finds vulnerable packages, committed secrets in .env and the Laravel misconfigurations.
+
+Install on Ubuntu
+
+Terminal
+sudo bash scripts/install-scanner-binaries-ubuntu.sh
+sudo bash scripts/install-repo-scanners.sh
+
+Both are for Ubuntu 24.04 and newer, and must run with bash (not sh). They install system-wide — the distribution’s packages, /usr/local/bin, ZAP in /opt/zaproxy with its Java — so the tools are on the PATH of the worker’s user, not trapped in root’s ~/.local. SKIP_NUCLEI=1, SKIP_ZAP=1, SKIP_WPSCAN=1 and SKIP_NIKTO=1 leave a tool out.
+
+Elsewhere, install the same programs with your package manager, Homebrew or their releases. A tool in a directory the worker’s PATH does not include can be named with its full path (HACKLY_SEMGREP=/opt/semgrep/bin/semgrep), or its directory added to HACKLY_BINARY_SEARCH_DIRS, comma-separated — pipx puts Semgrep and Checkov in ~/.local/bin, for one.
+
+Check them
+
+hackly:check-binaries, as the worker
+hackly@scanner:~/hackly$ sudo -u www-data php artisan hackly:check-binaries
+PHP user: www-data (uid 33)
++----------+------------+-------------------------+-----------+
+| Binary | Configured | Resolved | Available |
++----------+------------+-------------------------+-----------+
+| nmap | nmap | /usr/bin/nmap | yes |
+| nuclei | nuclei | /usr/local/bin/nuclei | yes |
+| zap | zap.sh | /usr/local/bin/zap.sh | yes |
+| semgrep | semgrep | — | NO |
++----------+------------+-------------------------+-----------+
+1 binary/binaries missing. Related scan tasks will fail or soft-fallback.
+
+Run it as the worker’s user: what root can run is not what www-data can. The command exits with an error while anything is missing, so it fits a provisioning script.
+
+Scanner health
+
+Settings → Scanner health is the same check from the panel, as the web server’s user — which is usually the worker’s too. It adds what a check from the shell cannot: whether the queue has a worker and how many jobs wait, when the scanners’ databases were last refreshed, the scanner IP, and every safety setting in force — the DNS gate, the allowlist, private targets, rate limits, spacing and jitter, the deep cooldown, quiet hours. Re-check probes the binaries again. GET /api/v1/scanner-health returns the same.
+
+Their databases
+
+Nuclei’s templates, Trivy’s vulnerability database and Semgrep’s rules age. hackly:update-databases refreshes all three, and the scheduler runs it every day at 03:30 (HACKLY_DB_UPDATE_TIME, in HACKLY_DB_UPDATE_TIMEZONE). The last run is on Scanner health.
+
+---
+
+# Scans: profiles that say what they run
+
+URL: https://hackly.web.ap.it/docs/scans/
+
+Hackly scans: the Quick, Standard and Deep profiles for targets and repositories, scan modes, live progress, rate limits, jitter, spacing, quiet hours and the deep cooldown, cancel, run again, PDF and Markdown reports.
+
+Start a scan, follow it, export it.
+
+Scan profiles
+
+Each profile includes the one before it. The Start scan dialog lists what each one runs, so nobody has to remember.
+
+Targets (DAST)
+
+ProfileTasksPace
+Quickdns_info, mail_security, tls_check, port_scan, tech_fingerprinta few minutes
+Standard+ subdomain_enum, origin_exposure, path_discovery, nuclei_owasplonger: Nuclei and the wordlists
+Deep+ zap_baseline, with a cooldown between deep runs on the same targetthe slowest: ZAP alone may take fifteen minutes
+
+TaskWhat it does
+DNS / WHOISdig and whois: records, DNSSEC, CAA, a zone transfer attempt, wildcards, registration
+Mail securitySPF (and its lookup count), DKIM, DMARC, MTA-STS and TLS-RPT
+TLSThe certificate — issuer, expiry, names — and whether TLS 1.0 and 1.1 are still accepted
+Portsnmap on the top ports (50 by default) with light service detection, T3 timing and a delay between probes
+Tech fingerprintSoft HTTP checks: PHP and Laravel headers, cookies, CORS, debug pages
+SubdomainsA wordlist plus Certificate Transparency logs, and takeover fingerprints on dangling CNAMEs
+Origin exposureWhether the origin answers directly, past a CDN or a WAF
+Path discoverySensitive paths — .env, backups, Telescope, Horizon, debug bars — and the routes learned from a linked repository
+NucleiOWASP, PHP, Laravel and dotenv templates, rate-limited
+OWASP ZAPA baseline passive scan with spidering; the longest task
+
+Repositories (SAST / SCA)
+
+ProfileTasks
+Quickgitleaks_secrets, composer_osv, laravel_php_audit, checkpoint
+Standard+ semgrep_sast, trivy_sca, composer_outdated, laravel_live_pentest (only with linked targets)
+Deep+ checkov_iac
+
+The details are on Repositories. Penetration tests are not a profile: they are an engagement of their own.
+
+Scan modes
+
+A target and a repository can be scanned alone or together, when they are linked: Also scan linked repositories on a target, Also deep-scan linked targets on a repository. From the shell, --include-repos and --include-targets.
+
+Scans start when someone starts them — from the panel, hackly:scan, hackly:repo-scan or the API. There is no recurring scan schedule; a deploy pipeline that calls the API after each release is the usual way to scan on a rhythm.
+
+Following a scan
+
+The scan page shows the progress, each task with its state, duration and result count, and the findings as they arrive. It follows the scan while it runs and stops asking the moment it ends. A task that cannot run says why: a missing binary, a timeout, a host that refused. When no queue worker picks the jobs up, the page says so, with the command to start one.
+
+ Cancel stops the tasks that have not finished.
+
+ Run again repeats the scan with the same profile and options.
+
+ Export downloads the report as PDF or Markdown: the subject, the profile, each task, and the findings with their evidence.
+
+ A notification arrives when the scan completes or fails.
+
+Each scan keeps a snapshot of its own High, Medium and Low counts, so its history stays accurate after later scans change the findings.
+
+Gentle by design
+
+Hackly scans production hosts that belong to you, so it goes slowly on purpose:
+
+SettingDefaultWhat it does
+HACKLY_PER_TARGET_PER_MINUTE2Tasks started per target per minute
+HACKLY_GLOBAL_CONCURRENT5Tasks queued or running across the workspace
+HACKLY_JITTER_SECONDS5A random delay before each task
+HACKLY_TASK_SPACING_SECONDS10The gap between the tasks of one scan
+HACKLY_DEEP_COOLDOWN_HOURS24Between two Deep scans of the same target
+HACKLY_QUIET_HOURS_ENABLEDfalseNo task starts between HACKLY_QUIET_HOURS_START and _END (in _TZ); they wait
+
+Each scanner also has its own timeout, rate and concurrency — Nuclei’s requests per second, nmap’s timing and delay, ZAP’s maximum duration. They are listed in Configuration. The values in force are on Scanner health.
+
+From the shell
+
+Terminal
+php artisan hackly:scan acme.dev --profile=quick
+php artisan hackly:scan acme.dev --profile=deep --include-repos --repo-profile=standard
+php artisan hackly:repo-scan acme/storefront --profile=deep --include-targets
+php artisan hackly:dispatch-due # re-dispatch tasks left pending, after a worker restart
+
+---
+
+# The security model: ownership first
+
+URL: https://hackly.web.ap.it/docs/security/
+
+How Hackly limits what it scans and protects what it keeps: the DNS ownership gate, penetration test authorization, read-only GitHub tokens, the allowlist and private targets, rate limits, encrypted secrets, two-factor, personal API tokens, public links, and what Hackly does not do.
+
+What it will scan
+
+ A target scan requires DNS ownership: a hackly-verify= TXT record on the domain. The scanner IP is shown on the same screen.
+
+ A penetration test uses that standing check. A second TXT is needed only when the target is not verified, and that token expires and is consumed when the test starts. Declared URLs cannot leave the authorized host.
+
+ A repository scan requires a GitHub token that can read that repository — no more is asked.
+
+ Links stay on their assets. Linking a target and a repository only widens a scan to the other side of the link.
+
+ An allowlist (HACKLY_ALLOWLIST_ONLY) and private-address blocking (HACKLY_ALLOW_PRIVATE_TARGETS=false) limit what can become a target at all.
+
+ Soft by default: per-target and global rate limits, jitter, spacing between tasks, quiet hours, a cooldown between deep scans and between penetration tests.
+
+ No password guessing, anywhere: one declared test account, posted once; WPScan without a password list.
+
+What it keeps, and how
+
+ GitHub tokens are encrypted at rest with APP_KEY, entered only through the panel or the API, never shown again.
+
+ Repository clones are shallow and removed when the scan is finalized (HACKLY_REPO_CLEANUP=true); raw output is removed after fourteen days.
+
+ Penetration-test passwords are encrypted at rest.
+
+ Two-factor with an authenticator app (codes accepted once) or by email (hashed, expiring), and hashed recovery codes; the secrets encrypted.
+
+ Sign-in throttling on the password and on the second step.
+
+ API tokens are personal, hashed, and scoped to read, write or full.
+
+ A public finding link is off until someone shares the finding, is forty random characters long, does not say who shared it, and dies when unshared.
+
+ Conservative headers on every page: X-Frame-Options: DENY, nosniff, a strict referrer policy, no camera, microphone, geolocation or payment, Cross-Origin-Opener-Policy, and HSTS over HTTPS.
+
+What it is not
+
+Hackly is an orchestration layer. It does not replace responsible disclosure, a scoped agreement with the owner of a host, or a human penetration test. The DNS gate proves control of a domain, not permission to test the servers behind it — a domain you own may point at a provider whose terms you also need to respect.
+
+PHP reachability and the noise filters are heuristics, strong for Laravel applications: they read namespaces and file paths, not call graphs. They lower noise; they do not prove absence.
+
+Every user administers the workspace. Give accounts to the people who should see every finding of every asset, and nobody else.
+
+Reporting a vulnerability in Hackly
+
+Please report it privately through GitHub’s security advisories rather than in a public issue.
+
+---
+
+# Targets, and the DNS record that unlocks them
+
+URL: https://hackly.web.ap.it/docs/targets/
+
+Targets in Hackly: add a domain, publish the hackly-verify TXT record, check it, allowlist the scanner IP; pause, edit and remove targets; the allowlist and private addresses; from the CLI and the API.
+
+Add a domain, publish the record Hackly shows, check it: the target is verified.
+
+Add a target
+
+Targets → Add target, or Add a target in the command palette. Enter a domain; a pasted URL is reduced to its host (https://shop.acme.dev/login becomes shop.acme.dev). Raw IP addresses are not targets: enter the domain, and Hackly resolves and checks its A and AAAA records.
+
+The authorization reference is optional and free text: the agreement, ticket or email that says you may test this host. It is kept with the target and shown on its page.
+
+Verify ownership
+
+The page of a new target is a short guide:
+
+ Publish a TXT record on the domain itself (the host is the domain, @ at most providers) with the value Hackly shows — hackly-verify= and forty characters. Copy buttons for both.
+
+ Wait for DNS — usually a minute, sometimes an hour, depending on the provider and the TTL.
+
+ Check DNS now. Hackly looks the record up; when it is there, the target is verified and Start scan and Penetration test unlock.
+
+The token is stable: leaving the page, reopening the target, or checking again never changes it, so a record you published stays valid. New verification token, in the menu of the target, issues another one on purpose, and the old record stops counting. Changing the domain of a target resets its verification.
+
+You can leave the record in place: it is how a later penetration test knows the domain is still yours.
+
+The scanner IP
+
+The verification screen shows the public address the scans will come from. If the host, its firewall or a WAF drops unknown clients, allowlist that address for the duration of the scans — otherwise ports look closed and pages look empty. Hackly finds the address itself; set HACKLY_EGRESS_IP when it cannot (a worker behind NAT, several egress addresses), or when you want to show a different one.
+
+The target page
+
+ Overview — ownership, status, last scan, the authorization reference.
+
+ Open issues by severity; a click filters the findings below.
+
+ Findings, Scans and Linked repositories as tabs.
+
+ Start scan and Penetration test at the top; edit, pause and delete in the menu beside them.
+
+A paused target keeps its history and refuses new scans until you resume it. Deleting a target deletes its scans and findings with it.
+
+The allowlist and private addresses
+
+Two settings narrow what can become a target at all, whoever asks:
+
+.env
+# only the domains in HACKLY_ALLOWLIST can be added and scanned
+HACKLY_ALLOWLIST_ONLY=true
+HACKLY_ALLOWLIST=acme.dev,shop.acme.dev,staging.acme.dev
+
+# refuse localhost and any domain that resolves to a private or reserved address
+HACKLY_ALLOW_PRIVATE_TARGETS=false
+
+Private targets are allowed by default, for a scanner that tests a staging network from the inside; on a server on the internet, turn them off. Both settings are shown on Scanner health.
+
+From the shell and the API
+
+Terminal
+php artisan hackly:scan acme.dev --profile=standard
+php artisan hackly:scan acme.dev --profile=deep --include-repos --repo-profile=standard
+
+The command takes the domain or the target’s UUID, and refuses a target that is not verified. The API covers the whole life of a target — create, verify, check, link, scan:
+
+HTTP
+POST /api/v1/targets {"value": "shop.acme.dev"}
+POST /api/v1/targets/{id}/verification # the TXT token to publish
+POST /api/v1/targets/{id}/verification/check # look it up now
+POST /api/v1/targets/{id}/scans {"profile": "standard", "include_repositories": true}
+
+See API and the reference.
+
+---
+
+# Hackly keeps itself up to date
+
+URL: https://hackly.web.ap.it/docs/updates/
+
+Self-updates in Hackly: the stable and beta channels, the nightly update, Update to and Force update, what each update does (backup, build, composer, migrate, caches, workers, boot check, rollback), the two kinds of install, configuration and app:update.
+
+Settings → Updates shows the installed release (the VERSION file) and build, the newest build of the channel, the nightly update and the last run with its log.
+
+Channels
+
+ChannelInstalls
+Stable (default)Release tags — 2.0.0, also v2.0.0 or 2.0 — and nothing in between
+BetaEvery new commit on main, before it becomes a release
+
+An update never goes backwards: a build is installed only when it contains the installed commit. Back on stable after beta, Hackly keeps its main build until a release contains it. Force update reinstalls the newest build of the channel, or installs it when its history differs; it never installs an older one.
+
+What an update does
+
+ Backs up the database — SQLite, MySQL, MariaDB or PostgreSQL.
+
+ Installs the build: in place for a git checkout (in maintenance mode), or next to the running release for a deploy.
+
+ Runs composer install --no-dev. The panel comes built with the release, so there is no Node step; a commit without public/build is built with npm when APP_UPDATE_ASSETS allows it.
+
+ Migrates, rebuilds the caches, restarts the queue workers.
+
+ Checks that the application boots.
+
+If a step fails, the previous code and the database come back. The newest five backups are kept in storage/app/updates/backups, the full log in storage/app/updates/update.log.
+
+Update to … and Force update start within a minute; with automatic updates on, the nightly run is at APP_UPDATE_TIME (04:00). Both start from the scheduler, so it has to be running:
+
+crontab — the user that runs Hackly
+* * * * * cd /var/www/hackly && php artisan schedule:run >> /dev/null 2>&1
+
+Two kinds of install
+
+ A git checkout (git clone): the build is checked out in place, detached, in maintenance mode while it is built and migrated. Tracked files changed by hand stop the update; Force update discards them.
+
+ A deploy with releases (releases/, current, shared/, as Cipi and Deployer make them): the build goes into releases/<build> next to the running one and shares its .env and storage. current points at it once it is migrated, and Cipi’s workers restart on it. Of its own releases, Hackly keeps the live one, the previous one and one more.
+
+Anything else shows a notice on the page: update it the way it was installed. Updates are on by default only with APP_ENV=production; a local checkout is updated with git. The user that runs the scheduler needs git, composer and the database client (mysqldump and mysql, or pg_dump and psql) on its PATH.
+
+Configuration
+
+.env
+# Default: on when APP_ENV=production
+APP_UPDATES=true
+APP_UPDATE_REPOSITORY=https://github.com/andreapollastri/hackly.git
+
+# Until changed on the Updates page
+APP_UPDATE_CHANNEL=stable
+APP_UPDATE_AUTO=true
+
+# The nightly update, in the application timezone
+APP_UPDATE_TIME=04:00
+# A database backup before every update
+APP_UPDATE_BACKUP=true
+# Build the panel with npm when a build does not carry it (releases always do)
+APP_UPDATE_ASSETS=true
+
+# Empty: found on the PATH (PHP: the one running the update)
+# APP_UPDATE_PHP=/usr/bin/php8.4
+# APP_UPDATE_COMPOSER=/usr/local/bin/composer
+# APP_UPDATE_NPM=/usr/bin/npm
+# APP_UPDATE_GIT=git
+
+From the shell
+
+CommandPurpose
+app:update statusChannel, installed and newest builds, last run
+app:update checkLook for a newer build now
+app:update applyUpdate now. --force as on the page; --auto is the nightly run, which does nothing while automatic updates are off
+app:update channel stable|betaSwitch channel
+app:update auto on|offThe nightly update
+app:update pendingRun by the scheduler every minute: starts the update asked for on the page
+
+Coming from 1.x? See Upgrading to 2.0.
+
+---
+
+# Upgrading from 1.x to 2.0
+
+URL: https://hackly.web.ap.it/docs/upgrading/
+
+How to move a Hackly 1.x installation to 2.0: automatic for a git checkout or a deploy with releases, three commands otherwise. No data migration; two-factor, tokens and links keep working.
+
+If Hackly updates itself
+
+A git checkout or a deploy with releases/ and current (Cipi, Deployer) on 1.0.0 or newer updates itself. On the stable channel it installs 2.0.0 the night after the release, or within a minute of Update to 2.0.0 on Settings → Updates. As for any update: a database backup first, then the build, composer install --no-dev, the migrations, the caches, a restart of the workers, and a check that the app boots; if a step fails, 1.x and its database come back. See Updates.
+
+Nothing to build: 2.0 ships its panel compiled in public/build, so the updater needs neither Node nor npm.
+
+By hand
+
+Terminal
+php artisan down
+git fetch --tags && git checkout 2.0.0 # or pull, or redeploy — the way you installed it
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan optimize:clear && php artisan optimize
+php artisan queue:restart
+php artisan up
+
+Back up the database first if you are not on SQLite with a copy of database/database.sqlite at hand.
+
+What carries over
+
+In 2.0
+Targets, repositories, scans, findings, penetration testsunchanged — the database is the same
+GitHub tokensunchanged, encrypted with the same APP_KEY
+Two-factorkeeps working: the authenticator-app secret, the recovery codes and the email setting are read from the columns 1.x wrote
+API tokensunchanged: hk_… tokens and their abilities
+Addresses/targets, /repositories, /scans, /findings, /penetration-tests, /compliance, /updates are where they were; public finding links (/f/…) keep working
+Notificationskept, and shown in the new bell
+.env and config/hackly.phpunchanged; nothing to add
+
+Three things to check
+
+ PHP 8.3 or newer for the user that runs the update and the worker. 2.0 installs on 8.3, 8.4 and 8.5.
+
+ Leftovers of Filament. A git checkout drops the files Filament published (public/css/filament, public/js/filament, public/fonts/filament) by itself. A copy unpacked by hand keeps them: delete them, they are no longer served by anything.
+
+ A custom theme or page you added to the Filament panel does not carry over: the panel is a different program. Your data does.
+
+You may be asked to sign in again after the update; two-factor asks for its code as before.
+
+Older than 1.0.0?
+
+Versions before 1.0.0 have no updater. Update by hand once, as above, and add the scheduler: from then on Hackly updates itself.
+
+---
+
+# Users, passwords and two-factor
+
+URL: https://hackly.web.ap.it/docs/users-and-two-factor/
+
+People in Hackly: every user administers the workspace; adding and removing users from the panel or with hackly:user; passwords; two-factor with an authenticator app, a code by email and recovery codes; sign-in throttling; resetting a lost device.
+
+Users
+
+Settings → Users → Add user: a name, an email and a password of twelve characters or more, to hand over to them. Nobody can remove themselves, so a workspace always keeps a user. Removing someone signs them out of the panel and revokes their API tokens with them.
+
+From the shell, the same and a little more:
+
+Terminal
+php artisan hackly:user maria@acme.dev --name="Maria Rossi" --generate # create, with a generated password shown once
+php artisan hackly:user maria@acme.dev # change the password of an existing user (asked)
+php artisan hackly:user maria@acme.dev --password="…" --reset-2fa # and turn two-factor off, for a lost phone
+
+That is also the way back in when nobody remembers a password: any shell on the server can reset one.
+
+Passwords and sign-in
+
+ Twelve characters at least, changed from Profile & security with the current one.
+
+ Five wrong attempts in a minute, for the same email from the same address, pause sign-in for a minute.
+
+ Changing the email of an account asks for the current password too.
+
+Two-factor authentication
+
+Turn it on from Profile & security, with either method or both:
+
+MethodHow it works
+Authenticator appScan the QR code, or type the secret, into any TOTP app — 1Password, Bitwarden, Google Authenticator — and confirm with a code. A code is accepted once: replaying it fails
+Code by emailSix digits sent to your address at sign-in, valid for ten minutes and stored hashed; at most five in ten minutes. Needs a real mailer
+Recovery codesEight one-time codes, shown when the app is set up and again when you generate new ones. Each works once. Keep them somewhere else than your phone
+
+At sign-in, after the password, Hackly asks for the second step: a code from the app, a code by email, or a recovery code. The password step is remembered for ten minutes while you find your phone.
+
+ Lost the phone and the recovery codes? Someone with a shell on the server runs php artisan hackly:user you@acme.dev --password="…" --reset-2fa; sign in, and turn two-factor on again.
+
+The secrets are encrypted with APP_KEY and the recovery codes are stored hashed, in the same columns Hackly 1.x used: two-factor set up before 2.0 keeps working.
+
+API tokens
+
+Each user has their own personal access tokens, on Profile & security: a name and an ability — full, write or read. A token is shown once and stored hashed. See API.
+
+---
+
+# Hackly 2.0: a new panel, the same data
+
+URL: https://hackly.web.ap.it/docs/whats-new/
+
+Hackly 2.0 replaces the Filament panel with a new interface on Inertia, React and shadcn/ui: a command palette, live scans, bulk triage, rebuilt sign-in and two-factor, a users page, and updated dependencies. No data migration.
+
+A new panel, on shadcn/ui
+
+The Filament panel of 1.x is gone. Hackly 2.0 is a single-page application on Inertia 3 and React 19, with components from shadcn/ui on Tailwind CSS 4: minimal, dense where a list needs to be, and designed screen by screen in light and dark. Laravel still renders every page’s data; there is no separate front-end API to keep in step.
+
+ Light, dark or the system’s, from the user menu — charts included.
+
+ A sidebar that collapses to icons, with the count of open findings beside Findings.
+
+ Built and committed. The compiled panel ships in public/build: installing or updating Hackly needs PHP and Composer, not Node.
+
+⌘K, everywhere
+
+⌘ K (or Ctrl K) opens a palette that finds targets, repositories, penetration tests, and findings by title or CVE; jumps to every page of the panel; and starts the common actions — add a target, add a repository, a new penetration test.
+
+Live where it matters
+
+A running scan updates in place — progress, tasks, durations, counts — and the page stops asking the server the moment the scan ends. Starting, cancelling and running a scan again happen without leaving the page; a toast says what happened.
+
+Findings, faster to triage
+
+ A finding opens beside the list, with triage buttons at the top, so the list keeps its place.
+
+ Bulk triage: select rows, acknowledge, fix or dismiss them at once, with one note for all.
+
+ Filters by severity, scanner, target, repository and reachability, a search on the title and CVE, sorting, and passed checks on request — all in the address, so a filtered list can be shared.
+
+ CSV export of exactly what the filters show.
+
+Notifications
+
+The bell counts what you have not read: a scan that finished (with its High, Medium and Low) or failed, and the weekly digest. Mark one or all as read, or clear them. Notifications written by 1.x show up there too.
+
+Sign-in and two-factor, rebuilt
+
+ Five wrong passwords in a minute pause sign-in for that address and email.
+
+ Two-factor with an authenticator app (TOTP; a code is accepted once) or a code by email (valid ten minutes, stored hashed, at most five per ten minutes), and recovery codes.
+
+ The secrets are stored as 1.x stored them: two-factor turned on in 1.x keeps working in 2.0, without enrolling again.
+
+ Conservative security headers on every response: no framing, no sniffing, a strict referrer, no camera or microphone.
+
+Users, from the panel and the shell
+
+Settings → Users adds and removes people. php artisan hackly:user does it from the shell, resets a forgotten password, and with --reset-2fa turns two-factor off for someone who lost their phone. See Users & two-factor.
+
+Under the hood
+
+1.x2.0
+PanelFilament 5, LivewireInertia 3, React 19, shadcn/ui, Tailwind CSS 4
+Laravel1313.45
+PHP8.3+ in composer.json, 8.4 in the lock8.3+, and the lock installs on 8.3 (Symfony 7.4 LTS)
+Two-factorFilament’sHackly’s own, on the same columns
+Updatesno build stepno build step: the panel ships built
+TestsPHPUnit 12PHPUnit 12, with the panel’s pages and sign-in covered
+
+Checkpoint 1.3, the Cipi agent 2.1, Sanctum 4.5 and the development tools moved up too. The docs site you are reading was rebuilt as well, with the screens of 2.0 in motion.
+
+What did not change
+
+The database, the scanners and their parsers, the profiles, the DNS gate, the penetration tests, compliance, the digest, the API and its tokens, the commands, the configuration and the updater. A script that drives Hackly through /api/v1 or php artisan hackly:* works as it did.
+
+ Coming from 1.x? Upgrading to 2.0 has the three things to check.

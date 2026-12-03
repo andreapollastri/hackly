@@ -1,5 +1,6 @@
 <?php
 
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 
 return [
@@ -131,11 +132,11 @@ return [
     |
     */
 
-    // Only the dates Filament keeps with an email sign-in code (its expiry). With no class
-    // allowed, the expiry came back incomplete and every code was rejected as invalid.
+    // Only dates: nothing Hackly caches needs any other class, and a leaked APP_KEY
+    // must not turn the cache into a gadget chain.
     'serializable_classes' => [
         Carbon\Carbon::class,
-        Carbon\CarbonImmutable::class,
+        CarbonImmutable::class,
         Illuminate\Support\Carbon::class,
     ],
 

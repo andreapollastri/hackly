@@ -10,7 +10,6 @@ use App\Domain\Scanning\Support\AppSurfaceCatalog;
 use App\Enums\AssetStatus;
 use App\Enums\FindingSeverity;
 use App\Enums\FindingStatus;
-use App\Filament\Pages\Compliance;
 use App\Models\Asset;
 use App\Models\Finding;
 use App\Models\GithubCredential;
@@ -20,7 +19,7 @@ use App\Models\ScanTask;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
+use Inertia\Testing\AssertableInertia as Assert;
 use ReflectionMethod;
 use Tests\TestCase;
 
@@ -62,12 +61,17 @@ class ComplianceSubjectTest extends TestCase
         $this->actingAs($user);
         $key = 'pair:'.$shop->id.':'.$linked->id;
 
-        Livewire::test(Compliance::class)
-            ->assertSee('All')
-            ->assertSee($shop->value.' + '.$linked->full_name)
-            ->assertSee($billing->value)
-            ->set('subject', $key)
-            ->assertSee($shop->value.' + '.$linked->full_name);
+        $this->get('/compliance')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('compliance')
+            ->where('subject', '')
+            ->where('subjects', fn ($subjects): bool => collect($subjects)->pluck('label')->contains($shop->value.' + '.$linked->full_name)
+                && collect($subjects)->pluck('label')->contains($billing->value)));
+
+        $this->get('/compliance?subject='.urlencode($key))->assertInertia(fn (Assert $page) => $page
+            ->where('subject', $key)
+            ->where('posture.subject.label', $shop->value.' + '.$linked->full_name));
+
+        $this->get('/compliance?subject=nope')->assertInertia(fn (Assert $page) => $page->where('subject', ''));
 
         $response = $this->get(route('compliance.posture', ['format' => 'markdown', 'subject' => $key]));
         $response->assertOk();

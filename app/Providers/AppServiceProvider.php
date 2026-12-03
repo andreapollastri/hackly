@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Auth\AppAuthentication;
+use App\Auth\EmailAuthentication;
 use App\Domain\RepoScanning\Scanners\CheckovScanner;
 use App\Domain\RepoScanning\Scanners\CheckpointScanner;
 use App\Domain\RepoScanning\Scanners\ComposerOsvScanner;
@@ -102,6 +104,9 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(RepoScanDispatcher::class);
+
+        $this->app->singleton(AppAuthentication::class);
+        $this->app->singleton(EmailAuthentication::class);
 
         $this->app->singleton(Updater::class, fn (): Updater => new Updater(new UpdateState((string) config('updates.state'))));
     }

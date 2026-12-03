@@ -2,12 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasDescription;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum RepoScanTaskType: string implements HasDescription, HasIcon, HasLabel
+enum RepoScanTaskType: string
 {
     case SemgrepSast = 'semgrep_sast';
     case TrivySca = 'trivy_sca';
@@ -69,18 +64,21 @@ enum RepoScanTaskType: string implements HasDescription, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::SemgrepSast => Heroicon::OutlinedCodeBracket,
-            self::TrivySca => Heroicon::OutlinedCube,
-            self::GitleaksSecrets => Heroicon::OutlinedKey,
-            self::CheckovIac => Heroicon::OutlinedServerStack,
-            self::ComposerOsv => Heroicon::OutlinedArchiveBox,
-            self::ComposerOutdated => Heroicon::OutlinedClock,
-            self::LaravelPhpAudit => Heroicon::OutlinedDocumentMagnifyingGlass,
-            self::Checkpoint => Heroicon::OutlinedShieldCheck,
-            self::LaravelLivePentest => Heroicon::OutlinedBolt,
+            self::SemgrepSast => 'code',
+            self::TrivySca => 'box',
+            self::GitleaksSecrets => 'key-round',
+            self::CheckovIac => 'server',
+            self::ComposerOsv => 'archive',
+            self::ComposerOutdated => 'clock',
+            self::LaravelPhpAudit => 'file-search',
+            self::Checkpoint => 'shield-check',
+            self::LaravelLivePentest => 'zap',
         };
     }
 }

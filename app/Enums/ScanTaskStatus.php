@@ -2,12 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum ScanTaskStatus: string implements HasColor, HasIcon, HasLabel
+enum ScanTaskStatus: string
 {
     case Pending = 'pending';
     case Queued = 'queued';
@@ -32,14 +27,17 @@ enum ScanTaskStatus: string implements HasColor, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::Pending, self::Queued => Heroicon::OutlinedClock,
-            self::Running => Heroicon::OutlinedArrowPath,
-            self::Completed => Heroicon::OutlinedCheckCircle,
-            self::Failed => Heroicon::OutlinedXCircle,
-            self::Skipped => Heroicon::OutlinedMinusCircle,
+            self::Pending, self::Queued => 'clock',
+            self::Running => 'loader',
+            self::Completed => 'circle-check',
+            self::Failed => 'circle-x',
+            self::Skipped => 'circle-minus',
         };
     }
 

@@ -2,42 +2,21 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Pages\Dashboard;
-use App\Filament\Resources\Assets\Pages\ViewAsset;
-use App\Filament\Resources\Assets\RelationManagers\FindingsRelationManager as AssetFindings;
-use App\Filament\Resources\Assets\RelationManagers\RepositoriesRelationManager as AssetRepositories;
-use App\Filament\Resources\Assets\RelationManagers\ScansRelationManager as AssetScans;
-use App\Filament\Resources\Findings\Pages\ListFindings;
-use App\Filament\Resources\RepoScans\Pages\ViewRepoScan;
-use App\Filament\Resources\RepoScans\RelationManagers\FindingsRelationManager as RepoScanFindings;
-use App\Filament\Resources\Repositories\Pages\ViewRepository;
-use App\Filament\Resources\Repositories\RelationManagers\AssetsRelationManager as RepositoryTargets;
-use App\Filament\Resources\Repositories\RelationManagers\FindingsRelationManager as RepositoryFindings;
-use App\Filament\Resources\Repositories\RelationManagers\ScansRelationManager as RepositoryScans;
-use App\Filament\Resources\Scans\Pages\ViewScan;
-use App\Filament\Resources\Scans\RelationManagers\FindingsRelationManager as ScanFindings;
-use App\Filament\Resources\Scans\Widgets\RepoScansTableWidget;
-use App\Filament\Widgets\FindingsTrendChart;
-use App\Filament\Widgets\GettingStarted;
-use App\Filament\Widgets\IssuesBySourceChart;
-use App\Filament\Widgets\PostureStats;
-use App\Filament\Widgets\PriorityFindings;
-use App\Filament\Widgets\RecentRepoScans;
-use App\Filament\Widgets\RecentTargetScans;
 use App\Models\Asset;
 use App\Models\Finding;
+use App\Models\PenetrationTest;
 use App\Models\RepoScan;
 use App\Models\Repository;
 use App\Models\Scan;
 use App\Models\User;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Livewire\Livewire;
+use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Renders every page, widget and relation manager of the panel against the demo workspace.
+ * Renders every page of the web interface against the demo workspace.
  */
 class PanelSmokeTest extends TestCase
 {
@@ -56,35 +35,40 @@ class PanelSmokeTest extends TestCase
         auth()->logout();
 
         $this->get('/')->assertRedirect('/login');
-        $this->get('/login')->assertOk()->assertSee('authorized to assess');
+        $this->get('/findings')->assertRedirect('/login');
+        $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page->component('auth/login'));
     }
 
     /**
-     * @return array<string, array{string}>
+     * @return array<string, array{string, string}>
      */
     public static function staticPages(): array
     {
         return [
-            'dashboard' => ['/'],
-            'targets' => ['/targets'],
-            'repositories' => ['/repositories'],
-            'scans' => ['/scans'],
-            'repository scans tab' => ['/scans?scope=repositories::tab'],
-            'findings' => ['/findings'],
-            'findings (all)' => ['/findings?tab=all'],
-            'github tokens' => ['/github-tokens'],
-            'scanner health' => ['/scanner-health'],
-            'penetration tests' => ['/penetration-tests'],
-            'compliance' => ['/compliance'],
-            'updates' => ['/updates'],
-            'profile' => ['/profile'],
+            'dashboard' => ['/', 'dashboard'],
+            'dashboard 90 days' => ['/?days=90', 'dashboard'],
+            'targets' => ['/targets', 'targets/index'],
+            'targets pending' => ['/targets?ownership=pending&q=acme', 'targets/index'],
+            'repositories' => ['/repositories', 'repositories/index'],
+            'scans' => ['/scans', 'scans/index'],
+            'repository scans' => ['/scans?tab=repositories&status[]=completed', 'scans/index'],
+            'findings' => ['/findings', 'findings/index'],
+            'findings filtered' => ['/findings?status=all&severity[]=high&passed=show&q=env&sort=-created_at', 'findings/index'],
+            'github tokens' => ['/github-tokens', 'settings/github-tokens'],
+            'users' => ['/users', 'settings/users'],
+            'scanner health' => ['/scanner-health', 'settings/scanner-health'],
+            'penetration tests' => ['/penetration-tests', 'pentests/index'],
+            'new penetration test' => ['/penetration-tests/create', 'pentests/form'],
+            'compliance' => ['/compliance', 'compliance'],
+            'updates' => ['/updates', 'settings/updates'],
+            'profile' => ['/profile', 'profile'],
         ];
     }
 
     #[DataProvider('staticPages')]
-    public function test_static_pages_render(string $url): void
+    public function test_static_pages_render(string $url, string $component): void
     {
-        $this->get($url)->assertOk();
+        $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->component($component, shouldExist: true));
     }
 
     public function test_record_pages_render(): void
@@ -97,51 +81,93 @@ class PanelSmokeTest extends TestCase
         $repoScan = RepoScan::query()->where('status', 'completed')->firstOrFail();
         $finding = Finding::query()->issues()->firstOrFail();
 
-        $this->get("/targets/{$asset->id}")->assertOk()->assertSee('acme.dev');
-        $this->get("/targets/{$unverified->id}")->assertOk()->assertSee('Verify ownership to unlock scanning')->assertSee('hackly-verify=');
-        $this->get("/targets/{$asset->id}/edit")->assertOk();
-        $this->get("/repositories/{$repository->id}")->assertOk()->assertSee('acme/storefront');
-        $this->get("/repositories/{$repository->id}/edit")->assertOk();
-        $this->get("/scans/{$scan->id}")->assertOk()->assertSee('tasks finished');
-        $this->get("/scans/{$running->id}")->assertOk()->assertSee('Running');
-        $this->get("/repo-scans/{$repoScan->id}")->assertOk();
-        $this->get("/findings/{$finding->id}")->assertOk();
+        $this->get("/targets/{$asset->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('targets/show')
+            ->where('target.value', 'acme.dev')
+            ->where('verification', null)
+            ->has('findings.data')
+            ->has('scans.data'));
+
+        $this->get("/targets/{$unverified->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('target.verified', false)
+            ->where('verification.token', fn (string $token): bool => str_starts_with($token, 'hackly-verify=')));
+
+        $this->get("/repositories/{$repository->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('repositories/show')
+            ->where('repository.full_name', 'acme/storefront'));
+
+        $this->get("/scans/{$scan->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('scans/show')
+            ->where('scan.kind', 'target')
+            ->has('scan.tasks'));
+
+        $this->get("/scans/{$running->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('scan.status', 'running')
+            ->where('scan.active', true));
+
+        $this->get("/repo-scans/{$repoScan->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('scan.kind', 'repository'));
+
+        $this->get("/findings/{$finding->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('findings/show')
+            ->where('finding.id', $finding->id)
+            ->has('finding.markdown'));
+
+        $this->getJson("/findings/{$finding->id}")->assertOk()->assertJsonPath('data.id', $finding->id);
     }
 
-    public function test_widgets_render(): void
+    public function test_penetration_test_pages_render(): void
     {
-        foreach ([GettingStarted::class, PostureStats::class, FindingsTrendChart::class, IssuesBySourceChart::class, PriorityFindings::class, RecentTargetScans::class, RecentRepoScans::class, RepoScansTableWidget::class] as $widget) {
-            Livewire::test($widget)->assertOk();
-        }
+        $asset = Asset::query()->whereNotNull('verified_at')->firstOrFail();
+        $test = PenetrationTest::query()->create([
+            'asset_id' => $asset->id,
+            'label' => 'October engagement',
+            'technology' => 'laravel',
+            'login_urls' => ['https://'.$asset->value.'/login'],
+            'ports' => [8443],
+        ]);
 
-        Livewire::test(Dashboard::class)->assertOk();
-    }
+        $this->get("/penetration-tests/{$test->id}")->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->component('pentests/show')
+            ->where('test.label', 'October engagement')
+            ->where('test.standing', true));
 
-    public function test_relation_managers_render(): void
-    {
-        $asset = Asset::query()->where('value', 'acme.dev')->firstOrFail();
-        $repository = Repository::query()->where('full_name', 'acme/billing-api')->firstOrFail();
-        $scan = Scan::query()->where('status', 'completed')->firstOrFail();
-        $repoScan = RepoScan::query()->where('status', 'completed')->firstOrFail();
-
-        foreach ([AssetFindings::class, AssetScans::class, AssetRepositories::class] as $manager) {
-            Livewire::test($manager, ['ownerRecord' => $asset, 'pageClass' => ViewAsset::class])->assertOk();
-        }
-
-        foreach ([RepositoryFindings::class, RepositoryScans::class, RepositoryTargets::class] as $manager) {
-            Livewire::test($manager, ['ownerRecord' => $repository, 'pageClass' => ViewRepository::class])->assertOk();
-        }
-
-        Livewire::test(ScanFindings::class, ['ownerRecord' => $scan, 'pageClass' => ViewScan::class])->assertOk();
-        Livewire::test(RepoScanFindings::class, ['ownerRecord' => $repoScan, 'pageClass' => ViewRepoScan::class])->assertOk();
+        $this->get("/penetration-tests/{$test->id}/edit")->assertOk()->assertInertia(fn (Assert $page) => $page->component('pentests/form'));
     }
 
     public function test_findings_list_defaults_to_open_issues_only(): void
     {
-        Livewire::test(ListFindings::class)
-            ->loadTable()
-            ->assertOk()
-            ->assertCanNotSeeTableRecords(Finding::query()->where('category', 'passed')->get())
-            ->assertCanSeeTableRecords(Finding::query()->issues()->open()->where('severity', 'high')->get());
+        $open = Finding::query()->issues()->open()->count();
+
+        $this->get('/findings?per_page=100')->assertInertia(fn (Assert $page) => $page
+            ->where('filters.status', 'open')
+            ->where('findings.meta.total', $open)
+            ->where('counts.open', $open)
+            ->where('findings.data', fn ($rows): bool => collect($rows)->every(fn ($row): bool => $row['status'] === 'open' && $row['category'] !== 'passed')));
+    }
+
+    public function test_search_and_notifications_answer_json(): void
+    {
+        $this->getJson('/search?q=acme')->assertOk()->assertJsonStructure(['targets', 'repositories', 'findings', 'pentests'])
+            ->assertJsonPath('targets.0.title', fn (string $title): bool => str_contains($title, 'acme'));
+
+        $this->getJson('/notifications')->assertOk()->assertJsonStructure(['unread', 'data']);
+        $this->postJson('/notifications/read')->assertOk()->assertJsonPath('unread', 0);
+    }
+
+    public function test_shared_props_carry_the_navigation_counters(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page
+            ->where('auth.user.email', 'admin@hackly.test')
+            ->where('nav.unverified_targets', Asset::query()->whereNull('verified_at')->count())
+            ->has('nav.open_high'));
+    }
+
+    public function test_responses_carry_security_headers(): void
+    {
+        $this->get('/login')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
 }

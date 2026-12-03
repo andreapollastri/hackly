@@ -2,13 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasDescription;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum ScanProfile: string implements HasColor, HasDescription, HasIcon, HasLabel
+enum ScanProfile: string
 {
     case Quick = 'quick';
     case Standard = 'standard';
@@ -54,13 +48,16 @@ enum ScanProfile: string implements HasColor, HasDescription, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::Quick => Heroicon::OutlinedBolt,
-            self::Standard => Heroicon::OutlinedShieldCheck,
-            self::Deep => Heroicon::OutlinedBeaker,
-            self::Pentest => Heroicon::OutlinedBugAnt,
+            self::Quick => 'zap',
+            self::Standard => 'shield-check',
+            self::Deep => 'flask-conical',
+            self::Pentest => 'bug',
         };
     }
 
