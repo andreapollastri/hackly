@@ -3,11 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Domain\Digest\WeeklyDigest;
-use App\Filament\Resources\Findings\FindingResource;
 use App\Mail\WeeklyDigestMail;
 use App\Models\User;
-use Filament\Actions\Action;
-use Filament\Notifications\Notification;
+use App\Notifications\AppNotification;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -59,18 +57,13 @@ class HacklyDigestCommand extends Command
                 continue;
             }
 
-            Notification::make()
-                ->title('Weekly digest')
-                ->body($summary)
-                ->icon('heroicon-o-calendar-days')
-                ->actions([
-                    Action::make('open')
-                        ->label('Open findings')
-                        ->button()
-                        ->url(FindingResource::getUrl('index', panel: 'admin'))
-                        ->markAsRead(),
-                ])
-                ->sendToDatabase($user);
+            $user->notify(new AppNotification(
+                title: 'Weekly digest',
+                body: $summary,
+                tone: 'info',
+                url: route('findings.index'),
+                action: 'Open findings',
+            ));
         }
 
         $this->info('Digest sent to '.$users->count().' user(s).');

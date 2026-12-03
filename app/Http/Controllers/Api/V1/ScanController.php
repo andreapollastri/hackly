@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Scanning\Services\ScanDispatcher;
 use App\Enums\ScanProfile;
-use App\Filament\Resources\Scans\ScanResource as ScanReport;
 use App\Http\Resources\ScanResource;
 use App\Models\Scan;
+use App\Reports\ScanReports;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -67,8 +67,8 @@ class ScanController extends ApiController
     public function report(Scan $scan, string $format): StreamedResponse
     {
         return match ($format) {
-            'pdf' => ScanReport::downloadReport($scan),
-            'markdown', 'md' => ScanReport::downloadMarkdownReport($scan),
+            'pdf' => ScanReports::pdf($scan),
+            'markdown', 'md' => ScanReports::markdown($scan),
             default => $this->fail('Format must be pdf or markdown.', 404),
         };
     }

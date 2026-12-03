@@ -33,8 +33,8 @@ return [
     // a database backup before every update, put back when the update fails
     'backup' => (bool) env('APP_UPDATE_BACKUP', true),
 
-    // nothing to build: the panel runs on Filament's compiled assets and public/css
-    'assets' => (bool) env('APP_UPDATE_ASSETS', false),
+    // releases carry the built interface (public/build); a commit without it is built with npm
+    'assets' => (bool) env('APP_UPDATE_ASSETS', true),
 
     'state' => storage_path('app/updates/state.json'),
 

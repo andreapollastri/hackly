@@ -51,8 +51,9 @@ class HacklyCheckBinariesCommand extends Command
             }
 
             if ($hints === []) {
-                $this->line('Install system-wide (readable by queue user):');
-                $this->line('  sudo bash scripts/install-repo-scanners.sh');
+                $this->line('Install system-wide (readable by the queue user), on Ubuntu:');
+                $this->line('  sudo bash scripts/install-scanner-binaries-ubuntu.sh   # target scanners');
+                $this->line('  sudo bash scripts/install-repo-scanners.sh             # repository scanners');
             }
 
             return self::FAILURE;

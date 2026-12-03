@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linked apps — Hackly</title>
+<meta name="description" content="Linking a Hackly target to the GitHub repository that deploys there: what the link changes for target scans, repository scans, penetration tests, routes and compliance; from the panel and the API.">
+<link rel="canonical" href="https://hackly.web.ap.it/docs/linked-apps/">
+<meta name="author" content="Andrea Pollastri">
+<meta name="theme-color" content="#f7f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hackly">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A domain and its code, as one application">
+<meta property="og:description" content="Linking a Hackly target to the GitHub repository that deploys there: what the link changes for target scans, repository scans, penetration tests, routes and compliance; from the panel and the API.">
+<meta property="og:url" content="https://hackly.web.ap.it/docs/linked-apps/">
+<meta property="og:image" content="https://hackly.web.ap.it/og/linked-apps.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A domain and its code, as one application — Hackly, security scanning for what you own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A domain and its code, as one application">
+<meta name="twitter:description" content="Linking a Hackly target to the GitHub repository that deploys there: what the link changes for target scans, repository scans, penetration tests, routes and compliance; from the panel and the API.">
+<meta name="twitter:image" content="https://hackly.web.ap.it/og/linked-apps.png">
+<meta name="twitter:image:alt" content="A domain and its code, as one application — Hackly, security scanning for what you own">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fc4b2a4ee8">
+<script>(function(){try{var t=localStorage.getItem('hackly-docs-theme');}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hackly.web.ap.it/#website","url":"https://hackly.web.ap.it/","name":"Hackly","description":"Self-hosted attack-surface and application security scanning for Laravel teams.","inLanguage":"en","publisher":{"@id":"https://web.ap.it/#andrea"}},{"@type":"Person","@id":"https://web.ap.it/#andrea","name":"Andrea Pollastri","url":"https://web.ap.it","sameAs":["https://github.com/andreapollastri"]},{"@type":"TechArticle","headline":"A domain and its code, as one application","description":"Linking a Hackly target to the GitHub repository that deploys there: what the link changes for target scans, repository scans, penetration tests, routes and compliance; from the panel and the API.","url":"https://hackly.web.ap.it/docs/linked-apps/","image":"https://hackly.web.ap.it/og/linked-apps.png","inLanguage":"en","dateModified":"2026-12-03","author":{"@id":"https://web.ap.it/#andrea"},"isPartOf":{"@id":"https://hackly.web.ap.it/#website"},"about":{"@type":"SoftwareApplication","name":"Hackly"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hackly","item":"https://hackly.web.ap.it/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://hackly.web.ap.it/docs/"},{"@type":"ListItem","position":3,"name":"Linked apps","item":"https://hackly.web.ap.it/docs/linked-apps/"}]}]}</script></head>
+<body class="layout-docs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="/" aria-label="Hackly — home"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span><span class="ver">v2.0.0</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/docs/" aria-current="page">Docs</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/how-it-works/">How it works</a><a href="/docs/scans/">Scanners</a><a href="/docs/api/">API</a><a href="/docs/whats-new/">What’s new</a>    </nav>
+    <div class="header-actions">
+      <button type="button" class="search-btn" data-search aria-label="Search the docs"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="label">Search the docs…</span><kbd data-kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" href="https://github.com/andreapollastri/hackly" aria-label="Hackly on GitHub"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark"><svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" class="icon-btn menu-btn" data-menu aria-label="Menu" aria-expanded="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs">
+  <nav class="docs-nav" aria-label="Documentation">
+          <h5>Start</h5>
+      <ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul>
+          <h5>Assets</h5>
+      <ul><li><a href="/docs/targets/">Targets &amp; ownership</a></li><li><a href="/docs/repositories/">Repositories</a></li><li><a href="/docs/linked-apps/" aria-current="page">Linked apps</a></li></ul>
+          <h5>Scanning</h5>
+      <ul><li><a href="/docs/scans/">Scans</a></li><li><a href="/docs/findings/">Findings &amp; triage</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/compliance/">Compliance</a></li></ul>
+          <h5>Operate</h5>
+      <ul><li><a href="/docs/scanner-binaries/">Scanner binaries</a></li><li><a href="/docs/users-and-two-factor/">Users &amp; two-factor</a></li><li><a href="/docs/notifications-and-digest/">Notifications &amp; digest</a></li><li><a href="/docs/updates/">Updates</a></li><li><a href="/docs/production/">In production</a></li></ul>
+          <h5>Reference</h5>
+      <ul><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/api/">API</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/compared/">Compared</a></li></ul>
+      </nav>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Assets</span></nav>
+    <header class="docs-head">
+      <h1>A domain and its code, as one application</h1>
+      <p class="lead">A link says “this repository is what runs on this domain”. It is optional — each side can be scanned alone — and it lets Hackly scan, test and score the two as one application.</p>    </header>
+    <article class="prose">
+<h2 id="create">Create a link<a class="anchor" href="#create" aria-label="Link to this section">#</a></h2>
+<p>From either side: <strong>Linked repositories</strong> on a target, <strong>Linked targets</strong> on a repository, or the repositories of a penetration test. A target can have several repositories (a front end and an API), and a repository several targets (production and staging).</p>
+<div class="code"><div class="code-bar"><span>HTTP</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code>PUT /api/v1/targets/{id}/repositories    {&quot;repository_ids&quot;: [&quot;…&quot;, &quot;…&quot;]}
+PUT /api/v1/repositories/{id}/targets    {&quot;target_ids&quot;: [&quot;…&quot;]}</code></pre></div>
+<h2 id="what-changes">What the link changes<a class="anchor" href="#what-changes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Where</th><th>With a link</th></tr></thead><tbody><tr><td>Target scan</td><td><em>Also scan linked repositories</em> is on by default in the Start scan dialog. CLI: <code>--include-repos</code></td></tr><tr><td>Repository scan</td><td><em>Also deep-scan linked targets</em> is on when a linked target is verified: DAST of the domain plus the Laravel live probes. CLI: <code>--include-targets</code></td></tr><tr><td>Penetration test</td><td>Always queues a deep scan of each linked, active repository. That scan does not start a second DAST of the same host</td></tr><tr><td>Routes</td><td>A repository scan remembers the Laravel routes and the Next.js <code>app/</code> and <code>pages/</code> routes it found. The next DAST and penetration test of the linked domain request them. An ordinary page that answers is not a finding</td></tr><tr><td>Compliance</td><td>The pair is one line, <code>shop.acme.dev + acme/shop</code>, with the findings of both. An unlinked target or repository is a line of its own</td></tr></tbody></table></div><p>Routes are stored when the repository scan finishes: a penetration test started in the same minute uses the routes of the previous scan, while the deep code scan queued beside it is fresh.</p>
+<h2 id="modes">Scan modes<a class="anchor" href="#modes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Goal</th><th>Panel</th><th>Shell</th></tr></thead><tbody><tr><td>Target only</td><td>Start scan, the toggle off</td><td><code>hackly:scan acme.dev</code></td></tr><tr><td>Target and its code</td><td>Start scan, <em>Also scan linked repositories</em> on</td><td><code>hackly:scan acme.dev --include-repos</code></td></tr><tr><td>Repository only</td><td>Scan now, the toggle off</td><td><code>hackly:repo-scan acme/shop</code></td></tr><tr><td>Repository and its domains</td><td>Scan now, <em>Also deep-scan linked targets</em> on</td><td><code>hackly:repo-scan acme/shop --include-targets</code></td></tr><tr><td>Penetration test</td><td>Penetration tests → Start</td><td><code>POST /api/v1/penetration-tests/{id}/run</code></td></tr></tbody></table></div><p>The Laravel live probes run only in a repository scan that includes its linked targets. A repository scan queued by a penetration test is a deep code scan and does not start them again.</p>
+    </article>
+    <nav class="pager" aria-label="Next and previous">
+      <a class="prev" href="/docs/repositories/"><small>← Previous</small>Repositories</a>      <a class="next" href="/docs/scans/"><small>Next →</small>Scans</a>    </nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+          <h5>On this page</h5>
+      <ul><li class=""><a href="#create">Create a link</a></li><li class=""><a href="#what-changes">What the link changes</a></li><li class=""><a href="#modes">Scan modes</a></li></ul>
+        <a class="edit" href="https://github.com/andreapollastri/hackly/edit/main/tools/docs-site/pages/linked-apps.php"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page</a>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span></a>
+        <p>Security scanning for what you own.<br>Open source, MIT. Made in Milan by <a href="https://web.ap.it">Andrea Pollastri</a>.</p>
+      </div>
+      <div><h4>Start</h4><ul><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul></div>
+      <div><h4>Docs</h4><ul><li><a href="/docs/targets/">Targets</a></li><li><a href="/docs/findings/">Findings</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/api/">API</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://github.com/andreapollastri/hackly">GitHub</a></li><li><a href="https://github.com/andreapollastri/hackly/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/andreapollastri/hackly/releases">Releases</a></li><li><a href="https://github.com/andreapollastri/hackly/issues">Issues</a></li></ul></div>
+      <div><h4>Family</h4><ul><li><a href="https://checkpoint.web.ap.it/">Checkpoint</a></li><li><a href="https://cipi.sh/">Cipi</a></li><li><a href="https://studio.web.ap.it/">Studio</a></li><li><a href="https://larapilot.web.ap.it/">Larapilot</a></li><li><a href="https://boogle.web.ap.it/">Boogle</a></li></ul></div>
+    </div>
+    <p class="footer-note">Scan only the domains and repositories you are authorized to assess: unauthorized scanning may be illegal where you are, and where the target is. Hackly waits for a DNS record before it scans a domain, and that is a gate, not a permission. Nmap, Nuclei, OWASP ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks and Checkov belong to their projects; Hackly runs them, it does not ship them.</p>
+    <div class="footer-bottom"><span>© 2026 Andrea Pollastri · MIT License</span><span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span></div>
+  </div>
+</footer>
+<div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-panel">
+    <label class="search-input"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only">Search the docs</span><input type="search" placeholder="Search the docs — profiles, DNS, commands…" autocomplete="off" spellcheck="false"></label>
+    <div class="search-results" role="listbox" aria-label="Results"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span></div>
+  </div>
+</div>
+<script src="/assets/site.js?v=d48463f542" defer></script>
+</body>
+</html>

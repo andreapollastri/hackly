@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Findings &amp; triage — Hackly</title>
+<meta name="description" content="Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.">
+<link rel="canonical" href="https://hackly.web.ap.it/docs/findings/">
+<meta name="author" content="Andrea Pollastri">
+<meta name="theme-color" content="#f7f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hackly">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Findings: one list, four states, a memory">
+<meta property="og:description" content="Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.">
+<meta property="og:url" content="https://hackly.web.ap.it/docs/findings/">
+<meta property="og:image" content="https://hackly.web.ap.it/og/findings.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Findings: one list, four states, a memory — Hackly, security scanning for what you own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Findings: one list, four states, a memory">
+<meta name="twitter:description" content="Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.">
+<meta name="twitter:image" content="https://hackly.web.ap.it/og/findings.png">
+<meta name="twitter:image:alt" content="Findings: one list, four states, a memory — Hackly, security scanning for what you own">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fc4b2a4ee8">
+<script>(function(){try{var t=localStorage.getItem('hackly-docs-theme');}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hackly.web.ap.it/#website","url":"https://hackly.web.ap.it/","name":"Hackly","description":"Self-hosted attack-surface and application security scanning for Laravel teams.","inLanguage":"en","publisher":{"@id":"https://web.ap.it/#andrea"}},{"@type":"Person","@id":"https://web.ap.it/#andrea","name":"Andrea Pollastri","url":"https://web.ap.it","sameAs":["https://github.com/andreapollastri"]},{"@type":"TechArticle","headline":"Findings: one list, four states, a memory","description":"Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.","url":"https://hackly.web.ap.it/docs/findings/","image":"https://hackly.web.ap.it/og/findings.png","inLanguage":"en","dateModified":"2026-12-03","author":{"@id":"https://web.ap.it/#andrea"},"isPartOf":{"@id":"https://hackly.web.ap.it/#website"},"about":{"@type":"SoftwareApplication","name":"Hackly"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hackly","item":"https://hackly.web.ap.it/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://hackly.web.ap.it/docs/"},{"@type":"ListItem","position":3,"name":"Findings & triage","item":"https://hackly.web.ap.it/docs/findings/"}]}]}</script></head>
+<body class="layout-docs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="/" aria-label="Hackly — home"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span><span class="ver">v2.0.0</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/docs/" aria-current="page">Docs</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/how-it-works/">How it works</a><a href="/docs/scans/">Scanners</a><a href="/docs/api/">API</a><a href="/docs/whats-new/">What’s new</a>    </nav>
+    <div class="header-actions">
+      <button type="button" class="search-btn" data-search aria-label="Search the docs"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="label">Search the docs…</span><kbd data-kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" href="https://github.com/andreapollastri/hackly" aria-label="Hackly on GitHub"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark"><svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" class="icon-btn menu-btn" data-menu aria-label="Menu" aria-expanded="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs">
+  <nav class="docs-nav" aria-label="Documentation">
+          <h5>Start</h5>
+      <ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul>
+          <h5>Assets</h5>
+      <ul><li><a href="/docs/targets/">Targets &amp; ownership</a></li><li><a href="/docs/repositories/">Repositories</a></li><li><a href="/docs/linked-apps/">Linked apps</a></li></ul>
+          <h5>Scanning</h5>
+      <ul><li><a href="/docs/scans/">Scans</a></li><li><a href="/docs/findings/" aria-current="page">Findings &amp; triage</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/compliance/">Compliance</a></li></ul>
+          <h5>Operate</h5>
+      <ul><li><a href="/docs/scanner-binaries/">Scanner binaries</a></li><li><a href="/docs/users-and-two-factor/">Users &amp; two-factor</a></li><li><a href="/docs/notifications-and-digest/">Notifications &amp; digest</a></li><li><a href="/docs/updates/">Updates</a></li><li><a href="/docs/production/">In production</a></li></ul>
+          <h5>Reference</h5>
+      <ul><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/api/">API</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/compared/">Compared</a></li></ul>
+      </nav>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Scanning</span></nav>
+    <header class="docs-head">
+      <h1>Findings: one list, four states, a memory</h1>
+      <p class="lead">Every scanner, on targets and repositories alike, reports into one list ranked High to Low. Triage there is four states and a note — and Hackly remembers it across every later scan.</p>    </header>
+    <article class="prose">
+<figure class="shot clip-figure"><div class="clips clips-single" data-clips><figure class="clips-player"><div class="clips-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="clips-url" data-clips-url>hackly.acme.test/findings</span><span class="clips-ctl"><button type="button" data-clips-prev aria-label="Previous screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-clips-pp aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><button type="button" data-clips-next aria-label="Next screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" data-clips-full aria-label="Full screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></span></div><div class="clips-stage" role="img" aria-label="Triage, not noise: Four states and a note"><img class="clips-img on" src="/img/shots/findings.webp?v=15e12a2a53" alt="" decoding="async"><img class="clips-img" alt="" decoding="async"><div class="clips-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.8 19 5 3z" fill="#fff" stroke="#151820" stroke-width="1.4" stroke-linejoin="round"/></svg></div><button type="button" class="clips-big" data-clips-pp aria-label="Play"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><figcaption class="clips-cap"><span class="clips-steps" data-clips-steps></span><span class="clips-title" data-clips-title>Triage, not noise</span><span class="clips-text" aria-live="polite" data-clips-cap>Every scanner reports into one list, High first, with the asset each finding belongs to.</span></figcaption></figure><ul class="clips-fallback"><li>Every scanner reports into one list, High first, with the asset each finding belongs to.</li><li>Open, Acknowledged, Fixed, False positive. Passed checks stay hidden until you ask.</li><li>A row opens the finding beside the list.</li><li>Where it lives, which scan saw it last, CVE links and PHP reachability.</li><li>The evidence, readable.</li><li>Copy it as Markdown or as a prompt for an AI, or share a public link you can turn off.</li><li>A false positive needs a note, and stays dismissed when it is found again.</li></ul><script type="application/json" class="clips-data">{"clips":{"triage":{"title":"Triage, not noise","sub":"Four states and a note","shots":[{"img":"findings","cam":[1,0.5,0],"cur":[0.5,0.393],"cap":"Every scanner reports into one list, High first, with the asset each finding belongs to.","ms":2800},{"img":"findings","cam":[1.7,0.32,0.27],"cur":[0.26,0.282],"cap":"Open, Acknowledged, Fixed, False positive. Passed checks stay hidden until you ask.","ms":2800},{"img":"findings","cam":[1.6,0.55,0.32],"cur":[0.45,0.393],"click":true,"cap":"A row opens the finding beside the list.","ms":2200},{"img":"finding-detail","cam":[1.6,0.77,0.36],"cur":[0.583,0.466],"cap":"Where it lives, which scan saw it last, CVE links and PHP reachability.","ms":2800},{"img":"finding-detail","cam":[1.7,0.77,0.62],"cur":[0.6,0.62],"cap":"The evidence, readable.","ms":2200},{"img":"finding-detail","cam":[1.6,0.77,0.85],"cur":[0.711,0.885],"click":true,"cap":"Copy it as Markdown or as a prompt for an AI, or share a public link you can turn off.","ms":3000},{"img":"finding-detail","cam":[1.7,0.77,0.24],"cur":[0.791,0.261],"click":true,"cap":"A false positive needs a note, and stays dismissed when it is found again.","ms":3000}]}},"order":["triage"],"imgs":{"findings":{"src":"/img/shots/findings.webp?v=15e12a2a53","dark":"/img/shots/findings-dark.webp?v=2de6cb89e7","ar":0.625,"url":"hackly.acme.test/findings"},"finding-detail":{"src":"/img/shots/finding-detail.webp?v=1962577e2c","dark":"/img/shots/finding-detail-dark.webp?v=3d2de859e2","ar":0.625,"url":"hackly.acme.test/findings"}}}</script></div><figcaption>Open a finding beside the list, read it, triage it, share it.</figcaption></figure>
+<h2 id="states">The four states<a class="anchor" href="#states" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>Open</td><td>Reported, not triaged yet</td></tr><tr><td>Acknowledged</td><td>Someone owns it. It stays under <em>Needs attention</em> on the Overview until it is fixed</td></tr><tr><td>Fixed</td><td>Marked by you. A target finding also closes on its own when a later scan of the same checks no longer reports it</td></tr><tr><td>False positive</td><td>Dismissed, with a note that is required and stays on the finding. Found again, it stays dismissed</td></tr></tbody></table></div><p>A <strong>Fixed</strong> finding that a later scan reports again is <strong>reopened</strong>: regressions surface without anyone looking for them. A false positive is the exception, on purpose — the note says why it is not a problem, and a scanner repeating itself does not change that.</p>
+<p>Passed checks — a Checkpoint check that found nothing, a header that is set — are recorded too, and hidden until you ask for them with the <em>Passed checks</em> filter.</p>
+<h2 id="list">The list<a class="anchor" href="#list" aria-label="Link to this section">#</a></h2>
+<figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>hackly.acme.test/findings</span></div><a href="/img/shots/findings.webp?v=15e12a2a53" data-dark="/img/shots/findings-dark.webp?v=2de6cb89e7" data-zoom aria-label="Open the full screenshot: The Findings list: status tabs, search, filters, and rows with severity, subject, scanner and status"><img class="th-light" src="/img/shots/findings.webp?v=15e12a2a53" srcset="/img/shots/findings-1080.webp?v=5b80810e4e 1080w, /img/shots/findings.webp?v=15e12a2a53 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="The Findings list: status tabs, search, filters, and rows with severity, subject, scanner and status" loading="lazy" decoding="async"><img class="th-dark" src="/img/shots/findings-dark.webp?v=2de6cb89e7" srcset="/img/shots/findings-dark-1080.webp?v=6cc3dc1591 1080w, /img/shots/findings-dark.webp?v=2de6cb89e7 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="The Findings list: status tabs, search, filters, and rows with severity, subject, scanner and status" loading="lazy" decoding="async"></a></div></figure><ul>
+  <li><strong>Tabs</strong> by status: Open, Acknowledged, Fixed, False positive, All.</li>
+  <li><strong>Filters</strong>: severity, scanner, target, repository, reachability, passed checks; a search on the title and the CVE; sorting by severity, date or title. They live in the address, so a filtered view can be bookmarked or sent.</li>
+  <li><strong>Bulk triage</strong>: select rows, then acknowledge, fix or dismiss them together — one note for all when it is a false positive.</li>
+  <li><strong>CSV</strong> exports what the filters show: id, severity, status, title, subject, source, category, CVE, reachability, first seen, last update and the false-positive note.</li>
+</ul>
+<p>Findings are <strong>deduplicated</strong>: the same issue reported by two tools, or by two scans, is one finding with every tool listed — not two rows.</p>
+<h2 id="detail">A finding<a class="anchor" href="#detail" aria-label="Link to this section">#</a></h2>
+<figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>hackly.acme.test/findings</span></div><a href="/img/shots/finding-detail.webp?v=1962577e2c" data-dark="/img/shots/finding-detail-dark.webp?v=3d2de859e2" data-zoom aria-label="Open the full screenshot: A finding opened beside the list: triage buttons, subject, scan, severity, reachability, evidence and sharing"><img class="th-light" src="/img/shots/finding-detail.webp?v=1962577e2c" srcset="/img/shots/finding-detail-1080.webp?v=6c5bf6ef10 1080w, /img/shots/finding-detail.webp?v=1962577e2c 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="A finding opened beside the list: triage buttons, subject, scan, severity, reachability, evidence and sharing" loading="lazy" decoding="async"><img class="th-dark" src="/img/shots/finding-detail-dark.webp?v=3d2de859e2" srcset="/img/shots/finding-detail-dark-1080.webp?v=757dcc3264 1080w, /img/shots/finding-detail-dark.webp?v=3d2de859e2 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="A finding opened beside the list: triage buttons, subject, scan, severity, reachability, evidence and sharing" loading="lazy" decoding="async"></a></div></figure><p>A row opens the finding beside the list, so the list keeps its place. The triage buttons are at the top; below, the target or repository it belongs to, the scan that last detected it, when it was first seen and last updated, its CVE or advisory, reachability, confidence and the noise filter for dependencies, the evidence as the scanner reported it, and — when there is one — a command to reproduce it. A finding also has a page of its own at <code>/findings/{id}</code>.</p>
+<h3 id="copy">Copy it, for a person or an AI<a class="anchor" href="#copy" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li><strong>Copy Markdown</strong> puts the whole finding on the clipboard — severity, subject, evidence, references, and the false-positive note if any — for an issue tracker or a chat.</li>
+  <li><strong>Copy AI prompt</strong> wraps the same write-up in a request for the root cause, a fix, and how to verify it. Paste it into the assistant of your choice; Hackly sends nothing anywhere.</li>
+</ul>
+<h3 id="share">Share a public link<a class="anchor" href="#share" aria-label="Link to this section">#</a></h3>
+<p><strong>Create public link</strong> publishes a read-only page of the finding at <code>/f/</code> and forty random characters — for a contractor or a vendor without an account. It does not say who published it. <strong>Unshare</strong> and the address stops working; sharing again makes a new one. The page can be fetched as text too:</p>
+<div class="code"><div class="code-bar"><span>URL</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code>https://hackly.acme.test/f/{hash}?format=markdown
+https://hackly.acme.test/f/{hash}?format=prompt</code></pre></div>
+<h2 id="api">From the API<a class="anchor" href="#api" aria-label="Link to this section">#</a></h2>
+<div class="code"><div class="code-bar"><span>HTTP</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code>GET   /api/v1/findings?status=open&amp;severity=high
+GET   /api/v1/findings/{id}/markdown
+GET   /api/v1/findings/{id}/prompt
+PATCH /api/v1/findings/{id}            {&quot;status&quot;: &quot;false_positive&quot;, &quot;note&quot;: &quot;Test fixture, not a real key.&quot;}
+POST  /api/v1/findings/triage          {&quot;ids&quot;: [&quot;…&quot;, &quot;…&quot;], &quot;status&quot;: &quot;ack&quot;}
+POST  /api/v1/findings/{id}/share</code></pre></div><p>The <a href="/docs/api/#ci-gate">CI gate</a> turns the open findings into a pass or a fail for a pipeline.</p>
+    </article>
+    <nav class="pager" aria-label="Next and previous">
+      <a class="prev" href="/docs/scans/"><small>← Previous</small>Scans</a>      <a class="next" href="/docs/penetration-tests/"><small>Next →</small>Penetration tests</a>    </nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+          <h5>On this page</h5>
+      <ul><li class=""><a href="#states">The four states</a></li><li class=""><a href="#list">The list</a></li><li class=""><a href="#detail">A finding</a></li><li class="sub"><a href="#copy">Copy it, for a person or an AI</a></li><li class="sub"><a href="#share">Share a public link</a></li><li class=""><a href="#api">From the API</a></li></ul>
+        <a class="edit" href="https://github.com/andreapollastri/hackly/edit/main/tools/docs-site/pages/findings.php"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page</a>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span></a>
+        <p>Security scanning for what you own.<br>Open source, MIT. Made in Milan by <a href="https://web.ap.it">Andrea Pollastri</a>.</p>
+      </div>
+      <div><h4>Start</h4><ul><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul></div>
+      <div><h4>Docs</h4><ul><li><a href="/docs/targets/">Targets</a></li><li><a href="/docs/findings/">Findings</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/api/">API</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://github.com/andreapollastri/hackly">GitHub</a></li><li><a href="https://github.com/andreapollastri/hackly/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/andreapollastri/hackly/releases">Releases</a></li><li><a href="https://github.com/andreapollastri/hackly/issues">Issues</a></li></ul></div>
+      <div><h4>Family</h4><ul><li><a href="https://checkpoint.web.ap.it/">Checkpoint</a></li><li><a href="https://cipi.sh/">Cipi</a></li><li><a href="https://studio.web.ap.it/">Studio</a></li><li><a href="https://larapilot.web.ap.it/">Larapilot</a></li><li><a href="https://boogle.web.ap.it/">Boogle</a></li></ul></div>
+    </div>
+    <p class="footer-note">Scan only the domains and repositories you are authorized to assess: unauthorized scanning may be illegal where you are, and where the target is. Hackly waits for a DNS record before it scans a domain, and that is a gate, not a permission. Nmap, Nuclei, OWASP ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks and Checkov belong to their projects; Hackly runs them, it does not ship them.</p>
+    <div class="footer-bottom"><span>© 2026 Andrea Pollastri · MIT License</span><span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span></div>
+  </div>
+</footer>
+<div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-panel">
+    <label class="search-input"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only">Search the docs</span><input type="search" placeholder="Search the docs — profiles, DNS, commands…" autocomplete="off" spellcheck="false"></label>
+    <div class="search-results" role="listbox" aria-label="Results"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span></div>
+  </div>
+</div>
+<script src="/assets/site.js?v=d48463f542" defer></script>
+</body>
+</html>

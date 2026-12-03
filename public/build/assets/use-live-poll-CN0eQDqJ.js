@@ -1,0 +1,1 @@
+import{Xt as e,Y as t,q as n}from"./app-DfolTbKa.js";var r=e(t(),1);function i(e,t,i=4e3){let{start:a,stop:o}=n(i,{only:t},{autoStart:!1,keepAlive:!1});(0,r.useEffect)(()=>(e?a():o(),()=>o()),[e])}export{i as t};

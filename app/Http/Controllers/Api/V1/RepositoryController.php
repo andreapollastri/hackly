@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\RegisterRepository;
 use App\Domain\RepoScanning\Services\GithubClient;
 use App\Domain\RepoScanning\Services\RepoScanDispatcher;
 use App\Enums\ScanProfile;
-use App\Filament\Resources\Repositories\RepositoryResource as RepositoryForm;
 use App\Http\Resources\RepoScanResource;
 use App\Http\Resources\RepositoryResource;
 use App\Models\Asset;
+use App\Models\GithubCredential;
 use App\Models\Repository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,13 +41,12 @@ class RepositoryController extends ApiController
 
         $this->assertIds(Asset::class, $data['target_ids'] ?? []);
 
-        $attributes = $this->domain(fn (): array => RepositoryForm::hydrateFromGithub($data));
-
-        $repository = Repository::query()->create($attributes);
-
-        if (! empty($data['target_ids'])) {
-            $repository->assets()->sync($data['target_ids']);
-        }
+        $repository = $this->domain(fn (): Repository => app(RegisterRepository::class)->handle(
+            $data['full_name'],
+            GithubCredential::query()->findOrFail($data['github_credential_id']),
+            targetIds: $data['target_ids'] ?? [],
+            userId: $request->user()?->id,
+        ));
 
         return (new RepositoryResource($repository->load('assets:id,value')))
             ->response()

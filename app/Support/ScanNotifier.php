@@ -3,12 +3,9 @@
 namespace App\Support;
 
 use App\Enums\ScanStatus;
-use App\Filament\Resources\RepoScans\RepoScanResource;
-use App\Filament\Resources\Scans\ScanResource;
 use App\Models\RepoScan;
 use App\Models\Scan;
-use Filament\Actions\Action;
-use Filament\Notifications\Notification;
+use App\Notifications\AppNotification;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
@@ -29,35 +26,29 @@ class ScanNotifier
 
             $summary = $scan->findingsSeveritySummary();
             $subject = $scan->subjectName();
-            $isRepo = $scan instanceof RepoScan;
-            $url = $isRepo
-                ? RepoScanResource::getUrl('view', ['record' => $scan], panel: 'admin')
-                : ScanResource::getUrl('view', ['record' => $scan], panel: 'admin');
-
-            $notification = Notification::make()
-                ->title($scan->status === ScanStatus::Completed
-                    ? "Scan of {$subject} completed"
-                    : "Scan of {$subject} failed")
-                ->actions([
-                    Action::make('view')
-                        ->label('View results')
-                        ->button()
-                        ->url($url)
-                        ->markAsRead(),
-                ]);
+            $url = $scan instanceof RepoScan
+                ? route('repo-scans.show', $scan)
+                : route('scans.show', $scan);
 
             if ($scan->status === ScanStatus::Completed) {
-                $notification
-                    ->body(sprintf('%d high · %d medium · %d low', $summary['high'], $summary['medium'], $summary['low']))
-                    ->icon($summary['high'] > 0 ? 'heroicon-o-fire' : 'heroicon-o-check-circle')
-                    ->iconColor($summary['high'] > 0 ? 'danger' : 'success');
+                $notification = new AppNotification(
+                    title: "Scan of {$subject} completed",
+                    body: sprintf('%d high · %d medium · %d low', $summary['high'], $summary['medium'], $summary['low']),
+                    tone: $summary['high'] > 0 ? 'danger' : 'success',
+                    url: $url,
+                    action: 'View results',
+                );
             } else {
-                $notification
-                    ->body($scan->error_message ?: 'All tasks failed. Open the scan to see each task error.')
-                    ->danger();
+                $notification = new AppNotification(
+                    title: "Scan of {$subject} failed",
+                    body: $scan->error_message ?: 'All tasks failed. Open the scan to see each task error.',
+                    tone: 'danger',
+                    url: $url,
+                    action: 'View scan',
+                );
             }
 
-            $notification->sendToDatabase($user);
+            $user->notify($notification);
         } catch (Throwable $e) {
             Log::warning('hackly.scan.notify_failed', ['scan_id' => $scan->getKey(), 'error' => $e->getMessage()]);
         }

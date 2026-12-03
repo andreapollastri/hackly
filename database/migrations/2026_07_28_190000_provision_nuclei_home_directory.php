@@ -20,7 +20,7 @@ return new class extends Migration
         // Safe after deploy/migrate: drop stale config/route/view caches.
         try {
             Artisan::call('optimize:clear');
-        } catch (\Throwable) {
+        } catch (Throwable) {
             // Ignore when running outside a full app bootstrap context.
         }
     }

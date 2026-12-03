@@ -2,12 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasDescription;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum ScanTaskType: string implements HasDescription, HasIcon, HasLabel
+enum ScanTaskType: string
 {
     case DnsInfo = 'dns_info';
     case MailSecurity = 'mail_security';
@@ -105,27 +100,30 @@ enum ScanTaskType: string implements HasDescription, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::DnsInfo => Heroicon::OutlinedServerStack,
-            self::MailSecurity => Heroicon::OutlinedEnvelope,
-            self::TlsCheck => Heroicon::OutlinedLockClosed,
-            self::PortScan => Heroicon::OutlinedSignal,
-            self::SubdomainEnum => Heroicon::OutlinedGlobeAlt,
-            self::OriginExposure => Heroicon::OutlinedServer,
-            self::TechFingerprint => Heroicon::OutlinedFingerPrint,
-            self::PathDiscovery => Heroicon::OutlinedFolderOpen,
-            self::NucleiOwasp => Heroicon::OutlinedBugAnt,
-            self::ZapBaseline => Heroicon::OutlinedBolt,
-            self::PentestPorts => Heroicon::OutlinedSignal,
-            self::PentestApi => Heroicon::OutlinedCodeBracket,
-            self::PentestLogin => Heroicon::OutlinedKey,
-            self::PentestSurface => Heroicon::OutlinedGlobeAlt,
-            self::ZapPentest => Heroicon::OutlinedBolt,
-            self::NucleiPentest => Heroicon::OutlinedBugAnt,
-            self::WpScan => Heroicon::OutlinedGlobeAlt,
-            self::Nikto => Heroicon::OutlinedServer,
+            self::DnsInfo => 'server',
+            self::MailSecurity => 'mail',
+            self::TlsCheck => 'lock',
+            self::PortScan => 'radar',
+            self::SubdomainEnum => 'globe',
+            self::OriginExposure => 'server-cog',
+            self::TechFingerprint => 'fingerprint',
+            self::PathDiscovery => 'folder-open',
+            self::NucleiOwasp => 'bug',
+            self::ZapBaseline => 'zap',
+            self::PentestPorts => 'radar',
+            self::PentestApi => 'code',
+            self::PentestLogin => 'key-round',
+            self::PentestSurface => 'globe',
+            self::ZapPentest => 'zap',
+            self::NucleiPentest => 'bug',
+            self::WpScan => 'globe',
+            self::Nikto => 'server-cog',
         };
     }
 }

@@ -1,0 +1,146 @@
+[
+    {
+        "slug": "404.html",
+        "title": "Page not found",
+        "kicker": "Hackly",
+        "path": "/404.html"
+    },
+    {
+        "slug": "api",
+        "title": "The API: everything the panel does, {over HTTP}",
+        "kicker": "Docs · Reference",
+        "path": "/docs/api/"
+    },
+    {
+        "slug": "commands",
+        "title": "Every command, {from the shell}",
+        "kicker": "Docs · Reference",
+        "path": "/docs/commands/"
+    },
+    {
+        "slug": "compared",
+        "title": "Hackly compared with {Aikido, Detectify} and the rest",
+        "kicker": "Docs · Reference",
+        "path": "/docs/compared/"
+    },
+    {
+        "slug": "compliance",
+        "title": "Compliance: {evidence} from scans you already ran",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/compliance/"
+    },
+    {
+        "slug": "configuration",
+        "title": "Configuration: {every setting}, in .env",
+        "kicker": "Docs · Reference",
+        "path": "/docs/configuration/"
+    },
+    {
+        "slug": "docs",
+        "title": "The Hackly documentation",
+        "kicker": "Docs",
+        "path": "/docs/"
+    },
+    {
+        "slug": "findings",
+        "title": "Findings: one list, {four states}, a memory",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/findings/"
+    },
+    {
+        "slug": "home",
+        "title": "Scan what you own. {Fix what matters.}",
+        "kicker": "Security scanning, self-hosted",
+        "path": "/"
+    },
+    {
+        "slug": "how-it-works",
+        "title": "One week at Acme, {screen by screen}",
+        "kicker": "Docs · Start",
+        "path": "/docs/how-it-works/"
+    },
+    {
+        "slug": "linked-apps",
+        "title": "A domain and its code, {as one application}",
+        "kicker": "Docs · Assets",
+        "path": "/docs/linked-apps/"
+    },
+    {
+        "slug": "notifications-and-digest",
+        "title": "Notifications, and {the week by email}",
+        "kicker": "Docs · Operate",
+        "path": "/docs/notifications-and-digest/"
+    },
+    {
+        "slug": "penetration-tests",
+        "title": "Penetration tests: {one engagement}, on a host you proved",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/penetration-tests/"
+    },
+    {
+        "slug": "production",
+        "title": "Running Hackly {in production}",
+        "kicker": "Docs · Operate",
+        "path": "/docs/production/"
+    },
+    {
+        "slug": "quickstart",
+        "title": "From a clone to {your first scan}",
+        "kicker": "Docs · Quickstart",
+        "path": "/docs/quickstart/"
+    },
+    {
+        "slug": "repositories",
+        "title": "GitHub repositories: {the code} behind the domain",
+        "kicker": "Docs · Assets",
+        "path": "/docs/repositories/"
+    },
+    {
+        "slug": "scanner-binaries",
+        "title": "The scanners Hackly runs, {and where it finds them}",
+        "kicker": "Docs · Operate",
+        "path": "/docs/scanner-binaries/"
+    },
+    {
+        "slug": "scans",
+        "title": "Scans: {profiles that say} what they run",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/scans/"
+    },
+    {
+        "slug": "security",
+        "title": "The security model: {ownership first}",
+        "kicker": "Docs · Reference",
+        "path": "/docs/security/"
+    },
+    {
+        "slug": "targets",
+        "title": "Targets, and {the DNS record} that unlocks them",
+        "kicker": "Docs · Assets",
+        "path": "/docs/targets/"
+    },
+    {
+        "slug": "updates",
+        "title": "Hackly {keeps itself} up to date",
+        "kicker": "Docs · Operate",
+        "path": "/docs/updates/"
+    },
+    {
+        "slug": "upgrading",
+        "title": "Upgrading {from 1.x to 2.0}",
+        "kicker": "Docs · Start",
+        "path": "/docs/upgrading/"
+    },
+    {
+        "slug": "users-and-two-factor",
+        "title": "Users, passwords and {two-factor}",
+        "kicker": "Docs · Operate",
+        "path": "/docs/users-and-two-factor/"
+    },
+    {
+        "slug": "whats-new",
+        "title": "Hackly 2.0: {a new panel}, the same data",
+        "kicker": "Docs · What’s new",
+        "path": "/docs/whats-new/"
+    }
+]

@@ -7,11 +7,11 @@ use App\Domain\Scanning\Services\ScanDispatcher;
 use App\Enums\AssetStatus;
 use App\Enums\AssetType;
 use App\Enums\ScanProfile;
-use App\Filament\Resources\Assets\AssetResource as AssetForm;
 use App\Http\Resources\ScanResource;
 use App\Http\Resources\TargetResource;
 use App\Models\Asset;
 use App\Models\Repository;
+use App\Support\Domains;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -33,13 +33,13 @@ class TargetController extends ApiController
 
     public function store(Request $request): JsonResponse
     {
-        $domain = AssetForm::normalizeDomain((string) $request->input('domain', $request->input('value')));
+        $domain = Domains::normalize((string) $request->input('domain', $request->input('value')));
 
         $data = validator([
             'domain' => $domain,
             'authorization_note' => $request->input('authorization_note'),
         ], [
-            'domain' => ['required', 'string', 'max:253', 'regex:/^(?!-)(?:[a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i', 'unique:assets,value'],
+            'domain' => ['required', 'string', 'max:253', 'regex:'.Domains::PATTERN, 'unique:assets,value'],
             'authorization_note' => ['nullable', 'string', 'max:1000'],
         ])->validate();
 
@@ -78,9 +78,9 @@ class TargetController extends ApiController
                 $this->fail('The domain is locked after DNS verification.');
             }
 
-            $domain = AssetForm::normalizeDomain((string) ($data['domain'] ?? $data['value']));
+            $domain = Domains::normalize((string) ($data['domain'] ?? $data['value']));
             validator(['domain' => $domain], [
-                'domain' => ['required', 'regex:/^(?!-)(?:[a-z0-9-]{1,63}\.)+[a-z]{2,63}$/i', Rule::unique('assets', 'value')->ignore($target->id)],
+                'domain' => ['required', 'regex:'.Domains::PATTERN, Rule::unique('assets', 'value')->ignore($target->id)],
             ])->validate();
             $target->value = $domain;
         }

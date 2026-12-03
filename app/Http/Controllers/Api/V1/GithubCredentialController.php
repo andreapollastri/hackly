@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\SaveGithubCredential;
 use App\Domain\RepoScanning\Services\GithubClient;
-use App\Filament\Resources\GithubCredentials\GithubCredentialResource as CredentialForm;
 use App\Http\Resources\GithubCredentialResource;
 use App\Models\GithubCredential;
 use Illuminate\Http\JsonResponse;
@@ -28,7 +28,7 @@ class GithubCredentialController extends ApiController
             'token' => ['required', 'string', 'min:8'],
         ]);
 
-        $credential = CredentialForm::createCredential($data);
+        $credential = app(SaveGithubCredential::class)->create($data['name'], $data['token'], $request->user()?->id);
 
         return (new GithubCredentialResource($credential->loadCount('repositories')))
             ->response()
@@ -49,25 +49,7 @@ class GithubCredentialController extends ApiController
             'token' => ['sometimes', 'string', 'min:8'],
         ]);
 
-        if (array_key_exists('name', $data)) {
-            $credential->name = $data['name'];
-        }
-
-        if (filled($data['token'] ?? null)) {
-            $credential->token = $data['token'];
-            $credential->token_hint = GithubCredential::hintFromToken($data['token']);
-            $credential->validation_status = 'unknown';
-        }
-
-        $credential->save();
-
-        if (filled($data['token'] ?? null)) {
-            try {
-                app(GithubClient::class)->validateToken($credential);
-            } catch (\Throwable) {
-                $credential->update(['validation_status' => 'invalid', 'last_validated_at' => now()]);
-            }
-        }
+        app(SaveGithubCredential::class)->update($credential, $data['name'] ?? null, $data['token'] ?? null);
 
         return new GithubCredentialResource($credential->fresh()->loadCount('repositories'));
     }
