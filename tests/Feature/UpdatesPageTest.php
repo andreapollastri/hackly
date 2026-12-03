@@ -2,14 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Pages\Updates;
 use App\Models\User;
 use App\Updates\Updater;
 use App\Updates\UpdateState;
-use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
-use Livewire\Livewire;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class UpdatesPageTest extends TestCase
@@ -44,9 +42,13 @@ class UpdatesPageTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get('/updates')
             ->assertOk()
-            ->assertSee('1.0.0')
-            ->assertSee('Stable releases')
-            ->assertSee('The scheduler has not run in the last few minutes');
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('settings/updates')
+                ->where('version', '1.0.0')
+                ->where('managed', true)
+                ->where('channel', 'stable')
+                ->where('schedulerRunning', false)
+                ->where('available', null));
     }
 
     public function test_an_administrator_asks_for_an_update_the_scheduler_starts(): void
@@ -54,37 +56,33 @@ class UpdatesPageTest extends TestCase
         $admin = User::factory()->create();
         $this->actingAs($admin);
 
-        Livewire::test(Updates::class)
-            ->assertActionHidden('update')
-            ->callAction('forceUpdate')
-            ->assertNotified('The update starts within a minute.')
-            ->assertSee('The update starts within a minute…')
-            ->assertActionDisabled('forceUpdate');
+        $this->from('/updates')->post('/updates/apply', ['force' => true])->assertRedirect('/updates');
 
         $state = app(Updater::class)->state();
         $this->assertTrue($state['requested']['force']);
         $this->assertSame($admin->email, $state['requested']['by']);
 
-        // still under way: the poll leaves the page as it is
-        Livewire::test(Updates::class)->call('pollUpdate')->assertNoRedirect();
+        $this->get('/updates')->assertInertia(fn (Assert $page) => $page->where('busy', true));
+        $this->getJson('/updates/status')->assertOk()->assertJsonPath('busy', true);
+
+        // a second request while the first is pending changes nothing
+        $this->post('/updates/apply', ['force' => false]);
+        $this->assertTrue(app(Updater::class)->state()['requested']['force']);
     }
 
     public function test_an_administrator_chooses_the_channel_and_the_nightly_update(): void
     {
         $this->actingAs(User::factory()->create());
 
-        Livewire::test(Updates::class)
-            ->callAction(TestAction::make('channel')->arguments(['channel' => 'beta']))
-            ->assertNotified('Hackly now follows the main branch.')
-            ->callAction('automatic')
-            ->assertNotified('Automatic updates are off.');
+        $this->put('/updates/channel', ['channel' => 'beta'])->assertSessionHasNoErrors();
+        $this->put('/updates/automatic', ['enabled' => false])->assertSessionHasNoErrors();
 
         $updater = app(Updater::class);
         $this->assertSame('beta', $updater->channel());
         $this->assertFalse($updater->automatic());
         $this->assertSame('unreachable', $updater->state()['waiting_reason']);
 
-        Livewire::test(Updates::class)->callAction(TestAction::make('channel')->arguments(['channel' => 'nightly']));
+        $this->put('/updates/channel', ['channel' => 'nightly'])->assertSessionHasErrors('channel');
         $this->assertSame('beta', $updater->channel());
     }
 
@@ -93,12 +91,10 @@ class UpdatesPageTest extends TestCase
         config(['updates.enabled' => false]);
         $this->actingAs(User::factory()->create());
 
-        Livewire::test(Updates::class)
-            ->assertSee('Updates are off on this installation')
-            ->assertActionDisabled('check')
-            ->assertActionDisabled('forceUpdate')
-            ->assertActionDisabled(TestAction::make('channel')->arguments(['channel' => 'beta']))
-            ->callAction('forceUpdate');
+        $this->get('/updates')->assertInertia(fn (Assert $page) => $page->where('managed', false)->where('enabled', false));
+        $this->post('/updates/apply', ['force' => true])->assertNotFound();
+        $this->post('/updates/check')->assertNotFound();
+        $this->put('/updates/channel', ['channel' => 'beta'])->assertNotFound();
 
         $this->assertFalse(app(Updater::class)->requested());
     }

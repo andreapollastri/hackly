@@ -1,0 +1,61 @@
+# Changelog
+
+All notable changes to Hackly. Releases follow [semantic versioning](https://semver.org/); the updater installs the
+release tags of the stable channel.
+
+## 2.0.0
+
+A new panel on the same engine and the same database. Upgrading from 1.x needs no data migration: see
+[Upgrading to 2.0](https://hackly.web.ap.it/docs/upgrading/).
+
+### The panel
+
+- **Filament replaced by Inertia 3, React 19 and shadcn/ui** on Tailwind CSS 4: a minimal, dense interface, designed
+  screen by screen in light and dark, with a collapsible sidebar and the theme chosen per user (light, dark, system).
+- **Built and committed** in `public/build`: installing or updating Hackly needs PHP and Composer, not Node.
+- **Command palette** (⌘K / Ctrl K): targets, repositories, penetration tests, findings by title or CVE, every page,
+  and the common actions.
+- **Overview** rebuilt: open issues with their trend, new issues by day and severity, open issues by scanner, what
+  needs attention, and a getting-started checklist on an empty workspace.
+- **Live scans**: progress, tasks and counts update in place, and stop polling when the scan ends; cancel, run again
+  and export without leaving the page.
+- **Findings**: the detail opens beside the list; bulk triage (one note for many false positives); filters by
+  severity, scanner, target, repository, reachability and passed checks, kept in the address; CSV export of what the
+  filters show.
+- **Notifications** in a bell — a scan completed (with its counts) or failed, the weekly digest — with mark all read
+  and clear. Notifications written by 1.x are shown too.
+- **Users** page under Settings; **Profile & security** with the password, two-factor and API tokens.
+- A **Documentation** link in the user menu.
+
+### Sign-in and accounts
+
+- Two-factor rebuilt on Hackly's own code, on the same columns Filament used — **setups made in 1.x keep working**:
+  authenticator app (TOTP, a code accepted once), code by email (ten minutes, hashed, at most five per ten minutes),
+  and eight one-time recovery codes.
+- Sign-in throttled: five attempts per minute per email and address, on the password and on the second step.
+- `php artisan hackly:user` creates users, resets passwords (`--generate`, `--password=`) and turns two-factor off for
+  a lost device (`--reset-2fa`).
+- Removing a user revokes their API tokens; nobody can remove themselves.
+- Conservative security headers on every response (no framing, `nosniff`, a strict referrer policy, a permissions
+  policy, `Cross-Origin-Opener-Policy`, HSTS over HTTPS).
+
+### Under the hood
+
+- Laravel 13.45, Inertia 3.8, Sanctum 4.5, Checkpoint 1.3, the Cipi agent 2.1, PHPUnit 12; `filament/filament` and
+  `phiki/phiki` removed; `pragmarx/google2fa` and `bacon/bacon-qr-code` added.
+- The lock installs on PHP 8.3 (Symfony 7.4 LTS) as well as 8.4 and 8.5.
+- `composer run setup` creates the SQLite database before migrating and no longer runs npm.
+- `hackly:check-binaries` names both install scripts when tools are missing.
+- `APP_UPDATE_ASSETS` defaults to true: a build without `public/build` (a beta commit) is built with npm, releases
+  never need it.
+- Tests cover every page of the panel, sign-in, two-factor, the profile and the workflows.
+
+### Docs
+
+- [hackly.web.ap.it](https://hackly.web.ap.it/) rebuilt as a static site with a page per topic, search, the screens
+  of 2.0 in motion in light and dark, `llms.txt` and `llms-full.txt`. Old `#doc-…` anchors redirect to their page.
+  Built from `tools/docs-site`; screenshots from `tools/screenshots`.
+
+## 1.0.2
+
+The last release of the 1.x line, on Filament 5. See the [1.0.2 tag](https://github.com/andreapollastri/hackly/tree/1.0.2).

@@ -2,12 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum FindingStatus: string implements HasColor, HasIcon, HasLabel
+enum FindingStatus: string
 {
     case Open = 'open';
     case Ack = 'ack';
@@ -34,13 +29,16 @@ enum FindingStatus: string implements HasColor, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::Open => Heroicon::OutlinedExclamationCircle,
-            self::Ack => Heroicon::OutlinedEye,
-            self::Fixed => Heroicon::OutlinedCheckCircle,
-            self::FalsePositive => Heroicon::OutlinedNoSymbol,
+            self::Open => 'circle-alert',
+            self::Ack => 'eye',
+            self::Fixed => 'circle-check',
+            self::FalsePositive => 'ban',
         };
     }
 }

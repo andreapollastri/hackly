@@ -2,12 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasIcon;
-use Filament\Support\Contracts\HasLabel;
-use Filament\Support\Icons\Heroicon;
-
-enum Reachability: string implements HasColor, HasIcon, HasLabel
+enum Reachability: string
 {
     case Reachable = 'reachable';
     case Unreachable = 'unreachable';
@@ -41,12 +36,15 @@ enum Reachability: string implements HasColor, HasIcon, HasLabel
         };
     }
 
-    public function getIcon(): Heroicon
+    /**
+     * Lucide icon name, used by the web interface.
+     */
+    public function icon(): string
     {
         return match ($this) {
-            self::Reachable => Heroicon::OutlinedBolt,
-            self::Unreachable => Heroicon::OutlinedShieldCheck,
-            self::Unknown => Heroicon::OutlinedQuestionMarkCircle,
+            self::Reachable => 'zap',
+            self::Unreachable => 'shield-check',
+            self::Unknown => 'circle-help',
         };
     }
 }

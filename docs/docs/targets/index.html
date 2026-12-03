@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Targets &amp; ownership — Hackly</title>
+<meta name="description" content="Targets in Hackly: add a domain, publish the hackly-verify TXT record, check it, allowlist the scanner IP; pause, edit and remove targets; the allowlist and private addresses; from the CLI and the API.">
+<link rel="canonical" href="https://hackly.web.ap.it/docs/targets/">
+<meta name="author" content="Andrea Pollastri">
+<meta name="theme-color" content="#f7f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hackly">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Targets, and the DNS record that unlocks them">
+<meta property="og:description" content="Targets in Hackly: add a domain, publish the hackly-verify TXT record, check it, allowlist the scanner IP; pause, edit and remove targets; the allowlist and private addresses; from the CLI and the API.">
+<meta property="og:url" content="https://hackly.web.ap.it/docs/targets/">
+<meta property="og:image" content="https://hackly.web.ap.it/og/targets.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Targets, and the DNS record that unlocks them — Hackly, security scanning for what you own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Targets, and the DNS record that unlocks them">
+<meta name="twitter:description" content="Targets in Hackly: add a domain, publish the hackly-verify TXT record, check it, allowlist the scanner IP; pause, edit and remove targets; the allowlist and private addresses; from the CLI and the API.">
+<meta name="twitter:image" content="https://hackly.web.ap.it/og/targets.png">
+<meta name="twitter:image:alt" content="Targets, and the DNS record that unlocks them — Hackly, security scanning for what you own">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=fc4b2a4ee8">
+<script>(function(){try{var t=localStorage.getItem('hackly-docs-theme');}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hackly.web.ap.it/#website","url":"https://hackly.web.ap.it/","name":"Hackly","description":"Self-hosted attack-surface and application security scanning for Laravel teams.","inLanguage":"en","publisher":{"@id":"https://web.ap.it/#andrea"}},{"@type":"Person","@id":"https://web.ap.it/#andrea","name":"Andrea Pollastri","url":"https://web.ap.it","sameAs":["https://github.com/andreapollastri"]},{"@type":"TechArticle","headline":"Targets, and the DNS record that unlocks them","description":"Targets in Hackly: add a domain, publish the hackly-verify TXT record, check it, allowlist the scanner IP; pause, edit and remove targets; the allowlist and private addresses; from the CLI and the API.","url":"https://hackly.web.ap.it/docs/targets/","image":"https://hackly.web.ap.it/og/targets.png","inLanguage":"en","dateModified":"2026-12-03","author":{"@id":"https://web.ap.it/#andrea"},"isPartOf":{"@id":"https://hackly.web.ap.it/#website"},"about":{"@type":"SoftwareApplication","name":"Hackly"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hackly","item":"https://hackly.web.ap.it/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://hackly.web.ap.it/docs/"},{"@type":"ListItem","position":3,"name":"Targets & ownership","item":"https://hackly.web.ap.it/docs/targets/"}]}]}</script></head>
+<body class="layout-docs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="/" aria-label="Hackly — home"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span><span class="ver">v2.0.0</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/docs/" aria-current="page">Docs</a><a href="/docs/quickstart/">Quickstart</a><a href="/docs/how-it-works/">How it works</a><a href="/docs/scans/">Scanners</a><a href="/docs/api/">API</a><a href="/docs/whats-new/">What’s new</a>    </nav>
+    <div class="header-actions">
+      <button type="button" class="search-btn" data-search aria-label="Search the docs"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="label">Search the docs…</span><kbd data-kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" href="https://github.com/andreapollastri/hackly" aria-label="Hackly on GitHub"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between light and dark"><svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" class="icon-btn menu-btn" data-menu aria-label="Menu" aria-expanded="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="docs">
+  <nav class="docs-nav" aria-label="Documentation">
+          <h5>Start</h5>
+      <ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul>
+          <h5>Assets</h5>
+      <ul><li><a href="/docs/targets/" aria-current="page">Targets &amp; ownership</a></li><li><a href="/docs/repositories/">Repositories</a></li><li><a href="/docs/linked-apps/">Linked apps</a></li></ul>
+          <h5>Scanning</h5>
+      <ul><li><a href="/docs/scans/">Scans</a></li><li><a href="/docs/findings/">Findings &amp; triage</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/compliance/">Compliance</a></li></ul>
+          <h5>Operate</h5>
+      <ul><li><a href="/docs/scanner-binaries/">Scanner binaries</a></li><li><a href="/docs/users-and-two-factor/">Users &amp; two-factor</a></li><li><a href="/docs/notifications-and-digest/">Notifications &amp; digest</a></li><li><a href="/docs/updates/">Updates</a></li><li><a href="/docs/production/">In production</a></li></ul>
+          <h5>Reference</h5>
+      <ul><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/api/">API</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/compared/">Compared</a></li></ul>
+      </nav>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/docs/">Docs</a><span aria-hidden="true">/</span><span>Assets</span></nav>
+    <header class="docs-head">
+      <h1>Targets, and the DNS record that unlocks them</h1>
+      <p class="lead">A target is a domain you want scanned from the outside. It starts locked: Hackly scans it only after its DNS carries a TXT record that only someone who controls the domain could publish.</p>    </header>
+    <article class="prose">
+<figure class="shot clip-figure"><div class="clips clips-single" data-clips><figure class="clips-player"><div class="clips-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="clips-url" data-clips-url>hackly.acme.test/targets</span><span class="clips-ctl"><button type="button" data-clips-prev aria-label="Previous screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-clips-pp aria-label="Pause"><svg class="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg><svg class="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><button type="button" data-clips-next aria-label="Next screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" data-clips-full aria-label="Full screen"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></span></div><div class="clips-stage" role="img" aria-label="Prove it is yours: No DNS record, no scan"><img class="clips-img on" src="/img/shots/targets.webp?v=f7ab999fa8" alt="" decoding="async"><img class="clips-img" alt="" decoding="async"><div class="clips-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.8 19 5 3z" fill="#fff" stroke="#151820" stroke-width="1.4" stroke-linejoin="round"/></svg></div><button type="button" class="clips-big" data-clips-pp aria-label="Play"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><figcaption class="clips-cap"><span class="clips-steps" data-clips-steps></span><span class="clips-title" data-clips-title>Prove it is yours</span><span class="clips-text" aria-live="polite" data-clips-cap>Targets: every domain you scan, with its ownership, its open issues and its last scan.</span></figcaption></figure><ul class="clips-fallback"><li>Targets: every domain you scan, with its ownership, its open issues and its last scan.</li><li>Add target. A pasted URL becomes its host name.</li><li>shop.acme.dev — and, if you keep one, the agreement that authorizes the test.</li><li>Hackly shows the TXT record to publish, with copy buttons. Its token never changes.</li><li>And the address the scanner comes from, so the host can allowlist it.</li><li>Check DNS now: once the record is found, the target is unlocked.</li></ul><script type="application/json" class="clips-data">{"clips":{"verify":{"title":"Prove it is yours","sub":"No DNS record, no scan","shots":[{"img":"targets","cam":[1,0.5,0],"cur":[0.58,0.33],"cap":"Targets: every domain you scan, with its ownership, its open issues and its last scan.","ms":2800},{"img":"targets","cam":[1.7,0.84,0.16],"cur":[0.931,0.151],"click":true,"cap":"Add target. A pasted URL becomes its host name.","ms":2200},{"img":"target-add","cam":[1.5,0.5,0.5],"cur":[0.5,0.431],"cap":"shop.acme.dev — and, if you keep one, the agreement that authorizes the test.","ms":2800},{"img":"target-verification","cam":[1.5,0.58,0.42],"cur":[0.628,0.498],"cap":"Hackly shows the TXT record to publish, with copy buttons. Its token never changes.","ms":3000},{"img":"target-verification","cam":[1.6,0.4,0.58],"cur":[0.285,0.558],"cap":"And the address the scanner comes from, so the host can allowlist it.","ms":2600},{"img":"target-verification","cam":[1.6,0.4,0.72],"cur":[0.285,0.767],"click":true,"cap":"Check DNS now: once the record is found, the target is unlocked.","ms":2600}]}},"order":["verify"],"imgs":{"targets":{"src":"/img/shots/targets.webp?v=f7ab999fa8","dark":"/img/shots/targets-dark.webp?v=94ceb5c070","ar":0.625,"url":"hackly.acme.test/targets"},"target-add":{"src":"/img/shots/target-add.webp?v=1dc57efaa9","dark":"/img/shots/target-add-dark.webp?v=683493297a","ar":0.625,"url":"hackly.acme.test"},"target-verification":{"src":"/img/shots/target-verification.webp?v=af72a14c9e","dark":"/img/shots/target-verification-dark.webp?v=79761b6762","ar":0.625,"url":"hackly.acme.test/targets/staging-acme-dev"}}}</script></div><figcaption>Add a domain, publish the record Hackly shows, check it: the target is verified.</figcaption></figure>
+<h2 id="add">Add a target<a class="anchor" href="#add" aria-label="Link to this section">#</a></h2>
+<p><strong>Targets → Add target</strong>, or <em>Add a target</em> in the command palette. Enter a domain; a pasted URL is reduced to its host (<code>https://shop.acme.dev/login</code> becomes <code>shop.acme.dev</code>). Raw IP addresses are not targets: enter the domain, and Hackly resolves and checks its A and AAAA records.</p>
+<p>The <strong>authorization reference</strong> is optional and free text: the agreement, ticket or email that says you may test this host. It is kept with the target and shown on its page.</p>
+<h2 id="verify">Verify ownership<a class="anchor" href="#verify" aria-label="Link to this section">#</a></h2>
+<p>The page of a new target is a short guide:</p>
+<ol class="numbered">
+  <li><strong>Publish a TXT record</strong> on the domain itself (the host is the domain, <code>@</code> at most providers) with the value Hackly shows — <code>hackly-verify=</code> and forty characters. Copy buttons for both.</li>
+  <li><strong>Wait for DNS</strong> — usually a minute, sometimes an hour, depending on the provider and the TTL.</li>
+  <li><strong>Check DNS now.</strong> Hackly looks the record up; when it is there, the target is verified and <em>Start scan</em> and <em>Penetration test</em> unlock.</li>
+</ol>
+<figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>hackly.acme.test/targets/staging-acme-dev</span></div><a href="/img/shots/target-verification.webp?v=af72a14c9e" data-dark="/img/shots/target-verification-dark.webp?v=79761b6762" data-zoom aria-label="Open the full screenshot: An unverified target with the TXT record, the scanner IP and the Check DNS now button"><img class="th-light" src="/img/shots/target-verification.webp?v=af72a14c9e" srcset="/img/shots/target-verification-1080.webp?v=176cf7f0d4 1080w, /img/shots/target-verification.webp?v=af72a14c9e 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="An unverified target with the TXT record, the scanner IP and the Check DNS now button" loading="lazy" decoding="async"><img class="th-dark" src="/img/shots/target-verification-dark.webp?v=79761b6762" srcset="/img/shots/target-verification-dark-1080.webp?v=b013036d62 1080w, /img/shots/target-verification-dark.webp?v=79761b6762 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="An unverified target with the TXT record, the scanner IP and the Check DNS now button" loading="lazy" decoding="async"></a></div></figure><p>The token is stable: leaving the page, reopening the target, or checking again never changes it, so a record you published stays valid. <strong>New verification token</strong>, in the menu of the target, issues another one on purpose, and the old record stops counting. Changing the domain of a target resets its verification.</p>
+<p>You can leave the record in place: it is how a later penetration test knows the domain is still yours.</p>
+<h3 id="scanner-ip">The scanner IP<a class="anchor" href="#scanner-ip" aria-label="Link to this section">#</a></h3>
+<p>The verification screen shows the public address the scans will come from. If the host, its firewall or a WAF drops unknown clients, allowlist that address for the duration of the scans — otherwise ports look closed and pages look empty. Hackly finds the address itself; set <code>HACKLY_EGRESS_IP</code> when it cannot (a worker behind NAT, several egress addresses), or when you want to show a different one.</p>
+<h2 id="target-page">The target page<a class="anchor" href="#target-page" aria-label="Link to this section">#</a></h2>
+<figure class="shot"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>hackly.acme.test/targets/acme-dev</span></div><a href="/img/shots/target.webp?v=26c17da48d" data-dark="/img/shots/target-dark.webp?v=b7dddee088" data-zoom aria-label="Open the full screenshot: The page of a verified target: overview, open issues, findings, scans and linked repositories"><img class="th-light" src="/img/shots/target.webp?v=26c17da48d" srcset="/img/shots/target-1080.webp?v=45eeb59e71 1080w, /img/shots/target.webp?v=26c17da48d 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="The page of a verified target: overview, open issues, findings, scans and linked repositories" loading="lazy" decoding="async"><img class="th-dark" src="/img/shots/target-dark.webp?v=b7dddee088" srcset="/img/shots/target-dark-1080.webp?v=99c315bb0e 1080w, /img/shots/target-dark.webp?v=b7dddee088 2880w" sizes="(max-width: 980px) 100vw, 780px" width="2880" height="1800" alt="The page of a verified target: overview, open issues, findings, scans and linked repositories" loading="lazy" decoding="async"></a></div></figure><ul>
+  <li><strong>Overview</strong> — ownership, status, last scan, the authorization reference.</li>
+  <li><strong>Open issues</strong> by severity; a click filters the findings below.</li>
+  <li><strong>Findings</strong>, <strong>Scans</strong> and <strong>Linked repositories</strong> as tabs.</li>
+  <li><strong>Start scan</strong> and <strong>Penetration test</strong> at the top; edit, pause and delete in the menu beside them.</li>
+</ul>
+<p>A <strong>paused</strong> target keeps its history and refuses new scans until you resume it. Deleting a target deletes its scans and findings with it.</p>
+<h2 id="safety">The allowlist and private addresses<a class="anchor" href="#safety" aria-label="Link to this section">#</a></h2>
+<p>Two settings narrow what can become a target at all, whoever asks:</p>
+<div class="code"><div class="code-bar"><span>.env</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code><span class="c"># only the domains in HACKLY_ALLOWLIST can be added and scanned</span>
+<span class="k">HACKLY_ALLOWLIST_ONLY</span>=true
+<span class="k">HACKLY_ALLOWLIST</span>=acme.dev,shop.acme.dev,staging.acme.dev
+
+<span class="c"># refuse localhost and any domain that resolves to a private or reserved address</span>
+<span class="k">HACKLY_ALLOW_PRIVATE_TARGETS</span>=false</code></pre></div><p>Private targets are allowed by default, for a scanner that tests a staging network from the inside; on a server on the internet, turn them off. Both settings are shown on <a href="/docs/scanner-binaries/#scanner-health">Scanner health</a>.</p>
+<h2 id="cli">From the shell and the API<a class="anchor" href="#cli" aria-label="Link to this section">#</a></h2>
+<div class="code"><div class="code-bar"><span>Terminal</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code><span class="k">php artisan</span> hackly:scan acme.dev <span class="f">--profile</span>=standard
+<span class="k">php artisan</span> hackly:scan acme.dev <span class="f">--profile</span>=deep <span class="f">--include-repos</span> <span class="f">--repo-profile</span>=standard</code></pre></div><p>The command takes the domain or the target’s UUID, and refuses a target that is not verified. The API covers the whole life of a target — create, verify, check, link, scan:</p>
+<div class="code"><div class="code-bar"><span>HTTP</span><button type="button" class="copy" data-copy aria-label="Copy"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><pre><code>POST /api/v1/targets                              {&quot;value&quot;: &quot;shop.acme.dev&quot;}
+POST /api/v1/targets/{id}/verification            # the TXT token to publish
+POST /api/v1/targets/{id}/verification/check      # look it up now
+POST /api/v1/targets/{id}/scans                   {&quot;profile&quot;: &quot;standard&quot;, &quot;include_repositories&quot;: true}</code></pre></div><p>See <a href="/docs/api/">API</a> and the <a href="/api.html">reference</a>.</p>
+    </article>
+    <nav class="pager" aria-label="Next and previous">
+      <a class="prev" href="/docs/upgrading/"><small>← Previous</small>Upgrading to 2.0</a>      <a class="next" href="/docs/repositories/"><small>Next →</small>Repositories</a>    </nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+          <h5>On this page</h5>
+      <ul><li class=""><a href="#add">Add a target</a></li><li class=""><a href="#verify">Verify ownership</a></li><li class="sub"><a href="#scanner-ip">The scanner IP</a></li><li class=""><a href="#target-page">The target page</a></li><li class=""><a href="#safety">The allowlist and private addresses</a></li><li class=""><a href="#cli">From the shell and the API</a></li></ul>
+        <a class="edit" href="https://github.com/andreapollastri/hackly/edit/main/tools/docs-site/pages/targets.php"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit this page</a>
+  </aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><svg class="logo " viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><circle cx="16" cy="16" r="10" class="logo-ring" stroke-width="1.3" opacity=".45"/><circle cx="16" cy="16" r="6.5" class="logo-ring" stroke-width="1.3" opacity=".7"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" class="logo-fg" opacity=".35"/><circle cx="16" cy="16" r="3" class="logo-fg"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" class="logo-tick" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg><span>Hackly</span></a>
+        <p>Security scanning for what you own.<br>Open source, MIT. Made in Milan by <a href="https://web.ap.it">Andrea Pollastri</a>.</p>
+      </div>
+      <div><h4>Start</h4><ul><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul></div>
+      <div><h4>Docs</h4><ul><li><a href="/docs/targets/">Targets</a></li><li><a href="/docs/findings/">Findings</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/api/">API</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://github.com/andreapollastri/hackly">GitHub</a></li><li><a href="https://github.com/andreapollastri/hackly/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="https://github.com/andreapollastri/hackly/releases">Releases</a></li><li><a href="https://github.com/andreapollastri/hackly/issues">Issues</a></li></ul></div>
+      <div><h4>Family</h4><ul><li><a href="https://checkpoint.web.ap.it/">Checkpoint</a></li><li><a href="https://cipi.sh/">Cipi</a></li><li><a href="https://studio.web.ap.it/">Studio</a></li><li><a href="https://larapilot.web.ap.it/">Larapilot</a></li><li><a href="https://boogle.web.ap.it/">Boogle</a></li></ul></div>
+    </div>
+    <p class="footer-note">Scan only the domains and repositories you are authorized to assess: unauthorized scanning may be illegal where you are, and where the target is. Hackly waits for a DNS record before it scans a domain, and that is a gate, not a permission. Nmap, Nuclei, OWASP ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks and Checkov belong to their projects; Hackly runs them, it does not ship them.</p>
+    <div class="footer-bottom"><span>© 2026 Andrea Pollastri · MIT License</span><span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span></div>
+  </div>
+</footer>
+<div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="search-panel">
+    <label class="search-input"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="sr-only">Search the docs</span><input type="search" placeholder="Search the docs — profiles, DNS, commands…" autocomplete="off" spellcheck="false"></label>
+    <div class="search-results" role="listbox" aria-label="Results"></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>esc</kbd> to close</span></div>
+  </div>
+</div>
+<script src="/assets/site.js?v=d48463f542" defer></script>
+</body>
+</html>

@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\RepoScanning\Services\RepoScanDispatcher;
 use App\Enums\ScanProfile;
-use App\Filament\Resources\RepoScans\RepoScanResource as RepoScanReport;
 use App\Http\Resources\RepoScanResource;
 use App\Models\RepoScan;
+use App\Reports\ScanReports;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -67,8 +67,8 @@ class RepoScanController extends ApiController
     public function report(RepoScan $repoScan, string $format): StreamedResponse
     {
         return match ($format) {
-            'pdf' => RepoScanReport::downloadReport($repoScan),
-            'markdown', 'md' => RepoScanReport::downloadMarkdownReport($repoScan),
+            'pdf' => ScanReports::pdf($repoScan),
+            'markdown', 'md' => ScanReports::markdown($repoScan),
             default => $this->fail('Format must be pdf or markdown.', 404),
         };
     }

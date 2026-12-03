@@ -6,6 +6,7 @@ use App\Enums\AssetStatus;
 use App\Enums\AssetType;
 use App\Enums\FindingSeverity;
 use App\Enums\FindingStatus;
+use App\Enums\PentestTechnology;
 use App\Enums\Reachability;
 use App\Enums\RepoScanTaskType;
 use App\Enums\ScanProfile;
@@ -15,12 +16,14 @@ use App\Enums\ScanTaskType;
 use App\Models\Asset;
 use App\Models\Finding;
 use App\Models\GithubCredential;
+use App\Models\PenetrationTest;
 use App\Models\RepoScan;
 use App\Models\RepoScanTask;
 use App\Models\Repository;
 use App\Models\Scan;
 use App\Models\ScanTask;
 use App\Models\User;
+use App\Notifications\AppNotification;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -64,7 +67,57 @@ class DemoSeeder extends Seeder
 
             $this->seedTargetScans($targets);
             $this->seedRepoScans($repos);
+            $this->seedPenetrationTest($targets['api.acme.dev']);
+            $this->seedTeam();
+            $this->seedNotifications();
         });
+    }
+
+    /**
+     * An engagement on the API, scoped to its login and OpenAPI document.
+     */
+    private function seedPenetrationTest(Asset $asset): void
+    {
+        PenetrationTest::query()->updateOrCreate(
+            ['asset_id' => $asset->id, 'label' => 'Billing API — Q4 review'],
+            [
+                'technology' => PentestTechnology::Laravel,
+                'technology_notes' => 'Laravel 13, Sanctum, Nginx behind Cloudflare.',
+                'swagger_url' => 'https://'.$asset->value.'/docs/openapi.json',
+                'login_urls' => ['https://'.$asset->value.'/login'],
+                'extra_urls' => ['https://'.$asset->value.'/admin'],
+                'ports' => [8443],
+                'test_username' => 'pentest@acme.dev',
+                'notes' => 'Quarterly review before the PCI DSS assessment.',
+                'authentication_notes' => 'Session cookie after /login; the API uses Sanctum bearer tokens.',
+                'out_of_scope' => 'Stripe webhooks (/webhooks/stripe).',
+                'created_by' => $this->user->id,
+            ],
+        );
+    }
+
+    private function seedTeam(): void
+    {
+        User::query()->updateOrCreate(
+            ['email' => 'maria@hackly.test'],
+            ['name' => 'Maria Rossi', 'password' => Hash::make(Str::random(32))],
+        );
+    }
+
+    private function seedNotifications(): void
+    {
+        $this->user->notifications()->delete();
+
+        $scan = Scan::query()->where('status', ScanStatus::Completed)->with('asset')->latest()->first();
+        $repoScan = RepoScan::query()->where('status', ScanStatus::Completed)->with('repository')->latest()->first();
+
+        foreach (array_filter([
+            $scan ? new AppNotification("Scan of {$scan->asset?->value} completed", '2 high · 4 medium · 3 low', 'danger', route('scans.show', $scan), 'View results') : null,
+            $repoScan ? new AppNotification("Scan of {$repoScan->repository?->full_name} completed", '1 high · 2 medium · 1 low', 'danger', route('repo-scans.show', $repoScan), 'View results') : null,
+            new AppNotification('Weekly digest', 'Posture C · 12 open high · 9 new this week', 'info', route('findings.index'), 'Open findings'),
+        ]) as $notification) {
+            $this->user->notify($notification);
+        }
     }
 
     /**

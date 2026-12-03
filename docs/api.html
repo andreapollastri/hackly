@@ -3,20 +3,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hackly API</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>API reference — Hackly</title>
+    <meta name="description" content="The OpenAPI reference of the Hackly REST API: targets, repositories, scans, findings, penetration tests, compliance and the CI gate.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui.css">
     <style>
-        body { margin: 0; }
-        .topbar { background: #151820; }
+        body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+        .hk-bar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px; background: #151820; color: #eef0f5; }
+        .hk-bar a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; }
+        .hk-bar img { width: 28px; height: 28px; }
+        .hk-bar span { color: #8a90a0; font-weight: 500; }
+        .hk-bar nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+        .hk-bar nav a { font-weight: 500; color: #c4b5fd; }
     </style>
 </head>
 <body>
+    <header class="hk-bar"><a href="/"><img src="/favicon.svg" alt="">Hackly</a><span>API reference</span><nav><a href="/docs/api/">Guide</a><a href="/docs/">Docs</a><a href="/openapi.yaml">openapi.yaml</a></nav></header>
     <div id="swagger-ui"></div>
     <script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
     <script>
         SwaggerUIBundle({
-            url: 'openapi.yaml',
+            url: '/openapi.yaml',
             dom_id: '#swagger-ui',
             persistAuthorization: true,
             deepLinking: true,

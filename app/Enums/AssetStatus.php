@@ -2,10 +2,7 @@
 
 namespace App\Enums;
 
-use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasLabel;
-
-enum AssetStatus: string implements HasColor, HasLabel
+enum AssetStatus: string
 {
     case Active = 'active';
     case Paused = 'paused';
