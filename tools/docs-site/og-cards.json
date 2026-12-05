@@ -12,6 +12,12 @@
         "path": "/docs/api/"
     },
     {
+        "slug": "audit-log",
+        "title": "Who did {what}, and when",
+        "kicker": "Docs · Operate",
+        "path": "/docs/audit-log/"
+    },
+    {
         "slug": "commands",
         "title": "Every command, {from the shell}",
         "kicker": "Docs · Reference",
@@ -112,6 +118,12 @@
         "title": "The security model: {ownership first}",
         "kicker": "Docs · Reference",
         "path": "/docs/security/"
+    },
+    {
+        "slug": "single-sign-on",
+        "title": "One account, {every door}",
+        "kicker": "Docs · Operate",
+        "path": "/docs/single-sign-on/"
     },
     {
         "slug": "targets",

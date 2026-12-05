@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Audit\Audit;
 use App\Auth\AppAuthentication;
 use App\Auth\EmailAuthentication;
 use App\Http\Controllers\Controller;
@@ -49,6 +50,7 @@ class TwoFactorController extends Controller
         $app->enable($user, $secret);
         $codes = $app->generateRecoveryCodes($user);
         $request->session()->forget('two-factor.setup');
+        Audit::access('auth.two-factor-enabled', $user, ['method' => 'app']);
 
         Inertia::flash('recoveryCodes', $codes);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Authenticator app turned on', 'body' => 'Save your recovery codes somewhere safe.']);
@@ -61,6 +63,7 @@ class TwoFactorController extends Controller
         $request->validate(['password' => ['required', 'current_password']]);
 
         $app->disable($request->user());
+        Audit::access('auth.two-factor-disabled', $request->user(), ['method' => 'app']);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Authenticator app turned off']);
 
         return back();
@@ -75,6 +78,7 @@ class TwoFactorController extends Controller
         }
 
         Inertia::flash('recoveryCodes', $app->generateRecoveryCodes($request->user()));
+        Audit::access('auth.recovery-codes-generated', $request->user());
         Inertia::flash('toast', ['type' => 'success', 'title' => 'New recovery codes', 'body' => 'The previous ones no longer work.']);
 
         return back();
@@ -100,6 +104,7 @@ class TwoFactorController extends Controller
         }
 
         $email->enable($request->user());
+        Audit::access('auth.two-factor-enabled', $request->user(), ['method' => 'email']);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Email codes turned on']);
 
         return back();
@@ -110,6 +115,7 @@ class TwoFactorController extends Controller
         $request->validate(['password' => ['required', 'current_password']]);
 
         $email->disable($request->user());
+        Audit::access('auth.two-factor-disabled', $request->user(), ['method' => 'email']);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Email codes turned off']);
 
         return back();

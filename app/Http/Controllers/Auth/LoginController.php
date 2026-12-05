@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Auth\EmailAuthentication;
+use App\Auth\SecondFactor;
 use App\Http\Controllers\Controller;
+use App\Models\SsoProvider;
 use App\Models\User;
+use App\Sso\SsoSession;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Lockout;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,17 +17,29 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class LoginController extends Controller
 {
     public const MAX_ATTEMPTS = 5;
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        return Inertia::render('auth/login');
+        $ssoOnly = SsoProvider::isTheOnlyWayIn();
+
+        return Inertia::render('auth/login', [
+            'providers' => SsoProvider::usable()->map(fn (SsoProvider $provider): array => [
+                'slug' => $provider->slug,
+                'name' => $provider->name,
+                'preset' => $provider->preset,
+            ])->values(),
+            'ssoOnly' => $ssoOnly,
+            // Everyone administers Hackly: with single sign-on only the password stays behind ?local=1.
+            'passwordSignIn' => ! $ssoOnly || $request->boolean('local'),
+        ]);
     }
 
-    public function store(Request $request, EmailAuthentication $email): RedirectResponse
+    public function store(Request $request): HttpResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
@@ -48,6 +62,7 @@ class LoginController extends Controller
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
             RateLimiter::hit($key, 60);
+            event(new Failed('web', $user, ['email' => $credentials['email']]));
 
             throw ValidationException::withMessages([
                 'email' => 'These credentials do not match our records.',
@@ -56,17 +71,8 @@ class LoginController extends Controller
 
         RateLimiter::clear($key);
 
-        if ($user->hasTwoFactor()) {
-            $request->session()->regenerate();
-            $request->session()->put('login.id', $user->getKey());
-            $request->session()->put('login.remember', $request->boolean('remember'));
-            $request->session()->put('login.at', now()->getTimestamp());
-
-            if (! $user->hasAppAuthentication()) {
-                $email->send($user);
-            }
-
-            return redirect()->route('login.challenge');
+        if (($challenge = SecondFactor::handOver($request, $user, $request->boolean('remember'))) !== null) {
+            return $challenge;
         }
 
         Auth::login($user, $request->boolean('remember'));
@@ -75,14 +81,19 @@ class LoginController extends Controller
         return redirect()->intended(route('dashboard'));
     }
 
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request): HttpResponse
     {
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        // People who came through a provider set up for it are signed out there too.
+        $providerUrl = $request->attributes->get(SsoSession::END_SESSION_URL);
+
+        return is_string($providerUrl) && $providerUrl !== ''
+            ? Inertia::location($providerUrl)
+            : redirect()->route('login');
     }
 
     private function throttleKey(Request $request): string

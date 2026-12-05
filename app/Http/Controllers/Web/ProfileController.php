@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Audit\Audit;
 use App\Auth\AppAuthentication;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\Present;
+use App\Models\SsoIdentity;
+use App\Models\SsoProvider;
+use App\Models\User;
 use App\Support\ApiTokenAbilities;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,6 +17,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
+use Laravel\Passkeys\Passkey;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class ProfileController extends Controller
@@ -34,6 +39,15 @@ class ProfileController extends Controller
                 ] : null,
                 'mail_configured' => ! in_array(config('mail.default'), ['log', 'array'], true),
             ],
+            'passkeys' => $user->passkeys()->latest()->get()->map(fn (Passkey $passkey): array => [
+                'id' => $passkey->id,
+                'name' => $passkey->name,
+                'last_used_at' => $passkey->last_used_at?->toIso8601String(),
+                'created_at' => $passkey->created_at?->toIso8601String(),
+            ])->all(),
+            'identities' => $this->identities($user),
+            // Adding or removing a passkey asks "is it you?" again after a while (`password.confirm`).
+            'confirmed' => time() - (int) $request->session()->get('auth.password_confirmed_at', 0) < (int) config('auth.password_timeout', 10800),
             'tokens' => $user->tokens()->latest()->get()->map(fn (PersonalAccessToken $t): array => Present::token($t))->all(),
             'abilities' => [
                 ['value' => ApiTokenAbilities::FULL, 'label' => 'Full access', 'description' => 'Everything, including creating and revoking tokens.'],
@@ -71,6 +85,7 @@ class ProfileController extends Controller
         ]);
 
         $request->user()->forceFill(['password' => Hash::make($data['password'])])->save();
+        Audit::access('auth.password-changed', $request->user());
         $request->session()->regenerate();
 
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Password changed']);
@@ -100,5 +115,38 @@ class ProfileController extends Controller
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Token revoked']);
 
         return back();
+    }
+
+    /**
+     * Forgets a provider of single sign-on for this account: signing in with it links the account again.
+     */
+    public function destroyIdentity(Request $request, SsoIdentity $identity): RedirectResponse
+    {
+        abort_unless((string) $identity->user_id === (string) $request->user()->getKey(), 404);
+
+        $identity->delete();
+        Audit::access('auth.sso-unlinked', $request->user(), ['provider' => $identity->provider]);
+        Inertia::flash('toast', ['type' => 'success', 'title' => 'Sign-in removed']);
+
+        return back();
+    }
+
+    /**
+     * @return list<array{id: int, provider: string, email: ?string, last_login_at: ?string}>
+     */
+    private function identities(User $user): array
+    {
+        $names = SsoProvider::query()->pluck('name', 'slug');
+        $environment = SsoProvider::fromEnvironment();
+
+        return $user->ssoIdentities()->orderBy('provider')->get()
+            ->map(fn (SsoIdentity $identity): array => [
+                'id' => $identity->id,
+                'provider' => $environment?->slug === $identity->provider ? $environment->name : ($names[$identity->provider] ?? $identity->provider),
+                'email' => $identity->email,
+                'last_login_at' => $identity->last_login_at?->toIso8601String(),
+            ])
+            ->values()
+            ->all();
     }
 }

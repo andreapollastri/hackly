@@ -2,7 +2,7 @@
 //
 //   cd tools/docs-site && node og.mjs [--chrome=/path/to/chrome]
 //
-// A title in {braces} gets the violet marker. Run it after php build.php when a title changed.
+// A title in {braces} gets the fuchsia marker. Run it after php build.php when a title changed.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -27,16 +27,16 @@ const html = card => `<!DOCTYPE html><html><head><style>
 @font-face { font-family: GeistMono; src: url(${font('mono')}) format('woff2'); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 body { width: 1200px; height: 630px; overflow: hidden; background: #151820; color: #eef0f5; font-family: Geist, sans-serif; position: relative; }
-.grid { position: absolute; inset: 0; background-image: radial-gradient(rgb(196 181 253 / .16) 1.2px, transparent 1.6px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, #000 30%, transparent 75%); }
-.glow { position: absolute; width: 700px; height: 700px; right: -260px; top: -300px; background: radial-gradient(closest-side, rgb(139 92 246 / .34), transparent); }
+.grid { position: absolute; inset: 0; background-image: radial-gradient(rgb(240 171 252 / .16) 1.2px, transparent 1.6px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, #000 30%, transparent 75%); }
+.glow { position: absolute; width: 700px; height: 700px; right: -260px; top: -300px; background: radial-gradient(closest-side, rgb(217 70 239 / .34), transparent); }
 .shot { position: absolute; right: -120px; top: 120px; width: 620px; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .1); transform: rotate(-4deg); opacity: .92; }
 .shot img { display: block; width: 100%; }
 .text { position: absolute; left: 72px; top: 64px; width: 640px; }
 .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
 .brand svg { width: 52px; height: 52px; }
-.kicker { margin-top: 70px; font: 500 20px GeistMono, monospace; color: #a78bfa; letter-spacing: .02em; }
+.kicker { margin-top: 70px; font: 500 20px GeistMono, monospace; color: #e879f9; letter-spacing: .02em; }
 h1 { margin-top: 20px; font-size: ${card.title.length > 48 ? 58 : 70}px; line-height: 1.02; letter-spacing: -0.05em; font-weight: 750; }
-h1 b { color: #151820; background: #a78bfa; padding: 0 .12em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 750; }
+h1 b { color: #151820; background: #e879f9; padding: 0 .12em; border-radius: .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 750; }
 .url { position: absolute; left: 72px; bottom: 56px; font: 500 20px GeistMono, monospace; color: #8a90a0; }
 </style></head><body><div class="grid"></div><div class="glow"></div>
 <div class="shot"><img src="${shot}"></div>

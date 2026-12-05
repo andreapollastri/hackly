@@ -13,14 +13,14 @@
             line-height: 1.45;
         }
         .header {
-            border-bottom: 3px solid #7c3aed;
+            border-bottom: 3px solid #c026d3;
             padding-bottom: 14px;
             margin-bottom: 18px;
         }
         .brand {
             font-size: 22px;
             font-weight: 700;
-            color: #6d28d9;
+            color: #a21caf;
             letter-spacing: -0.02em;
         }
         .subtitle {
@@ -48,7 +48,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: #6d28d9;
+            color: #a21caf;
             margin: 18px 0 10px;
         }
         .summary {
@@ -99,7 +99,7 @@
         }
         .findings th {
             text-align: left;
-            background: #6d28d9;
+            background: #a21caf;
             color: #fff;
             padding: 8px;
             font-size: 10px;

@@ -1,20 +1,22 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpenText,
-    LifeBuoy,
     Bug,
     ChevronsUpDown,
     ClipboardCheck,
     Crosshair,
+    Fingerprint,
     FolderGit2,
     Globe,
     KeyRound,
     LayoutDashboard,
+    LifeBuoy,
     ListChecks,
     LogOut,
     Monitor,
     Moon,
     RefreshCw,
+    ScrollText,
     Sun,
     UserRound,
     Users,
@@ -115,6 +117,8 @@ export function AppSidebar() {
             items: [
                 { title: 'GitHub tokens', href: '/github-tokens', icon: KeyRound },
                 { title: 'Users', href: '/users', icon: Users },
+                { title: 'Single sign-on', href: '/settings/sso', icon: Fingerprint },
+                { title: 'Audit log', href: '/audit-log', icon: ScrollText },
                 {
                     title: 'Scanner health',
                     href: '/scanner-health',

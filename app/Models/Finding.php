@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Audit\Audited;
 use App\Enums\FindingSeverity;
 use App\Enums\FindingStatus;
 use App\Enums\Reachability;
@@ -15,6 +16,7 @@ use InvalidArgumentException;
 
 class Finding extends Model
 {
+    use Audited;
     use HasUuids;
 
     /**

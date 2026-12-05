@@ -9,7 +9,7 @@ function nav_sections(): array
         'Start' => ['/docs/', '/docs/quickstart/', '/docs/how-it-works/', '/docs/whats-new/', '/docs/upgrading/'],
         'Assets' => ['/docs/targets/', '/docs/repositories/', '/docs/linked-apps/'],
         'Scanning' => ['/docs/scans/', '/docs/findings/', '/docs/penetration-tests/', '/docs/compliance/'],
-        'Operate' => ['/docs/scanner-binaries/', '/docs/users-and-two-factor/', '/docs/notifications-and-digest/', '/docs/updates/', '/docs/production/'],
+        'Operate' => ['/docs/scanner-binaries/', '/docs/users-and-two-factor/', '/docs/single-sign-on/', '/docs/audit-log/', '/docs/notifications-and-digest/', '/docs/updates/', '/docs/production/'],
         'Reference' => ['/docs/configuration/', '/docs/commands/', '/docs/api/', '/docs/security/', '/docs/compared/'],
     ];
 }

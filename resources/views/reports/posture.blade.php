@@ -6,14 +6,14 @@
     <style>
         @page { margin: 28px 32px; }
         body { font-family: DejaVu Sans, sans-serif; color: #0f172a; font-size: 11px; line-height: 1.45; }
-        .brand { font-size: 22px; font-weight: 700; color: #6d28d9; }
-        .header { border-bottom: 3px solid #7c3aed; padding-bottom: 12px; margin-bottom: 14px; }
+        .brand { font-size: 22px; font-weight: 700; color: #a21caf; }
+        .header { border-bottom: 3px solid #c026d3; padding-bottom: 12px; margin-bottom: 14px; }
         .disclaimer { background: #fffbeb; border: 1px solid #fcd34d; padding: 8px 10px; margin: 12px 0 16px; }
-        .score { font-size: 28px; font-weight: 700; color: #6d28d9; }
+        .score { font-size: 28px; font-weight: 700; color: #a21caf; }
         table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; }
         th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
         th { background: #f8fafc; }
-        h2 { font-size: 13px; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.04em; }
+        h2 { font-size: 13px; color: #a21caf; text-transform: uppercase; letter-spacing: 0.04em; }
     </style>
 </head>
 <body>
