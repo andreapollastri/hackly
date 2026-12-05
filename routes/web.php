@@ -1,9 +1,13 @@
 <?php
 
 use App\Http\Controllers\Auth\ChallengeController;
+use App\Http\Controllers\Auth\ConfirmPasswordController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasskeyChallengeController;
+use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\ComplianceReportController;
 use App\Http\Controllers\FindingShareController;
+use App\Http\Controllers\Web\AuditLogController;
 use App\Http\Controllers\Web\ComplianceController;
 use App\Http\Controllers\Web\DashboardController;
 use App\Http\Controllers\Web\FindingController;
@@ -15,6 +19,7 @@ use App\Http\Controllers\Web\RepositoryController;
 use App\Http\Controllers\Web\ScanController;
 use App\Http\Controllers\Web\ScannerHealthController;
 use App\Http\Controllers\Web\SearchController;
+use App\Http\Controllers\Web\SsoProviderController;
 use App\Http\Controllers\Web\TargetController;
 use App\Http\Controllers\Web\TwoFactorController;
 use App\Http\Controllers\Web\UpdatesController;
@@ -32,7 +37,25 @@ Route::middleware('guest')->group(function () {
     Route::get('/login/challenge', [ChallengeController::class, 'create'])->name('login.challenge');
     Route::post('/login/challenge', [ChallengeController::class, 'store'])->middleware('throttle:20,1')->name('login.challenge.store');
     Route::post('/login/challenge/email', [ChallengeController::class, 'email'])->middleware('throttle:6,1')->name('login.challenge.email');
+
+    // The second step with a passkey or a security key of the same account.
+    Route::middleware('throttle:two-factor')->group(function (): void {
+        Route::get('/login/challenge/passkey/options', [PasskeyChallengeController::class, 'options'])->name('login.challenge.passkey.options');
+        Route::post('/login/challenge/passkey', [PasskeyChallengeController::class, 'store'])->name('login.challenge.passkey');
+    });
 });
+
+// Single sign-on through an OpenID Connect provider (also used by someone signed in, to confirm it is still them).
+Route::middleware('throttle:30,1')->group(function (): void {
+    Route::get('/auth/sso/{provider}', [SsoController::class, 'redirect'])->name('sso.redirect');
+    Route::get('/auth/sso/{provider}/callback', [SsoController::class, 'callback'])->name('sso.callback');
+});
+
+// Where password managers find how to add and manage the passkeys of Hackly.
+Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
+    'enroll' => route('profile'),
+    'manage' => route('profile'),
+]))->name('well-known.passkeys');
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
@@ -123,6 +146,22 @@ Route::middleware('auth')->group(function () {
     Route::put('/updates/channel', [UpdatesController::class, 'channel'])->name('updates.channel');
     Route::put('/updates/automatic', [UpdatesController::class, 'automatic'])->name('updates.automatic');
 
+    // Single sign-on: the OpenID Connect providers people can sign in with.
+    Route::get('/settings/sso', [SsoProviderController::class, 'index'])->middleware('password.confirm')->name('sso.providers.index');
+    Route::put('/settings/sso/only', [SsoProviderController::class, 'only'])->middleware('password.confirm')->name('sso.providers.only');
+    Route::post('/settings/sso', [SsoProviderController::class, 'store'])->middleware('password.confirm')->name('sso.providers.store');
+    Route::post('/settings/sso/{slug}/test', [SsoProviderController::class, 'test'])->middleware('throttle:12,1')->name('sso.providers.test');
+    Route::put('/settings/sso/{provider}', [SsoProviderController::class, 'update'])->middleware('password.confirm')->name('sso.providers.update');
+    Route::delete('/settings/sso/{provider}', [SsoProviderController::class, 'destroy'])->middleware('password.confirm')->name('sso.providers.destroy');
+
+    // Who signed in, who tried, and who changed what.
+    Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit.index');
+    Route::get('/audit-log/export', [AuditLogController::class, 'export'])->middleware('throttle:12,1')->name('audit.export');
+
+    // "Confirm it is you" before a sensitive change.
+    Route::get('/confirm-password', [ConfirmPasswordController::class, 'show'])->name('password.confirm');
+    Route::post('/confirm-password', [ConfirmPasswordController::class, 'store'])->middleware('throttle:6,1')->name('password.confirm.store');
+
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
@@ -138,6 +177,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/two-factor/app/confirm', [TwoFactorController::class, 'confirmApp'])->middleware('throttle:20,1')->name('two-factor.app.confirm');
     Route::delete('/profile/two-factor/app/setup', [TwoFactorController::class, 'cancelApp'])->name('two-factor.app.cancel');
     Route::delete('/profile/two-factor/app', [TwoFactorController::class, 'disableApp'])->name('two-factor.app.disable');
+    Route::delete('/profile/sign-ins/{identity}', [ProfileController::class, 'destroyIdentity'])->name('profile.identities.destroy');
     Route::post('/profile/two-factor/recovery-codes', [TwoFactorController::class, 'regenerateCodes'])->name('two-factor.recovery-codes');
     Route::post('/profile/two-factor/email/send', [TwoFactorController::class, 'sendEmailCode'])->middleware('throttle:6,1')->name('two-factor.email.send');
     Route::post('/profile/two-factor/email', [TwoFactorController::class, 'enableEmail'])->middleware('throttle:20,1')->name('two-factor.email.enable');

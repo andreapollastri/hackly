@@ -10,7 +10,7 @@
 
 /*
  * shadcn/ui tokens, neutral base. Hackly's own colours are the severities
- * (high, medium, low) and a violet signal used sparingly for the brand.
+ * (high, medium, low) and a fuchsia signal used sparingly for the brand.
  */
 :root {
     --radius: 0.625rem;
@@ -41,8 +41,8 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
 
-    --brand: oklch(0.541 0.247 293.009);
-    --brand-soft: oklch(0.943 0.029 294.588);
+    --brand: oklch(0.591 0.293 322.896);
+    --brand-soft: oklch(0.952 0.037 318.852);
     --high: oklch(0.577 0.245 27.325);
     --high-soft: oklch(0.971 0.013 17.38);
     --medium: oklch(0.666 0.179 58.318);
@@ -86,8 +86,8 @@
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
 
-    --brand: oklch(0.702 0.183 293.541);
-    --brand-soft: oklch(0.283 0.141 291.089 / 45%);
+    --brand: oklch(0.74 0.238 322.16);
+    --brand-soft: oklch(0.401 0.17 325.612 / 45%);
     --high: oklch(0.704 0.191 22.216);
     --high-soft: oklch(0.396 0.141 25.723 / 35%);
     --medium: oklch(0.795 0.184 86.047);

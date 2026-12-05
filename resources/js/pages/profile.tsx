@@ -1,5 +1,6 @@
 import { router, useForm, usePage } from '@inertiajs/react';
-import { BookOpenText, KeyRound, Mail, Plus, ShieldCheck, Smartphone, Trash2, TriangleAlert } from 'lucide-react';
+import { usePasskeyRegister } from '@laravel/passkeys/react';
+import { BookOpenText, Building2, Fingerprint, KeyRound, LoaderCircle, Mail, Plus, ShieldCheck, Smartphone, Trash2, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { CopyButton, CopyField } from '@/components/copy-button';
@@ -22,11 +23,14 @@ type Props = {
     tokens: { id: number; name: string; abilities: string; last_used_at: string | null; created_at: string }[];
     abilities: { value: string; label: string; description: string }[];
     apiDocs: string;
+    passkeys: { id: number; name: string; created_at: string | null; last_used_at: string | null }[];
+    identities: { id: number; provider: string; email: string | null; last_login_at: string | null }[];
+    confirmed: boolean;
 };
 
 type Flash = { recoveryCodes?: string[]; token?: { name: string; value: string } };
 
-export default function Profile({ profile, twoFactor, tokens, abilities, apiDocs }: Props) {
+export default function Profile({ profile, twoFactor, tokens, abilities, apiDocs, passkeys = [], identities = [], confirmed = false }: Props) {
     const page = usePage();
     const flash = (page.flash ?? {}) as Flash;
     const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
@@ -51,6 +55,8 @@ export default function Profile({ profile, twoFactor, tokens, abilities, apiDocs
                         ['#account', 'Account'],
                         ['#password', 'Password'],
                         ['#two-factor', 'Two-factor authentication'],
+                        ['#passkeys', 'Passkeys'],
+                        ...(identities.length > 0 ? [['#single-sign-on', 'Single sign-on']] : []),
                         ['#tokens', 'API tokens'],
                     ].map(([href, label]) => (
                         <a key={href} href={href} className="rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
@@ -62,6 +68,8 @@ export default function Profile({ profile, twoFactor, tokens, abilities, apiDocs
                     <AccountCard profile={profile} />
                     <PasswordCard />
                     <TwoFactorCard twoFactor={twoFactor} recoveryCodes={recoveryCodes} onDismissCodes={() => setRecoveryCodes(null)} />
+                    <PasskeysCard passkeys={passkeys} confirmed={confirmed} />
+                    {identities.length > 0 && <SignInsCard identities={identities} />}
                     <TokensCard tokens={tokens} abilities={abilities} apiDocs={apiDocs} issued={issued} onDismiss={() => setIssued(null)} />
                 </div>
             </div>
@@ -160,7 +168,7 @@ function TwoFactorCard({ twoFactor, recoveryCodes, onDismissCodes }: { twoFactor
                     Two-factor authentication
                     {enabled ? <Badge variant="success">On</Badge> : <Badge variant="medium">Off</Badge>}
                 </CardTitle>
-                <CardDescription>A second step at every sign-in. Use an authenticator app, a code by email, or both.</CardDescription>
+                <CardDescription>A second step at every sign-in. Use an authenticator app, a code by email, a passkey (below), or more than one.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
                 {!enabled && (
@@ -479,6 +487,114 @@ function TokensCard({ tokens, abilities, apiDocs, issued, onDismiss }: { tokens:
                     </form>
                 </DialogContent>
             </Dialog>
+        </Card>
+    );
+}
+
+function PasskeysCard({ passkeys, confirmed }: { passkeys: Props['passkeys']; confirmed: boolean }) {
+    const [name, setName] = useState('');
+    const passkey = usePasskeyRegister({
+        onSuccess: () => {
+            setName('');
+            router.reload({ only: ['passkeys'] });
+        },
+    });
+
+    return (
+        <Card id="passkeys" className="scroll-mt-20">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    Passkeys and security keys
+                    {passkeys.length > 0 && <Badge variant="success">{passkeys.length}</Badge>}
+                </CardTitle>
+                <CardDescription>Sign in with your fingerprint, your face or a security key instead of the password, and use them as the second factor after it. A passkey cannot be phished.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4">
+                {passkeys.length > 0 && (
+                    <ul className="divide-y rounded-lg border">
+                        {passkeys.map((item) => (
+                            <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                                <div className="flex min-w-0 items-center gap-3">
+                                    <Fingerprint className="size-5 shrink-0 text-muted-foreground" />
+                                    <div className="min-w-0">
+                                        <p className="truncate font-medium">{item.name}</p>
+                                        <p className="text-xs text-muted-foreground">{item.last_used_at ? <>Last used <RelativeTime value={item.last_used_at} /></> : 'Never used yet'}</p>
+                                    </div>
+                                </div>
+                                {confirmed && (
+                                    <Button variant="ghost" size="icon" aria-label={`Remove ${item.name}`} onClick={() => router.delete(`/user/passkeys/${item.id}`, { preserveScroll: true })}>
+                                        <Trash2 />
+                                    </Button>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                {!passkey.isSupported ? (
+                    <p className="text-sm text-muted-foreground">This browser cannot create passkeys.</p>
+                ) : confirmed ? (
+                    <form
+                        className="flex flex-wrap items-end gap-2"
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            void passkey.register(name.trim() || 'Passkey');
+                        }}
+                    >
+                        <Field label="Name" htmlFor="passkey_name" className="min-w-48 flex-1">
+                            <Input id="passkey_name" placeholder="MacBook, iPhone, YubiKey…" maxLength={255} value={name} onChange={(e) => setName(e.target.value)} />
+                        </Field>
+                        <Button type="submit" disabled={passkey.isLoading}>
+                            {passkey.isLoading ? <LoaderCircle className="animate-spin" /> : <Plus />}
+                            Add a passkey
+                        </Button>
+                        {passkey.error && <p className="basis-full text-sm text-destructive">{passkey.error}</p>}
+                    </form>
+                ) : (
+                    <Button variant="outline" className="w-fit" asChild>
+                        <a href="/confirm-password">
+                            <ShieldCheck />
+                            Confirm it is you to manage passkeys
+                        </a>
+                    </Button>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
+function SignInsCard({ identities }: { identities: Props['identities'] }) {
+    return (
+        <Card id="single-sign-on" className="scroll-mt-20">
+            <CardHeader>
+                <CardTitle>Single sign-on</CardTitle>
+                <CardDescription>The accounts of your organisation that sign you in to Hackly.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ul className="divide-y rounded-lg border">
+                    {identities.map((identity) => (
+                        <li key={identity.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <Building2 className="size-5 shrink-0 text-muted-foreground" />
+                                <div className="min-w-0">
+                                    <p className="truncate font-medium">{identity.provider}</p>
+                                    <p className="truncate text-xs text-muted-foreground">
+                                        {identity.email ?? '—'}
+                                        {identity.last_login_at && (
+                                            <>
+                                                {' · last sign-in '}
+                                                <RelativeTime value={identity.last_login_at} />
+                                            </>
+                                        )}
+                                    </p>
+                                </div>
+                            </div>
+                            <Button variant="ghost" size="icon" aria-label={`Untie ${identity.provider}`} onClick={() => router.delete(`/profile/sign-ins/${identity.id}`, { preserveScroll: true })}>
+                                <Trash2 />
+                            </Button>
+                        </li>
+                    ))}
+                </ul>
+            </CardContent>
         </Card>
     );
 }

@@ -2,17 +2,23 @@
 
 namespace App\Models;
 
+use App\Audit\Audit;
+use App\Audit\Audited;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passkeys\Contracts\PasskeyUser;
+use Laravel\Passkeys\PasskeyAuthenticatable;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
  * Hackly has no roles: every user who can sign in is an administrator of the workspace.
+ * Besides an authenticator app and codes by email, a passkey or security key is a second factor too.
  *
  * Two-factor authentication keeps the columns of Hackly 1.x, so existing authenticator
  * apps, recovery codes and email codes keep working after the upgrade:
@@ -23,14 +29,17 @@ use Laravel\Sanctum\HasApiTokens;
  */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'])]
-class User extends Authenticatable
+class User extends Authenticatable implements PasskeyUser
 {
+    use Audited;
+
     /** @use HasFactory<UserFactory> */
     use HasApiTokens;
 
     use HasFactory;
     use HasUuids;
     use Notifiable;
+    use PasskeyAuthenticatable;
 
     /**
      * @return array<string, string>
@@ -56,9 +65,36 @@ class User extends Authenticatable
         return (bool) $this->has_email_authentication;
     }
 
+    /**
+     * Any second factor: an authenticator app, codes by email, or a passkey or security key.
+     */
     public function hasTwoFactor(): bool
     {
-        return $this->hasAppAuthentication() || $this->hasEmailAuthentication();
+        return $this->hasAppAuthentication() || $this->hasEmailAuthentication() || $this->passkeys()->exists();
+    }
+
+    /**
+     * The people a provider of single sign-on knows as this account.
+     *
+     * @return HasMany<SsoIdentity, $this>
+     */
+    public function ssoIdentities(): HasMany
+    {
+        return $this->hasMany(SsoIdentity::class);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function auditExcept(): array
+    {
+        return ['has_email_authentication'];
+    }
+
+    protected static function booted(): void
+    {
+        // What the account did stays in the audit log; who it was does not (GDPR, art. 17).
+        static::deleted(fn (User $user) => Audit::forget($user));
     }
 
     public function recoveryCodesLeft(): int

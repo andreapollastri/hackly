@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Audit\AccessEventSubscriber;
 use App\Auth\AppAuthentication;
 use App\Auth\EmailAuthentication;
 use App\Domain\RepoScanning\Scanners\CheckovScanner;
@@ -43,10 +44,13 @@ use App\Domain\Scanning\Services\DnsOwnershipVerifier;
 use App\Domain\Scanning\Services\ScanDispatcher;
 use App\Domain\Scanning\Services\ScannerRegistry;
 use App\Domain\Scanning\Services\TargetGuard;
+use App\Sso\EndProviderSession;
 use App\Updates\Updater;
 use App\Updates\UpdateState;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -118,5 +122,14 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
         });
+
+        // The second step after the password, by authenticator app, passkey or email.
+        RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)->by(($request->session()->get('login.id') ?? '').'|'.$request->ip()));
+
+        // Sign-ins, failed attempts and every change to the ways of getting in: the audit log.
+        Event::subscribe(AccessEventSubscriber::class);
+
+        // People who came through a provider set up for it are signed out there too.
+        Event::listen(Logout::class, EndProviderSession::class);
     }
 }

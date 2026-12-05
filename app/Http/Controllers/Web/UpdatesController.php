@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Audit\Audit;
 use App\Http\Controllers\Controller;
 use App\Updates\UpdateFailed;
 use App\Updates\Updater;
@@ -66,6 +67,7 @@ class UpdatesController extends Controller
         }
 
         $updater->request($request->boolean('force'), $request->user()?->email);
+        Audit::action('updates.requested', null, ['force' => $request->boolean('force')]);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'The update starts within a minute.']);
 
         return back();
@@ -77,6 +79,7 @@ class UpdatesController extends Controller
         $data = $request->validate(['channel' => ['required', Rule::in(['stable', 'beta'])]]);
 
         $updater->setChannel($data['channel']);
+        Audit::action('updates.channel-changed', null, ['channel' => $updater->channel()]);
         Inertia::flash('toast', ['type' => 'success', 'title' => $data['channel'] === 'beta' ? 'Hackly now follows the main branch.' : 'Hackly now follows the release tags.']);
 
         return back();
@@ -88,6 +91,7 @@ class UpdatesController extends Controller
         $data = $request->validate(['enabled' => ['required', 'boolean']]);
 
         $updater->setAutomatic((bool) $data['enabled']);
+        Audit::action('updates.automatic-changed', null, ['automatic' => $updater->automatic()]);
         Inertia::flash('toast', ['type' => 'success', 'title' => $updater->automatic() ? 'Automatic updates are on.' : 'Automatic updates are off.']);
 
         return back();

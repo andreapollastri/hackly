@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Audit\Audit;
 use App\Auth\AppAuthentication;
 use App\Auth\EmailAuthentication;
+use App\Auth\SecondFactor;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -36,6 +37,7 @@ class ChallengeController extends Controller
                 'app' => $user->hasAppAuthentication(),
                 'email' => $user->hasEmailAuthentication(),
                 'recovery' => $user->hasAppAuthentication() && $user->recoveryCodesLeft() > 0,
+                'passkey' => $user->passkeys()->exists(),
             ],
             'email' => $this->maskEmail((string) $user->email),
         ]);
@@ -70,6 +72,7 @@ class ChallengeController extends Controller
 
         if (! $valid) {
             RateLimiter::hit($key, 60);
+            Audit::access('auth.two-factor-failed', $user, ['method' => $data['method']]);
 
             throw ValidationException::withMessages([
                 'code' => $data['method'] === 'recovery' ? 'That recovery code is not valid.' : 'That code is not valid or has expired.',
@@ -77,14 +80,11 @@ class ChallengeController extends Controller
         }
 
         RateLimiter::clear($key);
-
-        $remember = (bool) $request->session()->pull('login.remember', false);
-        $request->session()->forget(['login.id', 'login.at']);
-
-        Auth::login($user, $remember);
-        $request->session()->regenerate();
+        SecondFactor::complete($request, $user);
 
         if ($data['method'] === 'recovery') {
+            Audit::access('auth.recovery-code-used', $user, ['left' => $user->recoveryCodesLeft()]);
+
             Inertia::flash('toast', [
                 'type' => 'warning',
                 'title' => 'Signed in with a recovery code',
@@ -114,18 +114,7 @@ class ChallengeController extends Controller
 
     private function pendingUser(Request $request): ?User
     {
-        $id = $request->session()->get('login.id');
-        $at = (int) $request->session()->get('login.at', 0);
-
-        if (! $id || $at < now()->getTimestamp() - self::EXPIRES_SECONDS) {
-            $request->session()->forget(['login.id', 'login.at', 'login.remember']);
-
-            return null;
-        }
-
-        $user = User::query()->find($id);
-
-        return $user?->hasTwoFactor() ? $user : null;
+        return SecondFactor::challenged($request);
     }
 
     private function maskEmail(string $email): string

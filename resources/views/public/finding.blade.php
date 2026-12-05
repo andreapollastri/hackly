@@ -13,11 +13,11 @@
         header, main { width: min(920px, calc(100% - 2rem)); margin: 0 auto; }
         header { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; padding: 1.25rem 0; }
         .brand { font-weight: 700; letter-spacing: -0.03em; }
-        .brand span { color: #7c3aed; }
+        .brand span { color: #c026d3; }
         .muted { color: #64748b; font-size: 0.875rem; }
         .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; }
         button, .linkish { border: 1px solid #e2e8f0; background: white; color: #151820; border-radius: 999px; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; text-decoration: none; }
-        button:hover, .linkish:hover { border-color: #c4b5fd; }
+        button:hover, .linkish:hover { border-color: #f0abfc; }
         article { background: white; border: 1px solid #e6e8ef; border-radius: 16px; padding: 1.25rem 1.4rem 1.5rem; }
         .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
         .pill { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; border-radius: 999px; padding: 0.15rem 0.5rem; background: #f1f5f9; }

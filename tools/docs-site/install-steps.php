@@ -12,7 +12,7 @@ return [
     [
         'title' => 'Step 1 — Clone and set up',
         'label' => 'Clone and set up',
-        'text' => 'PHP 8.3+, Composer and git. <code>composer run setup</code> installs, writes <code>.env</code>, makes the key and migrates SQLite.',
+        'text' => 'PHP, Composer and git. <code>composer run setup</code> installs, writes <code>.env</code>, makes the key and migrates SQLite.',
         'script' => [
             ['c' => 'git clone https://github.com/andreapollastri/hackly.git && cd hackly'],
             $dim("Cloning into 'hackly'…", 400),

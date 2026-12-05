@@ -3,7 +3,7 @@
 $faq = [
     ['Is Hackly free?', 'Yes. Hackly is open source under the MIT license. You pay for the server it runs on, and nothing else: no seats, no scan quota, no account anywhere.'],
     ['Can I scan any website with it?', 'No, and that is the point. A domain is scanned only after its DNS carries a TXT record that Hackly gave you, which only someone who controls that domain can publish. A repository is scanned only through a GitHub token that can read it. Scan only what you are authorized to assess: the DNS record proves control, not permission.'],
-    ['What do I need to install it?', 'PHP 8.3 or newer, Composer and git, SQLite (or MySQL, MariaDB, PostgreSQL), one queue worker and the scheduler. The scanners themselves — nmap, Nuclei, OWASP ZAP, Semgrep, Trivy and the others — are installed by two scripts on Ubuntu; anything missing is skipped and named, never faked. See the <a href="/docs/quickstart/">Quickstart</a>.'],
+    ['What do I need to install it?', 'PHP with Composer and git, SQLite (or MySQL, MariaDB, PostgreSQL), one queue worker and the scheduler. The scanners themselves — nmap, Nuclei, OWASP ZAP, Semgrep, Trivy and the others — are installed by two scripts on Ubuntu; anything missing is skipped and named, never faked. See the <a href="/docs/quickstart/">Quickstart</a>.'],
     ['Is it only for Laravel?', 'The external scans — DNS, mail, TLS, ports, Nuclei, ZAP, Nikto, WPScan — work on any stack. The repository checks are PHP-shaped: Composer audit, OSV, the Laravel checks and Checkpoint assume a Laravel tree, and Semgrep starts from the PHP ruleset. A Python or Go repository gets Gitleaks, Trivy and Checkov, and a thin result. See <a href="/docs/compared/">Compared with other tools</a>.'],
     ['Where do the findings go?', 'Nowhere but your database. Findings, raw scanner output and GitHub tokens (encrypted with your <code>APP_KEY</code>) stay on the server. A finding leaves it only if you share its public link, copy it, or export a report.'],
     ['Does it scan on a schedule?', 'No. A scan starts when someone presses Start scan, runs <code>hackly:scan</code>, or calls the API — from a deploy pipeline, for instance. The scheduler only sends the Sunday digest, refreshes the scanners’ databases and runs the updates.'],
@@ -32,7 +32,7 @@ return [
     </div>
     <div class="install-wrap">
       <?= install(INSTALL, 'install-hero') ?>
-      <div class="install-note hand" aria-hidden="true">PHP 8.3, one worker<?= scribble(3) ?></div>
+      <div class="install-note hand" aria-hidden="true">one server, one worker<?= scribble(3) ?></div>
     </div>
     <p class="legal"><strong>Only for what you are authorized to assess.</strong> Unauthorized scanning may be illegal. Hackly makes you prove control of a domain before it scans it.</p>
   </div>
@@ -314,7 +314,7 @@ return [
     <div class="section-head reveal">
       <span class="eyebrow">Quickstart</span>
       <h2>From a clone to your first scan</h2>
-      <p>A Linux server or your laptop, PHP 8.3 and Composer. Pick a step to watch it run.</p>
+      <p>A Linux server or your laptop, PHP and Composer. Pick a step to watch it run.</p>
     </div>
     <?= install_player() ?>
     <p style="text-align:center;margin-top:44px"><a class="btn btn-primary" href="/docs/quickstart/">Read the full guide <?= icon('arrow') ?></a></p>

@@ -2,7 +2,7 @@
 
 The site Netlify publishes from `docs/` is **built**, not written by hand: change the sources here, run the build,
 and commit both. It has the look and the machinery of [larapilot.web.ap.it](https://larapilot.web.ap.it/) and
-[studio.web.ap.it](https://studio.web.ap.it/), and the moving screens of [cipi.sh](https://cipi.sh/), in Hackly's violet.
+[studio.web.ap.it](https://studio.web.ap.it/), and the moving screens of [cipi.sh](https://cipi.sh/), in Hackly's fuchsia.
 
 | Source | What it is |
 | --- | --- |
