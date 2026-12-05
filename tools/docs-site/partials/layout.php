@@ -1,4 +1,6 @@
 <?php
+
+require_once dirname(__DIR__).'/family.php';
 /** @var array $page */
 $page = $GLOBALS['page'];
 $path = $page['path'];
@@ -145,6 +147,7 @@ $ld = [
 
 <footer class="site-footer">
   <div class="wrap">
+    <?= family_band('hackly') ?>
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><?= logo() ?><span>Hackly</span></a>
@@ -153,7 +156,6 @@ $ld = [
       <div><h4>Start</h4><ul><li><a href="/docs/quickstart/">Quickstart</a></li><li><a href="/docs/how-it-works/">How it works</a></li><li><a href="/docs/whats-new/">What’s new</a></li><li><a href="/docs/upgrading/">Upgrading to 2.0</a></li></ul></div>
       <div><h4>Docs</h4><ul><li><a href="/docs/targets/">Targets</a></li><li><a href="/docs/findings/">Findings</a></li><li><a href="/docs/penetration-tests/">Penetration tests</a></li><li><a href="/docs/api/">API</a></li></ul></div>
       <div><h4>Project</h4><ul><li><a href="<?= REPO ?>">GitHub</a></li><li><a href="<?= REPO ?>/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="<?= REPO ?>/releases">Releases</a></li><li><a href="<?= REPO ?>/issues">Issues</a></li></ul></div>
-      <div><h4>Family</h4><ul><li><a href="https://checkpoint.web.ap.it/">Checkpoint</a></li><li><a href="https://cipi.sh/">Cipi</a></li><li><a href="https://studio.web.ap.it/">Studio</a></li><li><a href="https://larapilot.web.ap.it/">Larapilot</a></li><li><a href="https://boogle.web.ap.it/">Boogle</a></li></ul></div>
     </div>
     <p class="footer-note">Scan only the domains and repositories you are authorized to assess: unauthorized scanning may be illegal where you are, and where the target is. Hackly waits for a DNS record before it scans a domain, and that is a gate, not a permission. Nmap, Nuclei, OWASP ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks and Checkov belong to their projects; Hackly runs them, it does not ship them.</p>
     <div class="footer-bottom"><span>© <?= date('Y') ?> Andrea Pollastri · MIT License</span><span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a></span></div>

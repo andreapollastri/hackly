@@ -104,6 +104,21 @@ The full guide — Supervisor, MySQL, Cipi, the first scan — is the [Quickstar
 
 Details: [Scans](https://hackly.web.ap.it/docs/scans/) · [Repositories](https://hackly.web.ap.it/docs/repositories/) · [Penetration tests](https://hackly.web.ap.it/docs/penetration-tests/) · [Compliance](https://hackly.web.ap.it/docs/compliance/)
 
+## Sign-in, single sign-on and audit log
+
+- **Second factor** after the password, whichever each person sets up in **Profile & security**: an **authenticator app** (QR code, recovery codes), a **passkey or security key** of the same account — which also signs in without the password — or a **code by email**.
+- **Single sign-on** (**Settings → Single sign-on**) with any OpenID Connect provider — presets for **Checkin**, Microsoft Entra ID, Google, Okta, Keycloak, Authentik, Pocket ID and Zitadel —, Authorization Code with PKCE and verified ID tokens; accounts created at the first sign-in or not, allowed email domains, the provider's second factor or Hackly's own too, sign-out at the provider, *single sign-on only* (administrators keep the password as the way back in), and a provider in `.env` (`SSO_OIDC_*`).
+- **Audit log** (**Settings → Audit log**): sign-ins, failed attempts, lockouts, second factors, single sign-on, and the changes to targets, repositories, penetration tests, findings, GitHub tokens and users, with who, from where and when; filters and CSV export. Kept the way the GDPR asks: `AUDIT_RETENTION_DAYS` (365) then deleted every night, `AUDIT_MASK_IP` for shortened addresses, no secrets, and a pseudonym for deleted accounts.
+
+Hackly has no roles: whoever signs in administers it, so who gets in is decided by the provider (with Checkin, by assigning people to the application), *Create accounts at first sign-in* and the allowed email domains.
+
+| Single sign-on | Audit log | Second factor |
+|---|---|---|
+| [![Single sign-on](docs/img/shots/sso-provider-1080.webp)](docs/img/shots/sso-provider.webp) | [![Audit log](docs/img/shots/audit-1080.webp)](docs/img/shots/audit.webp) | [![Second factor](docs/img/shots/two-factor-challenge-1080.webp)](docs/img/shots/two-factor-challenge.webp) |
+| A Checkin provider and who gets in. | Who signed in, who tried, who changed what. | A passkey of the account, or a code by email. |
+
+Details: [Single sign-on](https://hackly.web.ap.it/docs/single-sign-on/) · [Audit log](https://hackly.web.ap.it/docs/audit-log/).
+
 ## From the shell and the API
 
 ```bash

@@ -69,6 +69,34 @@ curl "…/api/v1/findings?status=open&severity=high"
 
 ---
 
+# Audit log
+
+URL: https://hackly.web.ap.it/docs/audit-log/
+
+Who signed in, who tried, and who changed what in Hackly: filters, details, CSV export, and the rules that keep it within the GDPR.
+
+What it records
+
+Settings → Audit log (administrators) lists, newest first:
+
+ Access — sign-ins and sign-outs (with the way in: password, passkey, single sign-on), failed attempts and lockouts, second factors switched on and off, passkeys added and removed, recovery codes, password resets, refused single sign-on attempts.
+
+ Actions — every change to targets, repositories, penetration tests, findings, GitHub tokens, users and single sign-on providers, the scans asked for, second factors reset and updates, with the values before and after; accounts created and roles changed by single sign-on; exports of the audit log itself.
+
+Each entry says who did it (or the address that was typed, for a failed attempt), on what, from which address and with which browser. Filter by kind, event, person, address and dates; open an entry for its details; Export CSV downloads what the filters show.
+
+Kept the way the GDPR asks
+
+How
+RetentionEntries older than AUDIT_RETENTION_DAYS (365) are deleted every night by the scheduler (model:prune).
+AddressesAUDIT_MASK_IP=true keeps only the network: IPv4 /24, IPv6 /48. AUDIT_STORE_USER_AGENT=false keeps no browser.
+SecretsPasswords, tokens, client secrets, recovery codes and codes by email never reach an entry.
+ErasureDeleting an account replaces its name and email with a pseudonym (Deleted account #…) and drops address and browser, in every entry about it and in the failed attempts typed with its address: what happened stays, who it was does not.
+
+Turn the log off with AUDIT_ENABLED=false — not recommended: it is how you answer “who did this?” and how you notice someone guessing passwords.
+
+---
+
 # Every command, from the shell
 
 URL: https://hackly.web.ap.it/docs/commands/
@@ -452,7 +480,7 @@ v2.0.0A new panel, built on shadcn/ui — and the same database
  Watch it work
 
  $git clone https://github.com/andreapollastri/hackly.git && cd hackly && composer run setup
- PHP 8.3, one worker
+ one server, one worker
 
  Only for what you are authorized to assess. Unauthorized scanning may be illegal. Hackly makes you prove control of a domain before it scans it.
 
@@ -704,7 +732,7 @@ the scan itself
  Quickstart
  From a clone to your first scan
 
- A Linux server or your laptop, PHP 8.3 and Composer. Pick a step to watch it run.
+ A Linux server or your laptop, PHP and Composer. Pick a step to watch it run.
 
 Click the terminal to skip to the end of a step. The full walkthrough, with MySQL, PostgreSQL and a deploy with Cipi, is in the Quickstart.
 
@@ -727,7 +755,7 @@ Yes. Hackly is open source under the MIT license. You pay for the server it runs
 Can I scan any website with it?
 No, and that is the point. A domain is scanned only after its DNS carries a TXT record that Hackly gave you, which only someone who controls that domain can publish. A repository is scanned only through a GitHub token that can read it. Scan only what you are authorized to assess: the DNS record proves control, not permission.
 What do I need to install it?
-PHP 8.3 or newer, Composer and git, SQLite (or MySQL, MariaDB, PostgreSQL), one queue worker and the scheduler. The scanners themselves — nmap, Nuclei, OWASP ZAP, Semgrep, Trivy and the others — are installed by two scripts on Ubuntu; anything missing is skipped and named, never faked. See the Quickstart.
+PHP with Composer and git, SQLite (or MySQL, MariaDB, PostgreSQL), one queue worker and the scheduler. The scanners themselves — nmap, Nuclei, OWASP ZAP, Semgrep, Trivy and the others — are installed by two scripts on Ubuntu; anything missing is skipped and named, never faked. See the Quickstart.
 Is it only for Laravel?
 The external scans — DNS, mail, TLS, ports, Nuclei, ZAP, Nikto, WPScan — work on any stack. The repository checks are PHP-shaped: Composer audit, OSV, the Laravel checks and Checkpoint assume a Laravel tree, and Semgrep starts from the PHP ruleset. A Python or Go repository gets Gitleaks, Trivy and Checkov, and a thin result. See Compared with other tools.
 Where do the findings go?
@@ -1432,6 +1460,55 @@ Please report it privately through GitHub’s security advisories rather than in
 
 ---
 
+# Single sign-on
+
+URL: https://hackly.web.ap.it/docs/single-sign-on/
+
+Sign in to Hackly with Checkin, Microsoft Entra ID, Google, Okta, Keycloak, Authentik, Pocket ID, Zitadel or any OpenID Connect provider: who gets in, with which role, and the second factor.
+
+Add a provider
+
+Settings → Single sign-on (administrators) connects any OpenID Connect provider. Presets fill in the usual values for Checkin, Microsoft Entra ID, Google, Okta, Keycloak, Authentik, Pocket ID and Zitadel; any other provider works from its issuer address.
+
+ Add a provider, pick its preset, and register the callback address it shows at the provider: https://your-hackly/auth/sso/{name}/callback.
+
+ Paste the client ID and the secret (none for a public client: PKCE is always used). Test the connection reads the provider's configuration and keys without signing anybody in.
+
+ Decide who gets in: only the people who already have an account, or everyone the provider vouches for — optionally only from some email domains.
+
+Sign-in uses the Authorization Code flow with PKCE, a state and a nonce; ID tokens are verified against the provider's published keys (RS256, ES256…), their issuer, audience and expiry. An account is found by its email only when the provider says the address is verified (or when you trust its addresses), and by the provider's subject from then on, so a changed email at the provider does not move the sign-in to somebody else.
+
+Roles
+
+Hackly has no roles: whoever can sign in administers it. Who may sign in is decided by the provider — with Checkin, by assigning the people to the application — and, here, by Create accounts at first sign-in and the allowed email domains. A claim that carries roles is not needed.
+
+The second factor
+
+By default the provider answers for the second factor — Checkin asks for a passkey, the authenticator app or a code by email, and says so in the token. Turn on Still ask for our second factor to also ask for the one set up in Hackly, after the provider. Sign out at the provider too ends the session there as well when people sign out of Hackly.
+
+Single sign-on only
+
+Single sign-on only leaves passwords and passkeys to the administrators, at /login?local=1, as the way back in when the provider is not available: everyone else signs in with the account of the organisation. It turns itself off when the last provider is removed or disabled, so nobody is locked out.
+
+In the environment
+
+One provider can be described in .env instead of the interface — handy for installations set up as code; it shows as read-only.
+
+.env
+SSO_OIDC_NAME=Checkin
+SSO_OIDC_ISSUER=https://checkin.example.com
+SSO_OIDC_CLIENT_ID=
+SSO_OIDC_CLIENT_SECRET=
+SSO_OIDC_SCOPES="openid profile email"
+SSO_OIDC_CREATE_USERS=true
+SSO_OIDC_ALLOWED_DOMAINS=example.com
+SSO_OIDC_REQUIRES_SECOND_FACTOR=false
+SSO_OIDC_LOGOUT_AT_PROVIDER=true
+
+Providers must be reached over HTTPS; plain HTTP is accepted for a provider on the same machine, or everywhere with SSO_ALLOW_INSECURE_HTTP=true — for development only.
+
+---
+
 # Targets, and the DNS record that unlocks them
 
 URL: https://hackly.web.ap.it/docs/targets/
@@ -1645,7 +1722,7 @@ Versions before 1.0.0 have no updater. Update by hand once, as above, and add th
 
 URL: https://hackly.web.ap.it/docs/users-and-two-factor/
 
-People in Hackly: every user administers the workspace; adding and removing users from the panel or with hackly:user; passwords; two-factor with an authenticator app, a code by email and recovery codes; sign-in throttling; resetting a lost device.
+People in Hackly: every user administers the workspace; adding and removing users from the panel or with hackly:user; passwords; two-factor with an authenticator app, a passkey, a code by email and recovery codes; sign-in throttling; resetting a lost device.
 
 Users
 
@@ -1674,10 +1751,13 @@ Turn it on from Profile & security, with either method or both:
 
 MethodHow it works
 Authenticator appScan the QR code, or type the secret, into any TOTP app — 1Password, Bitwarden, Google Authenticator — and confirm with a code. A code is accepted once: replaying it fails
+Passkey or security keyA fingerprint, a face or a YubiKey: it signs in without the password (it already is two factors), or confirms the second step after it — only the passkeys of that same account are offered. Cannot be phished
 Code by emailSix digits sent to your address at sign-in, valid for ten minutes and stored hashed; at most five in ten minutes. Needs a real mailer
 Recovery codesEight one-time codes, shown when the app is set up and again when you generate new ones. Each works once. Keep them somewhere else than your phone
 
-At sign-in, after the password, Hackly asks for the second step: a code from the app, a code by email, or a recovery code. The password step is remembered for ten minutes while you find your phone.
+At sign-in, after the password, Hackly asks for the second step: a passkey of the account, a code from the app, a code by email, or a recovery code. The password step is remembered for ten minutes while you find your phone.
+
+People who sign in through single sign-on use the second factor of the provider, unless you ask for Hackly’s too. Every sign-in, failure and change lands in the audit log.
 
  Lost the phone and the recovery codes? Someone with a shell on the server runs php artisan hackly:user you@acme.dev --password="…" --reset-2fa; sign in, and turn two-factor on again.
 
