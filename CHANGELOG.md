@@ -3,6 +3,27 @@
 All notable changes to Hackly. Releases follow [semantic versioning](https://semver.org/); the updater installs the
 release tags of the stable channel.
 
+## 2.1.0
+
+Sign-in for teams — single sign-on, passkeys and an audit log — and a new colour. Three new migrations, run by the updater.
+
+### Sign-in
+
+- **Single sign-on** with any OpenID Connect provider — Checkin, Microsoft Entra ID, Google, Okta, Keycloak, Authentik, Pocket ID, Zitadel or one of your own — set up in the interface or in the environment (`SSO_OIDC_*`): Authorization Code with PKCE, ID tokens checked against the provider's keys, accounts linked by the provider's subject, allowed domains, roles from a claim of the provider, single sign-on only, and sign-out at the provider.
+- **Passkeys and security keys**: sign in without a password, or use one as the second factor beside the authenticator app, its recovery codes and codes by email.
+- **Confirm it is you** — with the password, a passkey or the provider — before sensitive changes.
+- **The sign-in page of the family.** The sign-in, the second factor, the code by email, the password reset and the confirmation share one full-screen layout with the other products: the form on one side and, from 1024px, a dark panel in Hackly's fuchsia with the motto *Scan it. Fix what matters.* It fits the window at any size — a 13" laptop included — and keeps still when the system asks for reduced motion. The scope disclaimer stays under the form.
+
+### Audit log
+
+- **Audit log** for administrators: sign-ins, failures, lockouts, second factors, single sign-on and the changes people make, with filters and CSV export.
+- **GDPR**: entries are kept `AUDIT_RETENTION_DAYS` (365) and pruned every night, addresses can be shortened (`AUDIT_MASK_IP`), no secrets are written, and deleted accounts keep their history under a pseudonym.
+
+### Brand and docs
+
+- **Fuchsia** takes the place of violet, which stays Boogle's.
+- [hackly.web.ap.it](https://hackly.web.ap.it/): every screenshot taken again, new pages for single sign-on and the audit log, passkeys in *Users & two-factor*, and the family of products in the footer. The home page no longer names a PHP version.
+
 ## 2.0.0
 
 A new panel on the same engine and the same database. Upgrading from 1.x needs no data migration: see

@@ -12,6 +12,14 @@ return [
 
 <?= shot('dashboard', 'The Overview of Hackly 2.0: open issues with their trend, new issues by day and severity, open issues by scanner, and what needs attention', ['eager' => true]) ?>
 
+<h3 id="v2-1">New in 2.1</h3>
+<div class="defs">
+  <dl><dt>Single sign-on</dt><dd>Any OpenID Connect provider — Checkin, Entra ID, Google, Okta, Keycloak and more — and single sign-on only. See <a href="/docs/single-sign-on/">Single sign-on</a>.</dd></dl>
+  <dl><dt>Passkeys</dt><dd>Sign in without a password, or use a passkey as the second factor beside the authenticator app, recovery codes and codes by email.</dd></dl>
+  <dl><dt>Audit log</dt><dd>Sign-ins, failures, second factors and the changes people make, with filters, CSV export and GDPR rules. See <a href="/docs/audit-log/">Audit log</a>.</dd></dl>
+  <dl><dt>The sign-in page of the family</dt><dd>The form on one side and, from 1024px, a dark panel in Hackly's new fuchsia with the motto <em>Scan it. Fix what matters.</em> It fits the window at any size, a 13&Prime; laptop included.</dd></dl>
+</div>
+
 <h2 id="panel">A new panel, on shadcn/ui</h2>
 <p>The Filament panel of 1.x is gone. Hackly 2.0 is a single-page application on <strong>Inertia 3 and React 19</strong>, with components from <a href="https://ui.shadcn.com/">shadcn/ui</a> on Tailwind CSS 4: minimal, dense where a list needs to be, and designed screen by screen in light and dark. Laravel still renders every page’s data; there is no separate front-end API to keep in step.</p>
 <ul>
