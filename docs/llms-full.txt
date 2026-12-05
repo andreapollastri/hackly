@@ -1,4 +1,4 @@
-# Hackly 2.0.0 — the documentation
+# Hackly 2.1.0 — the documentation
 
 Source: https://hackly.web.ap.it/
 
@@ -471,7 +471,7 @@ URL: https://hackly.web.ap.it/
 
 Verify the domains you own, scan them and their GitHub code, triage what matters, prove it to an auditor. Self-hosted, open source, built for Laravel teams.
 
-v2.0.0A new panel, built on shadcn/ui — and the same database
+v2.1.0A new panel, built on shadcn/ui — and the same database
  Scan what you own.Fix what matters.
 
  Hackly scans your domains and their GitHub code from a server of your own. It waits for a DNS record before it touches a domain, runs the open-source scanners you already trust, and turns their output into one list to triage — then into the evidence an auditor asks for.
@@ -1774,6 +1774,20 @@ Each user has their own personal access tokens, on Profile & security: a name an
 URL: https://hackly.web.ap.it/docs/whats-new/
 
 Hackly 2.0 replaces the Filament panel with a new interface on Inertia, React and shadcn/ui: a command palette, live scans, bulk triage, rebuilt sign-in and two-factor, a users page, and updated dependencies. No data migration.
+
+New in 2.1
+
+ Single sign-on
+Any OpenID Connect provider — Checkin, Entra ID, Google, Okta, Keycloak and more — and single sign-on only. See Single sign-on.
+
+ Passkeys
+Sign in without a password, or use a passkey as the second factor beside the authenticator app, recovery codes and codes by email.
+
+ Audit log
+Sign-ins, failures, second factors and the changes people make, with filters, CSV export and GDPR rules. See Audit log.
+
+ The sign-in page of the family
+The form on one side and, from 1024px, a dark panel in Hackly's new fuchsia with the motto Scan it. Fix what matters. It fits the window at any size, a 13″ laptop included.
 
 A new panel, on shadcn/ui
 

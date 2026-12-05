@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.0-7c3aed" alt="Version 2.0.0">
+  <img src="https://img.shields.io/badge/version-2.1.0-c026d3" alt="Version 2.1.0">
   <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
   <img src="https://img.shields.io/badge/Inertia-React%20%2B%20shadcn%2Fui-18181b" alt="Inertia, React and shadcn/ui">
   <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
