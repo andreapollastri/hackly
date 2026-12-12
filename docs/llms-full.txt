@@ -365,7 +365,9 @@ URL: https://hackly.web.ap.it/docs/
 
 The Hackly documentation: install it, verify a domain, scan it and its GitHub code, triage findings, run a penetration test, score compliance, and run Hackly in production.
 
-QuickstartPHP 8.3, Composer and git: clone, set up, create a user, install the scanners, start a worker.
+What is Hackly? Prove you own a domain, scan it and its code with a dozen open-source tools, triage one ranked list, hand evidence to the auditor.
+
+ QuickstartPHP 8.3, Composer and git: clone, set up, create a user, install the scanners, start a worker.
  How it worksOne week of a team, screen by screen: from a new domain to a fixed finding.
  Targets & ownershipDomains, the DNS TXT gate, the scanner IP, the allowlist and private addresses.
  ScansQuick, Standard and Deep, what each one runs, modes, limits and reports.
@@ -406,6 +408,8 @@ APIPersonal tokens, abilities, the CI gate and the OpenAPI reference.
 URL: https://hackly.web.ap.it/docs/findings/
 
 Findings in Hackly: one ranked list from every scanner, the four triage states, regressions that reopen, bulk triage, filters and CSV, the finding detail, copying as Markdown or an AI prompt, and public links.
+
+Verify, scan, triage, comply The real panel: verify a domain with its TXT record, run a scan, triage the findings, read the compliance packs.
 
 Open a finding beside the list, read it, triage it, share it.
 
@@ -498,6 +502,17 @@ Gitleaks
 Checkov
 Composer audit
 Checkpoint
+
+WatchHackly, in a minute
+Hand-drawn explainers and a demo of the real panel. Sound on.
+
+What is Hackly? Prove you own a domain, scan it and its code with a dozen open-source tools, triage one ranked list, hand evidence to the auditor.
+
+Verify, scan, triage, comply The real panel: verify a domain with its TXT record, run a scan, triage the findings, read the compliance packs.
+
+Your data stays yours Your weak spots are nobody else’s business: findings, raw output and GitHub tokens stay on your server.
+
+One account, every door A second factor for everyone, single sign-on with your organisation’s account, and an audit log.
 
  Why
  Scanners are easy to run.
@@ -728,6 +743,70 @@ the live host
  system of recordDefectDojo
 Years of pentest programmes, SLAs, client reports. Hackly runs the scans themselves; triage is four states and a note.
 the scan itself
+
+Security · GDPR · ownershipYour weak spots
+are nobody else’s business.
+A list of your vulnerabilities is the most sensitive document you own. Hosted scanners keep it on their servers. Hackly keeps the findings, the raw output and the tokens on yours.
+
+ You own the findings
+Every scan, every report and every decision lives in your database, on a server you choose.
+ Self-hosted, MIT licence
+ No scan data sent to a SaaS
+ GitHub tokens encrypted at rest
+
+ Evidence, GDPR-minded
+The posture you can show an auditor, and an audit trail that does not keep more than it should.
+ Packs for GDPR, NIS2, ISO 27001, SOC 2, DORA, PCI DSS
+ An audit log deleted when it is due
+ IP addresses can be shortened
+
+ Safe by design
+Hackly refuses to scan what you have not proven is yours, and stays gentle with what it scans.
+ DNS TXT ownership gate before any scan
+ Rate limits, jitter, quiet hours, cooldowns
+ Passkeys, two factors, single sign-on
+
+Your data stays yours Your weak spots are nobody else’s business: findings, raw output and GitHub tokens stay on your server.
+
+Built forOne scanner,
+four ways to use it
+From one team’s domains to every client you look after.
+
+ ForDevelopers
+Find the secret, the vulnerable package or the injection in your code before it ships.
+ Semgrep, Trivy, Gitleaks, Checkov
+ Checkpoint, Composer audit and OSV
+ A CI gate of its own
+
+ ForAgencies
+Scan every client’s domains and repositories, and hand them evidence instead of promises.
+ Workspaces and linked applications
+ Compliance packs per client
+ Reports to export and share
+
+ ForHosting providers
+Offer authorized security scans to your customers, with the proof of ownership built in.
+ No DNS record, no scan
+ Gentle on shared hosts and WAFs
+ An API and tokens to automate it
+
+ ForSysadmins & security teams
+Know your attack surface, track a posture grade, and run penetration tests as engagements.
+ nmap, Nuclei, OWASP ZAP, Nikto, WPScan
+ Regressions reopen by themselves
+ Audit log and single sign-on
+
+Works withPart of a family of tools
+you host yourself
+Hackly has connectors in the panels you already use, and runs Checkpoint inside.
+
+ Cipi
+The Cipi panel shows your posture, targets, scans and findings, publishes the ownership TXT on Cloudflare for you, and installs the scanners with sudo cipi package install.
+The Cipi connector Studio
+Attach Hackly to a Studio project: its targets and findings become a card of the project, with only the actions each role is given.
+The Studio connector Checkpoint & Larapilot
+Checkpoint runs inside every repository scan; Larapilot reads Hackly’s findings and decides them with you before a release.
+Checkpoint
 
  Quickstart
  From a clone to your first scan
@@ -1412,6 +1491,8 @@ URL: https://hackly.web.ap.it/docs/security/
 
 How Hackly limits what it scans and protects what it keeps: the DNS ownership gate, penetration test authorization, read-only GitHub tokens, the allowlist and private targets, rate limits, encrypted secrets, two-factor, personal API tokens, public links, and what Hackly does not do.
 
+Your data stays yours Your weak spots are nobody else’s business: findings, raw output and GitHub tokens stay on your server.
+
 What it will scan
 
  A target scan requires DNS ownership: a hackly-verify= TXT record on the domain. The scanner IP is shown on the same screen.
@@ -1465,6 +1546,8 @@ Please report it privately through GitHub’s security advisories rather than in
 URL: https://hackly.web.ap.it/docs/single-sign-on/
 
 Sign in to Hackly with Checkin, Microsoft Entra ID, Google, Okta, Keycloak, Authentik, Pocket ID, Zitadel or any OpenID Connect provider: who gets in, with which role, and the second factor.
+
+One account, every door A second factor for everyone, single sign-on with your organisation’s account, and an audit log.
 
 Add a provider
 

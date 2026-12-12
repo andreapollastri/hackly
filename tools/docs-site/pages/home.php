@@ -49,6 +49,8 @@ return [
   </div>
 </section>
 
+<?= mk_videos(['Watch', 'Hackly, <span class="mark">in a minute</span>', 'Hand-drawn explainers and a demo of the real panel. Sound on.'], 'what-is-hackly', ['demo-panel', 'your-data', 'access']) ?>
+
 <section class="section section-alt">
   <div class="wrap">
     <div class="section-head reveal">
@@ -308,6 +310,25 @@ return [
     </div>
   </div>
 </section>
+
+<?= mk_trust(['Security · GDPR · ownership', 'Your weak spots<br>are nobody else’s business.', 'A list of your vulnerabilities is the most sensitive document you own. Hosted scanners keep it on their servers. Hackly keeps the findings, the raw output and the tokens on yours.'], [
+    ['server', 'You own the findings', 'Every scan, every report and every decision lives in your database, on a server you choose.', ['Self-hosted, MIT licence', 'No scan data sent to a SaaS', 'GitHub tokens encrypted at rest']],
+    ['scale', 'Evidence, GDPR-minded', 'The posture you can show an auditor, and an audit trail that does not keep more than it should.', ['Packs for GDPR, NIS2, ISO 27001, SOC 2, DORA, PCI DSS', 'An audit log deleted when it is due', 'IP addresses can be shortened']],
+    ['shield', 'Safe by design', 'Hackly refuses to scan what you have not proven is yours, and stays gentle with what it scans.', ['DNS TXT ownership gate before any scan', 'Rate limits, jitter, quiet hours, cooldowns', 'Passkeys, two factors, single sign-on']],
+], 'your-data') ?>
+
+<?= mk_audiences(['Built for', 'One scanner,<br>four ways to use it', 'From one team’s domains to every client you look after.'], [
+    ['code', 'Developers', 'Find the secret, the vulnerable package or the injection in your code before it ships.', ['Semgrep, Trivy, Gitleaks, Checkov', 'Checkpoint, Composer audit and OSV', 'A CI gate of its own']],
+    ['building', 'Agencies', 'Scan every client’s domains and repositories, and hand them evidence instead of promises.', ['Workspaces and linked applications', 'Compliance packs per client', 'Reports to export and share']],
+    ['cloud', 'Hosting providers', 'Offer authorized security scans to your customers, with the proof of ownership built in.', ['No DNS record, no scan', 'Gentle on shared hosts and WAFs', 'An API and tokens to automate it']],
+    ['server', 'Sysadmins & security teams', 'Know your attack surface, track a posture grade, and run penetration tests as engagements.', ['nmap, Nuclei, OWASP ZAP, Nikto, WPScan', 'Regressions reopen by themselves', 'Audit log and single sign-on']],
+]) ?>
+
+<?= mk_family(['Works with', 'Part of a family of tools<br>you host yourself', 'Hackly has connectors in the panels you already use, and runs Checkpoint inside.'], [
+    ['Cipi', 'https://cipi.sh/docs/gui-connectors#hackly', 'The Cipi panel shows your posture, targets, scans and findings, publishes the ownership TXT on Cloudflare for you, and installs the scanners with sudo cipi package install.', 'The Cipi connector'],
+    ['Studio', 'https://studio.web.ap.it/docs/boogle-hackly-johnny/#infra-hackly', 'Attach Hackly to a Studio project: its targets and findings become a card of the project, with only the actions each role is given.', 'The Studio connector'],
+    ['Checkpoint & Larapilot', 'https://checkpoint.web.ap.it/', 'Checkpoint runs inside every repository scan; Larapilot reads Hackly’s findings and decides them with you before a release.', 'Checkpoint'],
+]) ?>
 
 <section class="section section-alt" id="install">
   <div class="wrap">

@@ -61,3 +61,7 @@ return [
 - Screenshots are `docs/img/shots/<name>.webp`; `shot()` reads their size, so the page never jumps, frames them with the address they were taken at (`shot_url()`), and shows `<name>-dark.webp` instead when the page is dark.
 - A clip is a list of shots in `clips.php`. `cam` is `[scale, focus x, focus y]` and `cur` is `[x, y]`, fractions of the screenshot: when `tools/screenshots/shots.mjs` takes a picture again and its layout moved, check the clips that use it. `site.js` plays a clip while it is on screen, pauses it for reduced motion, and gives it chapters, a timeline, pause, previous, next and full screen.
 - Images of `docs/` are cached for a week under their name, so the pages ask for them with the fingerprint of their content (`media()`); `/assets/*` is cached for a year, and its CSS and JS carry a hash in their address.
+
+## Videos
+
+The explainers and demos of the site (`docs/video/`) are rendered from `videos/`: see [videos/README.md](videos/README.md). The product sections of the home page (videos, security & GDPR, who it is for, works with) are the `mk_*()` helpers of `helpers.php`.
