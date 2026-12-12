@@ -1,50 +1,40 @@
-/* Ownership, GDPR and security of Hackly: your data stays yours. Made from the shared template of the videos kit. */
+/* Hackly and the most sensitive document a company owns: its list of vulnerabilities. */
 boot({
   scenes: [
-    { d: 4.8, draw(t) {
-      titleCard(t, 'Security · GDPR · ownership', 'Your data stays yours.', { sub: 'findings, raw output and tokens never leave your server', ul: 'stays yours.', size: 72 });
-      lock(640, 580, .8, { p: P(t, 1.8, 2.3) });
+    { d: 4.6, draw(t) {
+      titleCard(t, 'Security · GDPR · ownership', 'Who has a copy of your weak spots?', { sub: 'a list of vulnerabilities is a map for attackers', ul: 'weak spots?', size: 60 });
     } },
-    { d: 9.0, draw(t) {
-      cloud(270, 190, 1.3, { p: P(t, .1, .6), label: 'someone’s cloud', font: F.hand(34) });
-      doc(150, 290, 120, 150, { p: P(t, .6, 1.0), lines: 4 }); doc(290, 300, 120, 150, { p: P(t, .8, 1.2), lines: 4 });
-      text('findings, reports, tokens', 280, 500, { font: F.hand(30), align: 'center', c: C.ink2, p: P(t, 1.2, 1.8, E.lin) });
-      cross(280, 300, 2.2, { p: P(t, 2.2, 2.8) });
-      arrow(480, 330, 640, 330, { p: P(t, 2.8, 3.4), bend: -.12 });
-      house(900, 310, 1.6, { p: P(t, 3.0, 3.6), roof: C.lime });
-      brandMark(900, 330, .7, { p: P(t, 3.6, 4.0) });
-      text('your server', 900, 470, { font: F.hand(40), align: 'center', p: P(t, 3.8, 4.4, E.lin) });
-      check(1130, 230, 1.2, { p: P(t, 4.6, 5.0) });
-      text('no tracker, no processor,', 900, 540, { font: F.hand(32), align: 'center', c: C.ink2, p: P(t, 5.0, 5.7, E.lin) });
-      text('no subscription in between', 900, 580, { font: F.hand(32), align: 'center', c: C.ink2, p: P(t, 5.4, 6.1, E.lin) });
-      caption('Hackly runs on a server you own. Nothing leaves it.', t, 1.0, 9.0, { hl: 'Nothing leaves it.', size: 31 });
+    { d: 8.4, draw(t) {
+      doc(110, 100, 420, 440, { p: P(t, .1, .5), title: 'findings.md', lines: 0 });
+      const f = ['SQLi · /search', 'exposed .env · old-blog', 'Stripe key in Git', 'MySQL port open', 'outdated Laravel'];
+      f.forEach((l, i) => { text('✗', 140, 190 + i * 64, { font: F.title(24, 800), c: C.red, p: P(t, .5 + i * .3, .7 + i * .3) }); text(l, 175, 190 + i * 64, { font: F.mono(19, 700), p: P(t, .6 + i * .3, 1.1 + i * .3, E.lin) }); });
+      stroke(SH.quad([620, 420], [820, 250], [1000, 380]), { dash: [10, 10], w: 3, p: P(t, 2.4, 3.4) });
+      text('X', 1030, 400, { font: F.marker(70), c: C.red, p: P(t, 3.3, 3.6), mode: 'fade' });
+      text('to you: a to-do list.', 900, 170, { font: F.hand(40), align: 'center', p: P(t, 3.8, 4.4, E.lin) });
+      text('to an attacker: a map.', 900, 220, { font: F.hand(40), align: 'center', c: C.red, p: P(t, 4.4, 5.0, E.lin) });
+      caption('Your list of vulnerabilities is the most sensitive file you own.', t, .9, 8.4, { hl: 'most sensitive file', size: 31 });
     } },
-    { d: 9.0, draw(t) {
-      shape(SH.rect(70, 100, 500, 430, 20, 8), { p: P(t, .1, .7), fill: C.card, w: 3.4, double: true });
-      text('GDPR', 320, 170, { font: F.title(56, 800), align: 'center', p: P(t, .5, 1.0) });
-      underline(240, 185, 160, { p: P(t, .9, 1.3), w: 5 });
-      const g = ['an audit log, deleted when due', 'IP addresses can be shortened', 'no scan data to a SaaS', 'evidence for GDPR & NIS2'];
-      g.forEach((l, i) => { check(112, 250 + i * 66, .7, { p: P(t, 1.4 + i * .6, 1.7 + i * .6) }); text(l, 138, 262 + i * 66, { font: F.hand(31), p: P(t, 1.5 + i * .6, 2.1 + i * .6, E.lin) }); });
-      person(830, 230, 1.0, { p: P(t, 1.0, 1.5), hair: 'long', shirt: C.cyan, hairC: C.skin3, mood: 'happy' });
-      bubble(890, 80, 330, 84, { p: P(t, 3.6, 4.1), tail: [870, 190], text: 'Who sees our weak spots?', size: 30 });
-      chip(830, 470, 'only your team, on your server', { p: P(t, 5.0, 5.4), align: 'center', size: 22, fill: C.limeSoft, icon: 'check' });
-      caption('Your vulnerabilities are nobody else’s business. GDPR-ready.', t, 1.0, 9.0, { hl: 'GDPR', size: 31 });
+    { d: 7.8, draw(t) {
+      cloud(380, 230, 1.6, { p: P(t, .1, .6), label: 'a scanning SaaS', font: F.hand(36) });
+      for (let i = 0; i < 4; i++) person(180 + i * 140, 420, .5, { p: P(t, .8 + i * .2, 1.2 + i * .2), hair: ['short', 'long', 'curly', 'bun'][i], shirt: [C.amber, C.pink, C.cyan, C.blue][i], mood: 'flat' });
+      text('their staff, their backups,', 900, 230, { font: F.hand(36), align: 'center', p: P(t, 2.0, 2.7, E.lin) });
+      text('their next breach', 900, 280, { font: F.hand(36), align: 'center', c: C.red, p: P(t, 2.6, 3.3, E.lin) });
+      text('and your GitHub tokens, too', 900, 360, { font: F.hand(32), align: 'center', c: C.ink2, p: P(t, 3.4, 4.1, E.lin) });
+      caption('A hosted scanner keeps a copy — and your tokens.', t, .9, 7.8, { hl: 'keeps a copy', size: 32 });
     } },
-    { d: 9.0, draw(t) {
-      shield(250, 300, 1.7, { p: P(t, .1, .7), hatch: true, checkP: P(t, .8, 1.3) });
-      const s = ['DNS ownership gate', 'GitHub tokens encrypted', 'passkeys & two factors', 'single sign-on', 'gentle by default', 'audit log'];
-      s.forEach((l, i) => { const x = 520 + (i % 2) * 360, y = 170 + Math.floor(i / 2) * 110; chip(x, y, l, { p: P(t, 1.2 + i * .45, 1.6 + i * .45), size: 23, fill: i % 3 === 0 ? C.limeSoft : C.card, icon: 'check' }); });
-      caption('Secure by design: an ownership gate, encrypted tokens, an audit log.', t, 1.0, 9.0, { hl: 'Secure by design:', size: 31 });
+    { d: 8.6, draw(t) {
+      safe(280, 300, 1.2, { p: P(t, .1, .6), label: 'your server' });
+      brandMark(280, 145, .7, { p: P(t, .5, .9) });
+      const it = [['findings and raw output', 'in your database'], ['GitHub tokens', 'encrypted at rest, read-only is enough'], ['code clones', 'shallow, and deleted after the scan'], ['every decision', 'on the audit log']];
+      it.forEach(([h, s], i) => { check(560, 150 + i * 100, .9, { p: P(t, .5 + i * .5, .8 + i * .5) }); text(h, 600, 160 + i * 100, { font: F.title(30, 800), p: P(t, .6 + i * .5, 1.1 + i * .5) }); text(s, 600, 196 + i * 100, { font: F.hand(30), c: C.ink2, p: P(t, .8 + i * .5, 1.5 + i * .5, E.lin) }); });
+      caption('Hackly keeps the findings, the output and the tokens on your server.', t, .9, 8.6, { hl: 'on your server.', size: 30 });
     } },
-    { d: 7.4, draw(t) {
-      doc(150, 120, 380, 380, { p: P(t, .1, .6), title: 'app/Scans/Gate.php', lines: 13 });
-      magnifier(470, 330, 1.4, { p: P(t, .8, 1.4) });
-      text('MIT licence', 880, 200, { font: F.title(52, 800), align: 'center', p: P(t, 1.4, 2.0) });
-      text('read every line, change any line,', 880, 280, { font: F.hand(38), align: 'center', c: C.ink2, p: P(t, 2.2, 3.0, E.lin) });
-      text('host it where your rules say', 880, 330, { font: F.hand(38), align: 'center', c: C.ink2, p: P(t, 2.8, 3.6, E.lin) });
-      stamp(880, 450, 'OPEN SOURCE', { p: P(t, 3.8, 4.3), size: 28 });
-      caption('Open source: nothing hidden, nothing to trust blindly.', t, 1.0, 7.4, { hl: 'nothing hidden', size: 31 });
+    { d: 8.4, draw(t) {
+      shield(210, 300, 1.5, { p: P(t, .1, .7), hatch: true });
+      const it = [['a DNS gate', 'no proof of ownership, no scan'], ['a known scanner IP', 'for the host to allowlist'], ['quiet hours, cooldowns', 'production stays calm'], ['GDPR and NIS2 packs', 'evidence from scans you ran']];
+      it.forEach(([h, s], i) => { const x = 440 + (i % 2) * 400, y = 190 + Math.floor(i / 2) * 170; card(x, y - 60, 370, 130, { p: P(t, .6 + i * .45, 1.0 + i * .45), title: h, sub: s }); });
+      caption('Safe to run, safe to show: scanning that protects you too.', t, .9, 8.4, { hl: 'protects you too.', size: 31 });
     } },
-    { d: 5.8, draw(t) { endCard(t, 'Your data, your server, your rules.', 'self-hosted attack-surface and code scanning', { size: 52, ul: 'your rules.' }); } },
+    { d: 5.6, draw(t) { endCard(t, 'Your weak spots stay home.', 'open source · MIT · self-hosted', { size: 54, ul: 'stay home.' }); } },
   ],
 });
