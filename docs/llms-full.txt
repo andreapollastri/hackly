@@ -523,6 +523,11 @@ Owning the result is not.
 
  MIT licensed and self-hosted. Findings, raw output and GitHub tokens stay in your database — the tokens encrypted with your key.
 
+WatchHackly, in a minute
+A hand-drawn explainer, then the real panel at work. Pick one, sound on.
+
+What is Hackly? The subdomain everybody forgot, found by you first: ownership proven, a dozen scanners, one ranked list, evidence for the auditor.
+
  How it works
  From “is it ours?” to “it’s fixed”
 
@@ -728,6 +733,68 @@ the live host
  system of recordDefectDojo
 Years of pentest programmes, SLAs, client reports. Hackly runs the scans themselves; triage is four states and a note.
 the scan itself
+
+Security · GDPR · ownershipYour weak spots
+are nobody else’s business.
+A list of your vulnerabilities is the most sensitive document you own. Hosted scanners keep it on their servers. Hackly keeps the findings, the raw output and the tokens on yours.
+
+ You own the findings
+Every scan, every report and every decision lives in your database, on a server you choose.
+ Self-hosted, MIT licence
+ No scan data sent to a SaaS
+ GitHub tokens encrypted at rest
+
+ Evidence, GDPR-minded
+The posture you can show an auditor, and an audit trail that does not keep more than it should.
+ Packs for GDPR, NIS2, ISO 27001, SOC 2, DORA, PCI DSS
+ An audit log deleted when it is due
+ IP addresses can be shortened
+
+ Safe by design
+Hackly refuses to scan what you have not proven is yours, and stays gentle with what it scans.
+ DNS TXT ownership gate before any scan
+ Rate limits, jitter, quiet hours, cooldowns
+ Passkeys, two factors, single sign-on
+
+Built forOne scanner,
+four ways to use it
+From one team’s domains to every client you look after.
+
+ ForDevelopers
+Find the secret, the vulnerable package or the injection in your code before it ships.
+ Semgrep, Trivy, Gitleaks, Checkov
+ Checkpoint, Composer audit and OSV
+ A CI gate of its own
+
+ ForAgencies
+Scan every client’s domains and repositories, and hand them evidence instead of promises.
+ Workspaces and linked applications
+ Compliance packs per client
+ Reports to export and share
+
+ ForHosting providers
+Offer authorized security scans to your customers, with the proof of ownership built in.
+ No DNS record, no scan
+ Gentle on shared hosts and WAFs
+ An API and tokens to automate it
+
+ ForSysadmins & security teams
+Know your attack surface, track a posture grade, and run penetration tests as engagements.
+ nmap, Nuclei, OWASP ZAP, Nikto, WPScan
+ Regressions reopen by themselves
+ Audit log and single sign-on
+
+Works withPart of a family of tools
+you host yourself
+Hackly has connectors in the panels you already use, and runs Checkpoint inside.
+
+ Cipi
+The Cipi panel shows your posture, targets, scans and findings, publishes the ownership TXT on Cloudflare for you, and installs the scanners with sudo cipi package install.
+The Cipi connector Studio
+Attach Hackly to a Studio project: its targets and findings become a card of the project, with only the actions each role is given.
+The Studio connector Checkpoint & Larapilot
+Checkpoint runs inside every repository scan; Larapilot reads Hackly’s findings and decides them with you before a release.
+Checkpoint
 
  Quickstart
  From a clone to your first scan
