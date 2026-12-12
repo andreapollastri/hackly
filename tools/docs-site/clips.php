@@ -43,12 +43,12 @@ return [
         'sub' => 'Four states and a note',
         'shots' => [
             ['img' => 'findings', 'cam' => [1, .5, 0], 'cur' => [.5, .393], 'cap' => 'Every scanner reports into one list, High first, with the asset each finding belongs to.', 'ms' => 2800],
-            ['img' => 'findings', 'cam' => [1.7, .32, .27], 'cur' => [.26, .282], 'cap' => 'Open, Acknowledged, Fixed, False positive. Passed checks stay hidden until you ask.', 'ms' => 2800],
+            ['img' => 'findings', 'cam' => [1.7, .32, .27], 'cur' => [.296, .26], 'cap' => 'Open, Acknowledged, Fixed, False positive. Passed checks stay hidden until you ask.', 'ms' => 2800],
             ['img' => 'findings', 'cam' => [1.6, .55, .32], 'cur' => [.45, .393], 'click' => true, 'cap' => 'A row opens the finding beside the list.', 'ms' => 2200],
-            ['img' => 'finding-detail', 'cam' => [1.6, .77, .36], 'cur' => [.583, .466], 'cap' => 'Where it lives, which scan saw it last, CVE links and PHP reachability.', 'ms' => 2800],
-            ['img' => 'finding-detail', 'cam' => [1.7, .77, .62], 'cur' => [.6, .62], 'cap' => 'The evidence, readable.', 'ms' => 2200],
-            ['img' => 'finding-detail', 'cam' => [1.6, .77, .85], 'cur' => [.711, .885], 'click' => true, 'cap' => 'Copy it as Markdown or as a prompt for an AI, or share a public link you can turn off.', 'ms' => 3000],
-            ['img' => 'finding-detail', 'cam' => [1.7, .77, .24], 'cur' => [.791, .261], 'click' => true, 'cap' => 'A false positive needs a note, and stays dismissed when it is found again.', 'ms' => 3000],
+            ['img' => 'finding-detail', 'cam' => [1.5, .58, .55], 'cur' => [.32, .626], 'cap' => 'Where it lives, which scan saw it last, and whether your PHP code really reaches it.', 'ms' => 2800],
+            ['img' => 'finding-detail', 'cam' => [1.6, .52, .82], 'cur' => [.42, .86], 'cap' => 'The evidence, readable: file, line, rule and commit.', 'ms' => 2400],
+            ['img' => 'finding-detail', 'cam' => [1.6, .62, .78], 'cur' => [.84, .745], 'click' => true, 'cap' => 'Copy the evidence in one click; the whole finding goes out as Markdown, an AI prompt or a link you can turn off.', 'ms' => 3200],
+            ['img' => 'finding-detail', 'cam' => [1.7, .55, .27], 'cur' => [.45, .381], 'cap' => 'A false positive needs a note, and stays dismissed when it is found again.', 'ms' => 3000],
         ],
     ],
     'code' => [
