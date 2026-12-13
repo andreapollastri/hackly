@@ -1,4 +1,4 @@
-# Hackly 2.1.0 — the documentation
+# Hackly 2.2.0 — the documentation
 
 Source: https://hackly.web.ap.it/
 
@@ -483,7 +483,7 @@ URL: https://hackly.web.ap.it/
 
 Verify the domains you own, scan them and their GitHub code, triage what matters, prove it to an auditor. Self-hosted, open source, built for Laravel teams.
 
-v2.1.0A new panel, built on shadcn/ui — and the same database
+v2.2.0A new panel, built on shadcn/ui — and the same database
  Scan what you own.Fix what matters.
 
  Hackly scans your domains and their GitHub code from a server of your own. It waits for a DNS record before it touches a domain, runs the open-source scanners you already trust, and turns their output into one list to triage — then into the evidence an auditor asks for.
