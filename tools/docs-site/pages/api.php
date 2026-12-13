@@ -18,6 +18,7 @@ return [
     ['<code>*</code> (full)', 'All of it, and manage the user’s own tokens'],
 ]) ?>
 <p>From the shell: <code>php artisan hackly:token you@acme.dev --ability=read --name=ci</code>.</p>
+<p>A fourth kind, <strong>MCP only</strong>, opens the <a href="/docs/mcp/">MCP server</a> for AI clients and nothing of this API.</p>
 
 <h2 id="resources">Resources</h2>
 <?= table(['Path', 'What'], [

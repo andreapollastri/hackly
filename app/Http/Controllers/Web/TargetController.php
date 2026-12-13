@@ -116,7 +116,8 @@ class TargetController extends Controller
             'allRepositories' => Repository::query()->orderBy('full_name')->get(['id', 'full_name'])
                 ->map(fn (Repository $r): array => ['id' => $r->id, 'name' => $r->full_name])->all(),
             'profiles' => Present::profiles(),
-            'tab' => in_array($request->query('tab'), ['findings', 'scans', 'repositories'], true) ? $request->query('tab') : 'findings',
+            'mcp' => Present::mcp($target, $request->user()),
+            'tab' => in_array($request->query('tab'), ['findings', 'scans', 'repositories', 'mcp'], true) ? $request->query('tab') : 'findings',
         ]);
     }
 

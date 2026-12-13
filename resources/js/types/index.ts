@@ -78,6 +78,18 @@ export interface Repository {
     last_scan: { id: string; status: ScanStatus; created_at: string } | null;
 }
 
+/** The MCP server of one repository or target (its MCP tab). */
+export interface Mcp {
+    kind: 'repository' | 'target';
+    id: string;
+    name: string;
+    endpoint: string;
+    workspace_endpoint: string;
+    linked: string[];
+    scans: boolean;
+    tokens: { id: number; name: string; last_used_at: string | null }[];
+}
+
 export interface ScanTask {
     id: string;
     type: string;

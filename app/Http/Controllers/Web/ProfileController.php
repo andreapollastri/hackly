@@ -53,7 +53,9 @@ class ProfileController extends Controller
                 ['value' => ApiTokenAbilities::FULL, 'label' => 'Full access', 'description' => 'Everything, including creating and revoking tokens.'],
                 ['value' => ApiTokenAbilities::WRITE, 'label' => 'Read and write', 'description' => 'Change targets, scans, findings and tokens for GitHub.'],
                 ['value' => ApiTokenAbilities::READ, 'label' => 'Read only', 'description' => 'GET requests only. Good for dashboards and CI gates.'],
+                ...(config('hackly.mcp.enabled', true) ? [['value' => ApiTokenAbilities::MCP, 'label' => 'MCP only', 'description' => 'For AI clients, through the MCP server: reads findings and triages them. Nothing of the REST API. Make one for a single repository or target from its MCP tab.']] : []),
             ],
+            'mcp' => config('hackly.mcp.enabled', true) ? route('mcp') : null,
             'apiDocs' => route('api.docs'),
         ]);
     }
@@ -97,10 +99,14 @@ class ProfileController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'ability' => ['required', Rule::in(ApiTokenAbilities::choices())],
-        ]);
+            'ability' => ['required', Rule::in(ApiTokenAbilities::panelChoices())],
+            // An MCP token can be limited to one repository or one target (and what is linked to it).
+            'subject_kind' => ['nullable', 'required_with:subject_id', 'prohibited_unless:ability,'.ApiTokenAbilities::MCP, Rule::in([ApiTokenAbilities::REPOSITORY, ApiTokenAbilities::TARGET])],
+            'subject_id' => ['nullable', 'required_with:subject_kind', 'uuid', Rule::exists($request->input('subject_kind') === ApiTokenAbilities::TARGET ? 'assets' : 'repositories', 'id')],
+        ], [], ['subject_id' => 'repository or target', 'subject_kind' => 'limit']);
 
-        $issued = $request->user()->createToken($data['name'], ApiTokenAbilities::expand($data['ability']));
+        $subject = filled($data['subject_kind'] ?? null) ? ['kind' => $data['subject_kind'], 'id' => $data['subject_id']] : null;
+        $issued = $request->user()->createToken($data['name'], ApiTokenAbilities::expand($data['ability'], $subject));
 
         Inertia::flash('token', ['name' => $data['name'], 'value' => $issued->plainTextToken]);
         Inertia::flash('toast', ['type' => 'success', 'title' => 'Token created', 'body' => 'Copy it now: Hackly will not show it again.']);

@@ -126,7 +126,8 @@ class RepositoryController extends Controller
             'allTargets' => $this->targets(),
             'credentials' => $this->credentials(),
             'profiles' => Present::profiles(),
-            'tab' => in_array($request->query('tab'), ['findings', 'scans', 'targets'], true) ? $request->query('tab') : 'findings',
+            'mcp' => Present::mcp($repository, $request->user()),
+            'tab' => in_array($request->query('tab'), ['findings', 'scans', 'targets', 'mcp'], true) ? $request->query('tab') : 'findings',
         ]);
     }
 

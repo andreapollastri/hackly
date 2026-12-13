@@ -72,6 +72,12 @@
         "path": "/docs/linked-apps/"
     },
     {
+        "slug": "mcp",
+        "title": "Findings, fixed from your {AI client}",
+        "kicker": "Docs · Reference",
+        "path": "/docs/mcp/"
+    },
+    {
         "slug": "notifications-and-digest",
         "title": "Notifications, and {the week by email}",
         "kicker": "Docs · Operate",

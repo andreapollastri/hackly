@@ -436,6 +436,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | MCP server (AI clients)
+    |--------------------------------------------------------------------------
+    |
+    | /mcp answers the whole workspace, /mcp/repositories/{id} and
+    | /mcp/targets/{id} one application. All ask for a personal access token.
+    | `scans` lets a token that can write start a scan from an AI client.
+    |
+    */
+
+    'mcp' => [
+        'enabled' => (bool) env('HACKLY_MCP_ENABLED', true),
+        'scans' => (bool) env('HACKLY_MCP_SCANS', true),
+        'per_minute' => (int) env('HACKLY_MCP_PER_MINUTE', 120),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Scanner databases
     |--------------------------------------------------------------------------
     |

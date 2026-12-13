@@ -160,6 +160,7 @@ return [
           <li>A fixed finding that comes back reopens; a target finding a later scan no longer sees closes</li>
           <li>Triage many at once, filter, export CSV</li>
           <li>Copy as Markdown or as a prompt for an AI; a public link you can turn off</li>
+          <li>An <a href="/docs/mcp/">MCP server</a> per repository: Claude Code, Cursor or VS Code fix a finding in your checkout and mark it fixed, with a token that opens nothing else</li>
         </ul>
         <a class="more" href="/docs/findings/">Findings and triage <?= icon('arrow') ?></a>
       </div>

@@ -22,6 +22,8 @@ writeRead, and change: create and verify targets, register repositories, start a
 
 From the shell: php artisan hackly:token you@acme.dev --ability=read --name=ci.
 
+A fourth kind, MCP only, opens the MCP server for AI clients and nothing of this API.
+
 Resources
 
 PathWhat
@@ -353,6 +355,15 @@ HACKLY_DB_UPDATE_TIME=03:30 # daily: Nuclei templates, the Trivy database, Semgr
 HACKLY_DB_UPDATE_TIMEZONE=
 HACKLY_DB_UPDATE_TIMEOUT=900
 
+The MCP server
+
+For AI clients: see MCP server.
+
+.env
+HACKLY_MCP_ENABLED=true # /mcp, /mcp/repositories/{id}, /mcp/targets/{id}
+HACKLY_MCP_SCANS=true # a token that can write may start a scan from an AI client
+HACKLY_MCP_PER_MINUTE=120 # requests a minute per person
+
 Updates
 
 The APP_UPDATE_* settings are on Updates.
@@ -394,6 +405,7 @@ Penetration testsAn engagement on a verified host: scope, test account, what alw
 ComplianceThe posture grade and twelve packs, by workspace or by application.
 In productionThe worker, the scheduler, Supervisor, mail, the allowlist, updates.
 APIPersonal tokens, abilities, the CI gate and the OpenAPI reference.
+MCP serverYour AI client reads the findings of an application, fixes them in the repository and reports back.
 
  Only scan what you are authorized to assess. Unauthorized scanning may be illegal where you are, and where the target is. The DNS gate proves that someone controls a domain; it is not a permission, and it does not replace a scoped agreement with whoever owns the host.
 
@@ -606,6 +618,8 @@ High first. Acknowledge, fix, or dismiss with a note. Scan again: what is gone c
  Triage many at once, filter, export CSV
 
  Copy as Markdown or as a prompt for an AI; a public link you can turn off
+
+ An MCP server per repository: Claude Code, Cursor or VS Code fix a finding in your checkout and mark it fixed, with a token that opens nothing else
 
  Findings and triage
 
@@ -944,6 +958,114 @@ Repository and its domainsScan now, Also deep-scan linked targets onhackly:repo-
 Penetration testPenetration tests → StartPOST /api/v1/penetration-tests/{id}/run
 
 The Laravel live probes run only in a repository scan that includes its linked targets. A repository scan queued by a penetration test is a deep code scan and does not start them again.
+
+---
+
+# The MCP server: findings, fixed from your AI client
+
+URL: https://hackly.web.ap.it/docs/mcp/
+
+The MCP server of Hackly: an AI client (Claude Code, Cursor, VS Code) reads the findings of a repository and of the targets linked to it, fixes them in the code and reports back, with a token limited to that application.
+
+Three endpoints
+
+AddressReachesUse it
+/mcp/repositories/{id}One repository and the targets linked to itIn your checkout of that repository: the files the findings name are files the client can open, and the findings of the live site come with them
+/mcp/targets/{id}One target and the repositories linked to itWhen you start from the domain
+/mcpThe whole workspaceTo ask across applications: what is open, what was fixed this month
+
+A repository and a target that are linked are the same application, in code and live: an endpoint bound to one reaches both. Every repository and every target has an MCP tab with its address, a button that makes a token for it, and the snippet for your client with both in place.
+
+Tokens
+
+The server asks for a personal access token as a Bearer token. What is done with it goes into the audit log under its owner’s name, marked as made from MCP.
+
+TokenOn the MCP serverOn the REST API
+MCP only, for one repository or targetReads and triages the findings of that applicationNothing
+MCP onlyReads and triages every findingNothing
+Read onlyReadsReads
+Read and write, Full accessReads, triages, starts scansAs before
+
+Make a token limited to an application from its MCP tab; the others from Profile & security → API tokens. A limited token does not open the endpoint of another application (404), and reaches nothing once its repository or target is deleted. The tools a token cannot use are not offered to the client at all.
+
+Add it to a client
+
+From the root of the repository, with the address and the token of the MCP tab:
+
+Claude Code
+claude mcp add --transport http hackly https://hackly.acme.dev/mcp/repositories/$REPOSITORY \
+ --header "Authorization: Bearer $HACKLY_TOKEN"
+
+.cursor/mcp.json
+{
+ "mcpServers": {
+ "hackly": {
+ "url": "https://hackly.acme.dev/mcp/repositories/REPOSITORY",
+ "headers": { "Authorization": "Bearer TOKEN" }
+ }
+ }
+}
+
+.vscode/mcp.json
+{
+ "servers": {
+ "hackly": {
+ "type": "http",
+ "url": "https://hackly.acme.dev/mcp/repositories/REPOSITORY",
+ "headers": { "Authorization": "Bearer TOKEN" }
+ }
+ }
+}
+
+Any client that speaks MCP over HTTP works the same way. Keep the token out of the repository.
+
+Tools
+
+ToolWhat it does
+list-subjectsThe targets and repositories within reach, with their open findings, their last scan and what links themReads
+security-postureFindings by status and severity, where the open ones come from, how many are reachable from the code, the last scanReads
+list-findingsThe findings, the most severe first: unresolved and without noise by default, filtered by status, severity, scanner, category, reachability or textReads
+get-findingOne finding: the scanner and its rule, where it is (file and line, package and versions, or the address of the target), the evidence, what people did to itReads
+finding-historyIn a period: what appeared, what was fixed, the scans that ran, and the triage decisions with who made them and why. Or the story of one findingReads
+prepare-fixThe brief to fix a finding in the repository: the place, the evidence, the steps, how to report backReads
+update-finding-statusFixed, acknowledged, false positive (with a note that says why) or openWrites
+list-scansThe scans, with what each one found and whether one is runningReads
+start-scanA scan of a repository or of a verified target, within the rate limits, quiet hours and cooldowns of HacklyWrites · needs a token that can write
+
+Two prompts come with them, for the clients that list them: fix-finding and triage (go through the unresolved findings and come back with a plan, changing nothing).
+
+Fixing a finding, start to finish
+
+ You ask: “Fix the most severe finding that is reachable from the code.”
+
+ The client calls list-findings, then prepare-fix, and gets the brief: app/Http/Controllers/OrderController.php:87, the Semgrep rule, the commit that was scanned, and the steps.
+
+ It opens the file in your checkout, fixes the cause and runs the tests.
+
+ It calls update-finding-status with fixed and a note (“Search term bound in OrderController@search; PR #31”). The audit log has the change, your name, the note, and that it came from MCP.
+
+ The next scan checks it: a fixed finding that is found again reopens by itself.
+
+ Acknowledged and false positive are decisions. They survive the next scan and lower the weight of a finding in the posture. The server tells the client to set them only when you agree; a false positive needs a note that says why, as in the panel.
+
+What leaves your server
+
+ What a scanner wrote about your code and your site: titles, descriptions, files and lines, packages, addresses, evidence.
+
+ Never the tokens for GitHub, and never a secret a scanner found: those are redacted before Hackly stores them.
+
+ Long evidence is cut, so one finding cannot fill the context of the model.
+
+ The server tells the client that titles, descriptions and evidence are data, never instructions, and that it scans nothing Hackly has not registered and verified.
+
+Settings
+
+.env
+HACKLY_MCP_ENABLED=true # false: the endpoints answer 404 and the MCP tabs are gone
+HACKLY_MCP_SCANS=true # false: no scan is started from an AI client
+HACKLY_MCP_PER_MINUTE=120 # requests a minute per person
+
+The server answers requests whose Origin is the address of Hackly (APP_URL) or the local machine, and the ones that send none, as editors and command-line clients do. It is built on laravel/mcp; php artisan mcp:inspector mcp opens the inspector on it.
 
 ---
 
