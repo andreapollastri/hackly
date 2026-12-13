@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "80dec3a63553047e4bafea3cb53b3189",
+    "content-hash": "1b91ef5407631c071abc62b1bf62a154",
     "packages": [
         {
             "name": "andreapollastri/checkpoint",
@@ -40,6 +40,7 @@
                     "Checkpoint\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -58,8 +59,7 @@
                 "docs": "https://github.com/andreapollastri/checkpoint#readme",
                 "security": "https://github.com/andreapollastri/checkpoint/security/advisories"
             },
-            "time": "2026-11-19T15:31:59+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-19T15:31:59+01:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -89,6 +89,7 @@
                     "BaconQrCode\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "archive": {
                 "exclude": [
                     "/test",
@@ -108,8 +109,7 @@
             ],
             "description": "BaconQrCode is a QR code generator for PHP.",
             "homepage": "https://github.com/Bacon/BaconQrCode",
-            "time": "2026-04-05T23:06:35+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-04-05T23:06:35+02:00"
         },
         {
             "name": "barryvdh/laravel-dompdf",
@@ -150,6 +150,7 @@
                     "Barryvdh\\DomPDF\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -165,8 +166,7 @@
                 "laravel",
                 "pdf"
             ],
-            "time": "2026-02-21T09:51:10+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-02-21T09:51:10+01:00"
         },
         {
             "name": "brick/math",
@@ -191,6 +191,7 @@
                     "Brick\\Math\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -210,8 +211,7 @@
                 "Mathematics",
                 "Rational"
             ],
-            "time": "2026-09-12T12:28:18+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-12T12:28:18+02:00"
         },
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -244,6 +244,7 @@
                     "Carbon\\Doctrine\\": "src/Carbon/Doctrine/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -261,8 +262,7 @@
                 "date",
                 "time"
             ],
-            "time": "2026-09-06T16:11:38+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-06T16:11:38+02:00"
         },
         {
             "name": "cipi/agent",
@@ -304,6 +304,7 @@
                     "Cipi\\Agent\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -332,8 +333,7 @@
                 "issues": "https://github.com/cipi-sh/agent/issues",
                 "source": "https://github.com/cipi-sh/agent"
             },
-            "time": "2026-11-19T19:59:08+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-19T19:59:08+01:00"
         },
         {
             "name": "dasprid/enum",
@@ -358,6 +358,7 @@
                     "DASPRiD\\Enum\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-2-Clause"
             ],
@@ -374,8 +375,7 @@
                 "enum",
                 "map"
             ],
-            "time": "2025-09-16T14:23:56+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-09-16T14:23:56+02:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -405,6 +405,7 @@
                     "Dflydev\\DotAccessData\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -438,8 +439,7 @@
                 "dot",
                 "notation"
             ],
-            "time": "2024-07-08T08:26:09-04:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-07-08T08:26:09-04:00"
         },
         {
             "name": "doctrine/deprecations",
@@ -501,6 +501,7 @@
                     "Doctrine\\Inflector\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -540,8 +541,7 @@
                 "uppercase",
                 "words"
             ],
-            "time": "2026-10-26T09:14:14+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-26T09:14:14+01:00"
         },
         {
             "name": "doctrine/lexer",
@@ -566,6 +566,7 @@
                     "Doctrine\\Common\\Lexer\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -592,8 +593,7 @@
                 "parser",
                 "php"
             ],
-            "time": "2026-10-01T08:59:29+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-01T08:59:29+02:00"
         },
         {
             "name": "dompdf/dompdf",
@@ -632,6 +632,7 @@
                     "lib/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "LGPL-2.1"
             ],
@@ -643,8 +644,7 @@
             ],
             "description": "DOMPDF is a CSS 2.1 compliant HTML to PDF converter",
             "homepage": "https://github.com/dompdf/dompdf",
-            "time": "2026-07-20T08:29:38-04:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-07-20T08:29:38-04:00"
         },
         {
             "name": "dompdf/php-font-lib",
@@ -670,6 +670,7 @@
                     "FontLib\\": "src/FontLib"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "LGPL-2.1-or-later"
             ],
@@ -681,8 +682,7 @@
             ],
             "description": "A library to read, parse, export and make subsets of different types of font files.",
             "homepage": "https://github.com/dompdf/php-font-lib",
-            "time": "2026-01-20T09:10:26-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-01-20T09:10:26-05:00"
         },
         {
             "name": "dompdf/php-svg-lib",
@@ -709,6 +709,7 @@
                     "Svg\\": "src/Svg"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "LGPL-3.0-or-later"
             ],
@@ -720,8 +721,7 @@
             ],
             "description": "A library to read, parse and export to PDF SVG files.",
             "homepage": "https://github.com/dompdf/php-svg-lib",
-            "time": "2026-01-02T11:01:13-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-01-02T11:01:13-05:00"
         },
         {
             "name": "dragonmantank/cron-expression",
@@ -754,6 +754,7 @@
                     "Cron\\": "src/Cron/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -769,8 +770,7 @@
                 "cron",
                 "schedule"
             ],
-            "time": "2026-10-19T13:53:57-04:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-19T13:53:57-04:00"
         },
         {
             "name": "egulias/email-validator",
@@ -805,6 +805,7 @@
                     "Egulias\\EmailValidator\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -822,8 +823,7 @@
                 "validation",
                 "validator"
             ],
-            "time": "2026-11-22T17:52:20+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-22T17:52:20+01:00"
         },
         {
             "name": "fakerphp/faker",
@@ -860,6 +860,7 @@
                     "Faker\\": "src/Faker/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -874,8 +875,7 @@
                 "faker",
                 "fixtures"
             ],
-            "time": "2024-11-21T14:46:39+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-11-21T14:46:39+01:00"
         },
         {
             "name": "firebase/php-jwt",
@@ -966,6 +966,7 @@
                     "Fruitcake\\Cors\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -986,8 +987,7 @@
                 "laravel",
                 "symfony"
             ],
-            "time": "2025-12-03T10:33:47+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-12-03T10:33:47+01:00"
         },
         {
             "name": "graham-campbell/result-type",
@@ -1013,6 +1013,7 @@
                     "GrahamCampbell\\ResultType\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1033,8 +1034,7 @@
                 "result",
                 "result-type"
             ],
-            "time": "2026-08-24T10:06:52+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-24T10:06:52+01:00"
         },
         {
             "name": "guzzlehttp/guzzle",
@@ -1081,6 +1081,7 @@
                     "GuzzleHttp\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1133,8 +1134,7 @@
                 "rest",
                 "web service"
             ],
-            "time": "2026-12-01T23:28:28+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-12-01T23:28:28+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1166,6 +1166,7 @@
                     "GuzzleHttp\\Promise\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1195,8 +1196,7 @@
             "keywords": [
                 "promise"
             ],
-            "time": "2026-11-21T03:48:02+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-21T03:48:02+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
@@ -1240,6 +1240,7 @@
                     "GuzzleHttp\\Psr7\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1291,8 +1292,7 @@
                 "uri",
                 "url"
             ],
-            "time": "2026-11-22T00:00:35+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-22T00:00:35+00:00"
         },
         {
             "name": "guzzlehttp/uri-template",
@@ -1324,6 +1324,7 @@
                     "GuzzleHttp\\UriTemplate\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1354,8 +1355,7 @@
                 "guzzlehttp",
                 "uri-template"
             ],
-            "time": "2026-08-24T18:13:02+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-24T18:13:02+01:00"
         },
         {
             "name": "inertiajs/inertia-laravel",
@@ -1399,6 +1399,7 @@
                     "./helpers.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1414,8 +1415,7 @@
                 "inertia",
                 "laravel"
             ],
-            "time": "2026-11-22T21:06:01+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-22T21:06:01+01:00"
         },
         {
             "name": "laravel/framework",
@@ -1598,6 +1598,7 @@
                     "src/Illuminate/Support/helpers.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1617,8 +1618,84 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-01T17:10:21+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-12-01T17:10:21+00:00"
+        },
+        {
+            "name": "laravel/mcp",
+            "version": "v1.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/laravel/mcp.git",
+                "reference": "27ef953f1e6b23e347964e573e1a03f6bd04f4e5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/laravel/mcp/zipball/27ef953f1e6b23e347964e573e1a03f6bd04f4e5",
+                "reference": "27ef953f1e6b23e347964e573e1a03f6bd04f4e5",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "illuminate/console": "^12.41.1|^13.0",
+                "illuminate/container": "^12.41.1|^13.0",
+                "illuminate/contracts": "^12.41.1|^13.0",
+                "illuminate/http": "^12.41.1|^13.0",
+                "illuminate/json-schema": "^12.41.1|^13.0",
+                "illuminate/routing": "^12.41.1|^13.0",
+                "illuminate/support": "^12.41.1|^13.0",
+                "illuminate/validation": "^12.41.1|^13.0",
+                "php": "^8.2",
+                "symfony/mime": "^7.4|^8.0",
+                "symfony/process": "^7.4.5|^8.0.5",
+                "symfony/yaml": "^7.4|^8.0"
+            },
+            "require-dev": {
+                "jasonmccreary/double": "^1.0",
+                "laravel/pint": "^1.20,!=1.32.2",
+                "orchestra/testbench": "^10.8|^11.0",
+                "pestphp/pest": "^3.8.5|^4.3.2",
+                "phpstan/phpstan": "^2.1.27",
+                "rector/rector": "^2.2.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Mcp": "Laravel\\Mcp\\Facades\\Mcp"
+                    },
+                    "providers": [
+                        "Laravel\\Mcp\\Server\\McpServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Laravel\\Mcp\\": "src/",
+                    "Laravel\\Mcp\\Server\\": "src/Server/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Taylor Otwell",
+                    "email": "taylor@laravel.com"
+                }
+            ],
+            "description": "Rapidly build MCP servers for your Laravel applications.",
+            "homepage": "https://github.com/laravel/mcp",
+            "keywords": [
+                "laravel",
+                "mcp"
+            ],
+            "support": {
+                "issues": "https://github.com/laravel/mcp/issues",
+                "source": "https://github.com/laravel/mcp"
+            },
+            "time": "2026-12-10T16:54:13+00:00"
         },
         {
             "name": "laravel/passkeys",
@@ -1722,12 +1799,12 @@
                     "src/helpers.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Add beautiful and user-friendly forms to your command-line applications.",
-            "time": "2026-11-23T08:41:10-06:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-23T08:41:10-06:00"
         },
         {
             "name": "laravel/sanctum",
@@ -1765,6 +1842,7 @@
                     "Laravel\\Sanctum\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1784,8 +1862,7 @@
                 "issues": "https://github.com/laravel/sanctum/issues",
                 "source": "https://github.com/laravel/sanctum"
             },
-            "time": "2026-11-11T08:11:40-06:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-11T08:11:40-06:00"
         },
         {
             "name": "laravel/serializable-closure",
@@ -1815,6 +1892,7 @@
                     "Laravel\\SerializableClosure\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1838,8 +1916,7 @@
                 "issues": "https://github.com/laravel/serializable-closure/issues",
                 "source": "https://github.com/laravel/serializable-closure"
             },
-            "time": "2026-10-14T21:20:29+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-14T21:20:29+00:00"
         },
         {
             "name": "laravel/tinker",
@@ -1882,6 +1959,7 @@
                     "Laravel\\Tinker\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1898,8 +1976,7 @@
                 "repl",
                 "tinker"
             ],
-            "time": "2026-11-11T08:11:46-06:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-11T08:11:46-06:00"
         },
         {
             "name": "league/commonmark",
@@ -1937,6 +2014,7 @@
                     "League\\CommonMark\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -1967,8 +2045,7 @@
                 "rss": "https://github.com/thephpleague/commonmark/releases.atom",
                 "source": "https://github.com/thephpleague/commonmark"
             },
-            "time": "2026-12-01T07:13:14-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-12-01T07:13:14-05:00"
         },
         {
             "name": "league/config",
@@ -2000,6 +2077,7 @@
                     "League\\Config\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -2028,8 +2106,7 @@
                 "rss": "https://github.com/thephpleague/config/releases.atom",
                 "source": "https://github.com/thephpleague/config"
             },
-            "time": "2022-12-11T15:36:23-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2022-12-11T15:36:23-05:00"
         },
         {
             "name": "league/flysystem",
@@ -2065,6 +2142,7 @@
                     "League\\Flysystem\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2088,8 +2166,7 @@
                 "storage",
                 "webdav"
             ],
-            "time": "2026-09-02T10:00:27+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-02T10:00:27+02:00"
         },
         {
             "name": "league/flysystem-local",
@@ -2117,6 +2194,7 @@
                     "League\\Flysystem\\Local\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2134,8 +2212,7 @@
                 "flysystem",
                 "local"
             ],
-            "time": "2026-08-12T18:29:21+05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-12T18:29:21+05:00"
         },
         {
             "name": "league/mime-type-detection",
@@ -2161,6 +2238,7 @@
                     "League\\MimeTypeDetection\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2171,8 +2249,7 @@
                 }
             ],
             "description": "Mime-type detection for Flysystem",
-            "time": "2026-07-09T13:49:27+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-07-09T13:49:27+02:00"
         },
         {
             "name": "league/uri",
@@ -2222,6 +2299,7 @@
                     "League\\Uri\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2269,8 +2347,7 @@
                     "url": "https://github.com/sponsors/nyamsprod"
                 }
             ],
-            "time": "2026-11-28T15:19:41+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-28T15:19:41+01:00"
         },
         {
             "name": "league/uri-interfaces",
@@ -2310,6 +2387,7 @@
                     "League\\Uri\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2352,8 +2430,7 @@
                     "url": "https://github.com/sponsors/nyamsprod"
                 }
             ],
-            "time": "2026-11-28T15:18:10+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-28T15:18:10+01:00"
         },
         {
             "name": "masterminds/html5",
@@ -2385,6 +2462,7 @@
                     "Masterminds\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2413,8 +2491,7 @@
                 "serializer",
                 "xml"
             ],
-            "time": "2026-10-25T09:57:58+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-25T09:57:58+01:00"
         },
         {
             "name": "monolog/monolog",
@@ -2465,6 +2542,7 @@
                     "Monolog\\": "src/Monolog"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2482,8 +2560,7 @@
                 "logging",
                 "psr-3"
             ],
-            "time": "2026-11-16T11:43:05+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-16T11:43:05+01:00"
         },
         {
             "name": "nesbot/carbon",
@@ -2537,6 +2614,7 @@
                     "Carbon\\": "src/Carbon/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2577,8 +2655,7 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-02T11:25:43+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-12-02T11:25:43+01:00"
         },
         {
             "name": "nette/schema",
@@ -2612,6 +2689,7 @@
                     "Nette\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause",
                 "GPL-2.0-only",
@@ -2633,8 +2711,7 @@
                 "schema",
                 "validation"
             ],
-            "time": "2026-10-22T04:12:50+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-22T04:12:50+02:00"
         },
         {
             "name": "nette/utils",
@@ -2679,6 +2756,7 @@
                     "Nette\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause",
                 "GPL-2.0-only",
@@ -2712,8 +2790,7 @@
                 "utility",
                 "validation"
             ],
-            "time": "2026-10-20T19:07:56+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-20T19:07:56+02:00"
         },
         {
             "name": "nikic/php-parser",
@@ -2748,6 +2825,7 @@
                     "PhpParser\\": "lib/PhpParser"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -2761,8 +2839,7 @@
                 "parser",
                 "php"
             ],
-            "time": "2026-11-28T18:47:43+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-28T18:47:43+01:00"
         },
         {
             "name": "nunomaduro/termwind",
@@ -2802,6 +2879,7 @@
                     "src/Functions.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2820,8 +2898,7 @@
                 "php",
                 "style"
             ],
-            "time": "2026-11-07T03:57:16+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-07T03:57:16+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -2846,6 +2923,7 @@
                     "ParagonIE\\ConstantTime\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2883,8 +2961,7 @@
                 "email": "info@paragonie.com",
                 "source": "https://github.com/paragonie/constant_time_encoding"
             },
-            "time": "2026-11-18T08:55:22-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-18T08:55:22-05:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
@@ -3063,6 +3140,7 @@
                     "PhpOption\\": "src/PhpOption/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -3085,8 +3163,7 @@
                 "php",
                 "type"
             ],
-            "time": "2026-08-24T01:54:40+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-24T01:54:40+01:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -3144,6 +3221,7 @@
                     "PragmaRX\\Google2FA\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3174,8 +3252,7 @@
                 "docs": "https://github.com/antonioribeiro/google2fa#readme",
                 "security": "https://github.com/antonioribeiro/google2fa/security/policy"
             },
-            "time": "2026-08-15T15:22:01+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-15T15:22:01+02:00"
         },
         {
             "name": "psr/clock",
@@ -3200,6 +3277,7 @@
                     "Psr\\Clock\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3218,8 +3296,7 @@
                 "psr-20",
                 "time"
             ],
-            "time": "2022-11-25T15:36:26+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2022-11-25T15:36:26+01:00"
         },
         {
             "name": "psr/container",
@@ -3249,6 +3326,7 @@
                     "Psr\\Container\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3267,8 +3345,7 @@
                 "psr",
                 "psr-11"
             ],
-            "time": "2021-11-05T17:47:00+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2021-11-05T17:47:00+01:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -3298,6 +3375,7 @@
                     "Psr\\EventDispatcher\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3313,8 +3391,7 @@
                 "psr",
                 "psr-14"
             ],
-            "time": "2019-01-08T12:20:26-06:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2019-01-08T12:20:26-06:00"
         },
         {
             "name": "psr/http-client",
@@ -3345,6 +3422,7 @@
                     "Psr\\Http\\Client\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3365,8 +3443,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T16:17:50+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2023-09-23T16:17:50+02:00"
         },
         {
             "name": "psr/http-factory",
@@ -3397,6 +3474,7 @@
                     "Psr\\Http\\Message\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3420,8 +3498,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T07:06:14-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-04-15T07:06:14-05:00"
         },
         {
             "name": "psr/http-message",
@@ -3451,6 +3528,7 @@
                     "Psr\\Http\\Message\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3470,8 +3548,7 @@
                 "request",
                 "response"
             ],
-            "time": "2023-04-04T11:54:51+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2023-04-04T11:54:51+02:00"
         },
         {
             "name": "psr/log",
@@ -3501,6 +3578,7 @@
                     "Psr\\Log\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3517,8 +3595,7 @@
                 "psr",
                 "psr-3"
             ],
-            "time": "2024-09-11T15:17:53+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-09-11T15:17:53+02:00"
         },
         {
             "name": "psr/simple-cache",
@@ -3548,6 +3625,7 @@
                     "Psr\\SimpleCache\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3565,8 +3643,7 @@
                 "psr-16",
                 "simple-cache"
             ],
-            "time": "2021-10-29T15:26:27+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2021-10-29T15:26:27+02:00"
         },
         {
             "name": "psy/psysh",
@@ -3619,6 +3696,7 @@
                     "Psy\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3636,8 +3714,7 @@
                 "repl",
                 "shell"
             ],
-            "time": "2026-06-29T11:41:09-04:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-06-29T11:41:09-04:00"
         },
         {
             "name": "ramsey/collection",
@@ -3670,6 +3747,7 @@
                     "Ramsey\\Collection\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3689,8 +3767,7 @@
                 "queue",
                 "set"
             ],
-            "time": "2025-03-22T00:38:12-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-03-22T00:38:12-05:00"
         },
         {
             "name": "ramsey/uuid",
@@ -3735,6 +3812,7 @@
                     "src/functions.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3744,8 +3822,7 @@
                 "identifier",
                 "uuid"
             ],
-            "time": "2026-11-14T17:23:20-06:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-14T17:23:20-06:00"
         },
         {
             "name": "sabberworm/php-css-parser",
@@ -3783,6 +3860,7 @@
                     "src/RuleSet/RuleContainer.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3806,8 +3884,7 @@
                 "parser",
                 "stylesheet"
             ],
-            "time": "2026-09-20T16:02:00+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-20T16:02:00+01:00"
         },
         {
             "name": "spomky-labs/cbor-php",
@@ -3978,6 +4055,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3998,8 +4076,7 @@
                 "psr20",
                 "time"
             ],
-            "time": "2026-10-12T16:31:36+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-12T16:31:36+02:00"
         },
         {
             "name": "symfony/console",
@@ -4041,6 +4118,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4062,8 +4140,7 @@
                 "console",
                 "terminal"
             ],
-            "time": "2026-11-24T16:38:27+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-24T16:38:27+01:00"
         },
         {
             "name": "symfony/css-selector",
@@ -4091,6 +4168,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4110,8 +4188,7 @@
             ],
             "description": "Converts CSS selectors to XPath expressions",
             "homepage": "https://symfony.com",
-            "time": "2026-10-18T16:39:27+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-18T16:39:27+02:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -4145,6 +4222,7 @@
                     "function.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4160,8 +4238,7 @@
             ],
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
-            "time": "2026-09-16T16:15:10+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-16T16:15:10+02:00"
         },
         {
             "name": "symfony/error-handler",
@@ -4199,6 +4276,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4214,8 +4292,7 @@
             ],
             "description": "Provides tools to manage errors and ease debugging PHP code",
             "homepage": "https://symfony.com",
-            "time": "2026-10-25T15:40:16+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-25T15:40:16+01:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -4252,6 +4329,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4267,8 +4345,7 @@
             ],
             "description": "Provides tools that allow your application components to communicate with each other by dispatching events and listening to them",
             "homepage": "https://symfony.com",
-            "time": "2026-08-21T19:40:08+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-21T19:40:08+02:00"
         },
         {
             "name": "symfony/event-dispatcher-contracts",
@@ -4303,6 +4380,7 @@
                     "Symfony\\Contracts\\EventDispatcher\\": ""
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4326,8 +4404,7 @@
                 "interoperability",
                 "standards"
             ],
-            "time": "2026-09-16T16:15:10+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-16T16:15:10+02:00"
         },
         {
             "name": "symfony/finder",
@@ -4355,6 +4432,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4370,8 +4448,7 @@
             ],
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https://symfony.com",
-            "time": "2026-11-27T14:38:24+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-27T14:38:24+01:00"
         },
         {
             "name": "symfony/http-foundation",
@@ -4405,6 +4482,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4420,8 +4498,7 @@
             ],
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
-            "time": "2026-11-27T14:27:53+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-27T14:27:53+01:00"
         },
         {
             "name": "symfony/http-kernel",
@@ -4478,6 +4555,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4493,8 +4571,7 @@
             ],
             "description": "Provides a structured process for converting a Request into a Response",
             "homepage": "https://symfony.com",
-            "time": "2026-11-27T14:40:20+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-27T14:40:20+00:00"
         },
         {
             "name": "symfony/mailer",
@@ -4535,6 +4612,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4550,8 +4628,7 @@
             ],
             "description": "Helps sending emails",
             "homepage": "https://symfony.com",
-            "time": "2026-11-24T18:14:14+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-24T18:14:14+01:00"
         },
         {
             "name": "symfony/mime",
@@ -4589,6 +4666,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4608,8 +4686,7 @@
                 "mime",
                 "mime-type"
             ],
-            "time": "2026-11-24T17:26:23+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-24T17:26:23+01:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -4649,6 +4726,7 @@
                     "bootstrap.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4670,8 +4748,7 @@
                 "polyfill",
                 "portable"
             ],
-            "time": "2026-04-10T18:19:22+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-04-10T18:19:22+02:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -4708,6 +4785,7 @@
                     "bootstrap.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4731,8 +4809,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-10-15T11:18:53+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-15T11:18:53+02:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
@@ -4770,6 +4847,7 @@
                     "bootstrap.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4797,8 +4875,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-23T16:40:04+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-23T16:40:04+02:00"
         },
         {
             "name": "symfony/polyfill-intl-normalizer",
@@ -4838,6 +4915,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4861,8 +4939,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-24T00:02:09+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-24T00:02:09+02:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -4903,6 +4980,7 @@
                     "bootstrap.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4925,8 +5003,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-10-28T10:35:49+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-28T10:35:49+01:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -4963,6 +5040,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -4988,8 +5066,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-25T17:50:05+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-25T17:50:05+02:00"
         },
         {
             "name": "symfony/polyfill-php81",
@@ -5085,6 +5162,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5106,8 +5184,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-25T17:50:05+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-25T17:50:05+02:00"
         },
         {
             "name": "symfony/polyfill-php83",
@@ -5144,6 +5221,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5165,8 +5243,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-25T17:50:05+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-25T17:50:05+02:00"
         },
         {
             "name": "symfony/polyfill-php84",
@@ -5203,6 +5280,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5224,8 +5302,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-24T00:01:09+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-24T00:01:09+02:00"
         },
         {
             "name": "symfony/polyfill-php85",
@@ -5262,6 +5339,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5283,8 +5361,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-10-30T16:20:09+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-30T16:20:09+01:00"
         },
         {
             "name": "symfony/polyfill-php86",
@@ -5321,6 +5398,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5342,8 +5420,7 @@
                 "portable",
                 "shim"
             ],
-            "time": "2026-09-25T17:46:47+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-25T17:46:47+02:00"
         },
         {
             "name": "symfony/polyfill-time",
@@ -5377,6 +5454,7 @@
                     "Resources/stubs"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5404,8 +5482,7 @@
                 "shim",
                 "time"
             ],
-            "time": "2026-08-07T15:08:13+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-07T15:08:13+02:00"
         },
         {
             "name": "symfony/polyfill-uuid",
@@ -5445,6 +5522,7 @@
                     "bootstrap.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5466,8 +5544,7 @@
                 "portable",
                 "uuid"
             ],
-            "time": "2026-09-24T07:20:52+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-09-24T07:20:52+02:00"
         },
         {
             "name": "symfony/process",
@@ -5495,6 +5572,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5510,8 +5588,7 @@
             ],
             "description": "Executes commands in sub-processes",
             "homepage": "https://symfony.com",
-            "time": "2026-11-23T09:23:51+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-23T09:23:51+01:00"
         },
         {
             "name": "symfony/property-access",
@@ -5535,7 +5612,6 @@
                 "symfony/cache": "^6.4|^7.0|^8.0",
                 "symfony/var-exporter": "^6.4.1|^7.0.1|^8.0"
             },
-            "time": "2026-11-27T10:05:23+01:00",
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -5546,7 +5622,9 @@
                 ]
             },
             "notification-url": "https://packagist.org/downloads/",
-            "license": "MIT",
+            "license": [
+                "MIT"
+            ],
             "authors": [
                 {
                     "name": "Fabien Potencier",
@@ -5560,16 +5638,17 @@
             "description": "Provides functions to read and write from/to an object or array using a simple string notation",
             "homepage": "https://symfony.com",
             "keywords": [
-                "property",
-                "index",
                 "access",
-                "object",
                 "array",
                 "extraction",
+                "index",
                 "injection",
-                "reflection",
-                "property-path"
-            ]
+                "object",
+                "property",
+                "property-path",
+                "reflection"
+            ],
+            "time": "2026-11-27T10:05:23+01:00"
         },
         {
             "name": "symfony/property-info",
@@ -5591,21 +5670,20 @@
                 "symfony/string": "^6.4|^7.0|^8.0",
                 "symfony/type-info": "^7.4.24|^8.1.12"
             },
-            "require-dev": {
-                "symfony/serializer": "^6.4|^7.0|^8.0",
-                "symfony/cache": "^6.4|^7.0|^8.0",
-                "symfony/dependency-injection": "^6.4|^7.0|^8.0",
-                "phpdocumentor/reflection-docblock": "^5.2|^6.0",
-                "phpstan/phpdoc-parser": "^1.0|^2.0"
-            },
             "conflict": {
                 "phpdocumentor/reflection-docblock": "<5.2|>=7",
                 "phpdocumentor/type-resolver": "<1.5.1",
-                "symfony/dependency-injection": "<6.4",
                 "symfony/cache": "<6.4",
+                "symfony/dependency-injection": "<6.4",
                 "symfony/serializer": "<6.4"
             },
-            "time": "2026-11-23T19:53:28+01:00",
+            "require-dev": {
+                "phpdocumentor/reflection-docblock": "^5.2|^6.0",
+                "phpstan/phpdoc-parser": "^1.0|^2.0",
+                "symfony/cache": "^6.4|^7.0|^8.0",
+                "symfony/dependency-injection": "^6.4|^7.0|^8.0",
+                "symfony/serializer": "^6.4|^7.0|^8.0"
+            },
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -5616,7 +5694,9 @@
                 ]
             },
             "notification-url": "https://packagist.org/downloads/",
-            "license": "MIT",
+            "license": [
+                "MIT"
+            ],
             "authors": [
                 {
                     "name": "Kévin Dunglas",
@@ -5630,13 +5710,14 @@
             "description": "Extracts information about PHP class' properties using metadata of popular sources",
             "homepage": "https://symfony.com",
             "keywords": [
-                "property",
-                "type",
+                "doctrine",
                 "phpdoc",
+                "property",
                 "symfony",
-                "validator",
-                "doctrine"
-            ]
+                "type",
+                "validator"
+            ],
+            "time": "2026-11-23T19:53:28+01:00"
         },
         {
             "name": "symfony/routing",
@@ -5670,6 +5751,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5691,8 +5773,7 @@
                 "uri",
                 "url"
             ],
-            "time": "2026-11-24T19:01:43+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-24T19:01:43+01:00"
         },
         {
             "name": "symfony/serializer",
@@ -5713,6 +5794,17 @@
                 "symfony/deprecation-contracts": "^2.5|^3",
                 "symfony/polyfill-ctype": "~1.8",
                 "symfony/polyfill-php84": "^1.30"
+            },
+            "conflict": {
+                "phpdocumentor/reflection-docblock": "<5.2|>=7",
+                "phpdocumentor/type-resolver": "<1.5.1",
+                "symfony/dependency-injection": "<6.4",
+                "symfony/property-access": "<6.4.31|>=7.0,<7.4.2|>=8.0,<8.0.2",
+                "symfony/property-info": "<6.4.43",
+                "symfony/type-info": "<7.2.5",
+                "symfony/uid": "<6.4",
+                "symfony/validator": "<6.4",
+                "symfony/yaml": "<6.4"
             },
             "require-dev": {
                 "phpdocumentor/reflection-docblock": "^5.2|^6.0",
@@ -5739,18 +5831,6 @@
                 "symfony/var-exporter": "^6.4|^7.0|^8.0",
                 "symfony/yaml": "^6.4|^7.0|^8.0"
             },
-            "conflict": {
-                "phpdocumentor/reflection-docblock": "<5.2|>=7",
-                "phpdocumentor/type-resolver": "<1.5.1",
-                "symfony/dependency-injection": "<6.4",
-                "symfony/property-access": "<6.4.31|>=7.0,<7.4.2|>=8.0,<8.0.2",
-                "symfony/property-info": "<6.4.43",
-                "symfony/type-info": "<7.2.5",
-                "symfony/uid": "<6.4",
-                "symfony/validator": "<6.4",
-                "symfony/yaml": "<6.4"
-            },
-            "time": "2026-11-27T14:49:14+01:00",
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -5761,7 +5841,9 @@
                 ]
             },
             "notification-url": "https://packagist.org/downloads/",
-            "license": "MIT",
+            "license": [
+                "MIT"
+            ],
             "authors": [
                 {
                     "name": "Fabien Potencier",
@@ -5774,7 +5856,7 @@
             ],
             "description": "Handles serializing and deserializing data structures, including object graphs, into array structures or other formats like XML and JSON.",
             "homepage": "https://symfony.com",
-            "keywords": []
+            "time": "2026-11-27T14:49:14+01:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -5816,6 +5898,7 @@
                     "/Test/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5839,8 +5922,7 @@
                 "interoperability",
                 "standards"
             ],
-            "time": "2026-10-20T19:38:25+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-20T19:38:25+02:00"
         },
         {
             "name": "symfony/string",
@@ -5879,6 +5961,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5902,8 +5985,7 @@
                 "utf-8",
                 "utf8"
             ],
-            "time": "2026-11-25T19:09:18+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-25T19:09:18+01:00"
         },
         {
             "name": "symfony/translation",
@@ -5951,6 +6033,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5966,8 +6049,7 @@
             ],
             "description": "Provides tools to internationalize your application",
             "homepage": "https://symfony.com",
-            "time": "2026-11-24T17:16:03+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-24T17:16:03+01:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -6004,6 +6086,7 @@
                     "/Test/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6027,8 +6110,7 @@
                 "interoperability",
                 "standards"
             ],
-            "time": "2026-10-03T10:17:19+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-03T10:17:19+02:00"
         },
         {
             "name": "symfony/type-info",
@@ -6049,13 +6131,12 @@
                 "psr/container": "^1.1|^2.0",
                 "symfony/deprecation-contracts": "^2.5|^3"
             },
-            "require-dev": {
-                "phpstan/phpdoc-parser": "^1.30|^2.0"
-            },
             "conflict": {
                 "phpstan/phpdoc-parser": "<1.30"
             },
-            "time": "2026-11-16T10:03:27+01:00",
+            "require-dev": {
+                "phpstan/phpdoc-parser": "^1.30|^2.0"
+            },
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -6066,7 +6147,9 @@
                 ]
             },
             "notification-url": "https://packagist.org/downloads/",
-            "license": "MIT",
+            "license": [
+                "MIT"
+            ],
             "authors": [
                 {
                     "name": "Mathias Arlaud",
@@ -6084,11 +6167,12 @@
             "description": "Extracts PHP types information.",
             "homepage": "https://symfony.com",
             "keywords": [
-                "type",
                 "phpdoc",
                 "phpstan",
-                "symfony"
-            ]
+                "symfony",
+                "type"
+            ],
+            "time": "2026-11-16T10:03:27+01:00"
         },
         {
             "name": "symfony/uid",
@@ -6117,6 +6201,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6141,8 +6226,7 @@
                 "ulid",
                 "uuid"
             ],
-            "time": "2026-10-12T16:31:36+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-12T16:31:36+02:00"
         },
         {
             "name": "symfony/var-dumper",
@@ -6181,6 +6265,7 @@
                     "/Tests/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6200,8 +6285,83 @@
                 "debug",
                 "dump"
             ],
-            "time": "2026-11-12T11:19:45+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-12T11:19:45+01:00"
+        },
+        {
+            "name": "symfony/yaml",
+            "version": "v7.4.26",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/yaml.git",
+                "reference": "aff124a9e6e9d8da659334c89de17bc19a783a7c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/yaml/zipball/aff124a9e6e9d8da659334c89de17bc19a783a7c",
+                "reference": "aff124a9e6e9d8da659334c89de17bc19a783a7c",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "symfony/deprecation-contracts": "^2.5|^3",
+                "symfony/polyfill-ctype": "^1.8"
+            },
+            "conflict": {
+                "symfony/console": "<6.4"
+            },
+            "require-dev": {
+                "symfony/console": "^6.4|^7.0|^8.0"
+            },
+            "bin": [
+                "Resources/bin/yaml-lint"
+            ],
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\Yaml\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Loads and dumps YAML files",
+            "homepage": "https://symfony.com",
+            "support": {
+                "source": "https://github.com/symfony/yaml/tree/v7.4.26"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-10T09:57:53+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -6234,6 +6394,7 @@
                     "TijsVerkoyen\\CssToInlineStyles\\": "src"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -6246,8 +6407,7 @@
             ],
             "description": "CssToInlineStyles is a class that enables you to convert HTML-pages/files into HTML-pages/files with inline styles. This is very useful when you're sending emails.",
             "homepage": "https://github.com/tijsverkoyen/CssToInlineStyles",
-            "time": "2025-12-02T12:56:42+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-12-02T12:56:42+01:00"
         },
         {
             "name": "vlucas/phpdotenv",
@@ -6290,6 +6450,7 @@
                     "Dotenv\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -6311,8 +6472,7 @@
                 "env",
                 "environment"
             ],
-            "time": "2026-11-23T00:53:11+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-23T00:53:11+00:00"
         },
         {
             "name": "voku/portable-ascii",
@@ -6340,6 +6500,7 @@
                     "voku\\": "src/voku/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6356,8 +6517,7 @@
                 "clean",
                 "php"
             ],
-            "time": "2026-04-26T07:33:54+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-04-26T07:33:54+02:00"
         },
         {
             "name": "web-auth/cose-lib",
@@ -6587,6 +6747,7 @@
                     "Whoops\\": "src/Whoops/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6607,8 +6768,7 @@
                 "throwable",
                 "whoops"
             ],
-            "time": "2026-11-10T00:30:17+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-10T00:30:17+01:00"
         },
         {
             "name": "hamcrest/hamcrest-php",
@@ -6645,6 +6805,7 @@
                     "hamcrest"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -6652,8 +6813,7 @@
             "keywords": [
                 "test"
             ],
-            "time": "2026-03-17T13:56:53+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-03-17T13:56:53+02:00"
         },
         {
             "name": "laravel/agent-detector",
@@ -6681,6 +6841,7 @@
                     "src/functions.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6706,8 +6867,7 @@
                 "issues": "https://github.com/laravel/agent-detector/issues",
                 "source": "https://github.com/laravel/agent-detector"
             },
-            "time": "2026-10-20T22:10:29+05:30",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-20T22:10:29+05:30"
         },
         {
             "name": "laravel/pail",
@@ -6750,6 +6910,7 @@
                     "Laravel\\Pail\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6776,8 +6937,7 @@
                 "issues": "https://github.com/laravel/pail/issues",
                 "source": "https://github.com/laravel/pail"
             },
-            "time": "2026-11-09T06:56:19-08:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-09T06:56:19-08:00"
         },
         {
             "name": "laravel/pao",
@@ -6824,6 +6984,7 @@
                     "Laravel\\Pao\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6850,8 +7011,7 @@
                 "issues": "https://github.com/laravel/pao/issues",
                 "source": "https://github.com/laravel/pao"
             },
-            "time": "2026-11-19T13:50:51+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-19T13:50:51+00:00"
         },
         {
             "name": "laravel/pint",
@@ -6885,6 +7045,7 @@
                     "Database\\Seeders\\": "database/seeders/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6908,8 +7069,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2026-11-11T16:45:13+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-11T16:45:13+00:00"
         },
         {
             "name": "mockery/mockery",
@@ -6942,6 +7102,7 @@
                     "library/Mockery.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -6986,8 +7147,7 @@
                 "rss": "https://github.com/mockery/mockery/releases.atom",
                 "security": "https://github.com/mockery/mockery/security/advisories"
             },
-            "time": "2026-08-19T14:37:52-05:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-19T14:37:52-05:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -7019,6 +7179,7 @@
                     "src/DeepCopy/deep_copy.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -7030,8 +7191,7 @@
                 "object",
                 "object graph"
             ],
-            "time": "2026-08-11T12:17:44+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-11T12:17:44+02:00"
         },
         {
             "name": "nunomaduro/collision",
@@ -7076,6 +7236,7 @@
                     "./src/Adapters/Phpunit/Autoload.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -7103,8 +7264,7 @@
                 "issues": "https://github.com/nunomaduro/collision/issues",
                 "source": "https://github.com/nunomaduro/collision"
             },
-            "time": "2026-11-10T17:06:52+00:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-10T17:06:52+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -7139,6 +7299,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7163,8 +7324,7 @@
             "support": {
                 "issues": "https://github.com/phar-io/manifest/issues"
             },
-            "time": "2024-03-03T13:33:53+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-03-03T13:33:53+01:00"
         },
         {
             "name": "phar-io/version",
@@ -7189,6 +7349,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7213,8 +7374,7 @@
             "support": {
                 "issues": "https://github.com/phar-io/version/issues"
             },
-            "time": "2022-02-21T02:04:05+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2022-02-21T02:04:05+01:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -7258,6 +7418,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7279,8 +7440,7 @@
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy"
             },
-            "time": "2026-10-03T16:03:50+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-03T16:03:50+02:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -7310,6 +7470,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7330,8 +7491,7 @@
                 "issues": "https://github.com/sebastianbergmann/php-file-iterator/issues",
                 "security": "https://github.com/sebastianbergmann/php-file-iterator/security/policy"
             },
-            "time": "2026-08-25T16:40:53+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-25T16:40:53+02:00"
         },
         {
             "name": "phpunit/php-invoker",
@@ -7364,6 +7524,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7383,8 +7544,7 @@
                 "issues": "https://github.com/sebastianbergmann/php-invoker/issues",
                 "security": "https://github.com/sebastianbergmann/php-invoker/security/policy"
             },
-            "time": "2025-02-07T05:58:58+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-02-07T05:58:58+01:00"
         },
         {
             "name": "phpunit/php-text-template",
@@ -7414,6 +7574,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7433,8 +7594,7 @@
                 "issues": "https://github.com/sebastianbergmann/php-text-template/issues",
                 "security": "https://github.com/sebastianbergmann/php-text-template/security/policy"
             },
-            "time": "2026-10-03T06:51:29+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-10-03T06:51:29+02:00"
         },
         {
             "name": "phpunit/php-timer",
@@ -7464,6 +7624,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7483,8 +7644,7 @@
                 "issues": "https://github.com/sebastianbergmann/php-timer/issues",
                 "security": "https://github.com/sebastianbergmann/php-timer/security/policy"
             },
-            "time": "2025-02-07T05:59:38+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-02-07T05:59:38+01:00"
         },
         {
             "name": "phpunit/phpunit",
@@ -7545,6 +7705,7 @@
                     "src/Framework/Assert/Functions.php"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7572,8 +7733,7 @@
                     "url": "https://phpunit.de/sponsoring.html"
                 }
             ],
-            "time": "2026-11-19T13:16:09+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-19T13:16:09+01:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -7603,6 +7763,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7619,8 +7780,7 @@
                 "issues": "https://github.com/sebastianbergmann/cli-parser/issues",
                 "security": "https://github.com/sebastianbergmann/cli-parser/security/policy"
             },
-            "time": "2026-05-17T07:29:34+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-17T07:29:34+02:00"
         },
         {
             "name": "sebastian/comparator",
@@ -7657,6 +7817,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7689,8 +7850,7 @@
                 "issues": "https://github.com/sebastianbergmann/comparator/issues",
                 "security": "https://github.com/sebastianbergmann/comparator/security/policy"
             },
-            "time": "2026-05-21T06:45:25+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-21T06:45:25+02:00"
         },
         {
             "name": "sebastian/complexity",
@@ -7721,6 +7881,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7737,8 +7898,7 @@
                 "issues": "https://github.com/sebastianbergmann/complexity/issues",
                 "security": "https://github.com/sebastianbergmann/complexity/security/policy"
             },
-            "time": "2025-02-07T05:55:25+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-02-07T05:55:25+01:00"
         },
         {
             "name": "sebastian/diff",
@@ -7768,6 +7928,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7793,8 +7954,7 @@
                 "issues": "https://github.com/sebastianbergmann/diff/issues",
                 "security": "https://github.com/sebastianbergmann/diff/security/policy"
             },
-            "time": "2026-08-25T17:35:54+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-08-25T17:35:54+02:00"
         },
         {
             "name": "sebastian/environment",
@@ -7827,6 +7987,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7847,8 +8008,7 @@
                 "issues": "https://github.com/sebastianbergmann/environment/issues",
                 "security": "https://github.com/sebastianbergmann/environment/security/policy"
             },
-            "time": "2026-05-25T15:40:20+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-25T15:40:20+02:00"
         },
         {
             "name": "sebastian/exporter",
@@ -7880,6 +8040,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7915,8 +8076,7 @@
                 "issues": "https://github.com/sebastianbergmann/exporter/issues",
                 "security": "https://github.com/sebastianbergmann/exporter/security/policy"
             },
-            "time": "2026-05-20T06:37:17+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-20T06:37:17+02:00"
         },
         {
             "name": "sebastian/global-state",
@@ -7948,6 +8108,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -7966,8 +8127,7 @@
                 "issues": "https://github.com/sebastianbergmann/global-state/issues",
                 "security": "https://github.com/sebastianbergmann/global-state/security/policy"
             },
-            "time": "2026-06-01T17:10:33+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-06-01T17:10:33+02:00"
         },
         {
             "name": "sebastian/lines-of-code",
@@ -7998,6 +8158,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8014,8 +8175,7 @@
                 "issues": "https://github.com/sebastianbergmann/lines-of-code/issues",
                 "security": "https://github.com/sebastianbergmann/lines-of-code/security/policy"
             },
-            "time": "2026-05-19T18:22:07+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-19T18:22:07+02:00"
         },
         {
             "name": "sebastian/object-enumerator",
@@ -8047,6 +8207,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8062,8 +8223,7 @@
                 "issues": "https://github.com/sebastianbergmann/object-enumerator/issues",
                 "security": "https://github.com/sebastianbergmann/object-enumerator/security/policy"
             },
-            "time": "2025-02-07T05:57:48+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-02-07T05:57:48+01:00"
         },
         {
             "name": "sebastian/object-reflector",
@@ -8093,6 +8253,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8108,8 +8269,7 @@
                 "issues": "https://github.com/sebastianbergmann/object-reflector/issues",
                 "security": "https://github.com/sebastianbergmann/object-reflector/security/policy"
             },
-            "time": "2025-02-07T05:58:17+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-02-07T05:58:17+01:00"
         },
         {
             "name": "sebastian/recursion-context",
@@ -8139,6 +8299,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8162,8 +8323,7 @@
                 "issues": "https://github.com/sebastianbergmann/recursion-context/issues",
                 "security": "https://github.com/sebastianbergmann/recursion-context/security/policy"
             },
-            "time": "2025-08-13T06:44:59+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-08-13T06:44:59+02:00"
         },
         {
             "name": "sebastian/type",
@@ -8193,6 +8353,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8209,8 +8370,7 @@
                 "issues": "https://github.com/sebastianbergmann/type/issues",
                 "security": "https://github.com/sebastianbergmann/type/security/policy"
             },
-            "time": "2026-05-20T08:45:45+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-05-20T08:45:45+02:00"
         },
         {
             "name": "sebastian/version",
@@ -8240,6 +8400,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8256,8 +8417,7 @@
                 "issues": "https://github.com/sebastianbergmann/version/issues",
                 "security": "https://github.com/sebastianbergmann/version/security/policy"
             },
-            "time": "2026-11-09T07:30:55+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2026-11-09T07:30:55+01:00"
         },
         {
             "name": "staabm/side-effects-detector",
@@ -8283,6 +8443,7 @@
                     "lib/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -8290,8 +8451,7 @@
             "keywords": [
                 "static analysis"
             ],
-            "time": "2024-10-20T07:08:20+02:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2024-10-20T07:08:20+02:00"
         },
         {
             "name": "theseer/tokenizer",
@@ -8319,6 +8479,7 @@
                     "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -8333,8 +8494,7 @@
             "support": {
                 "issues": "https://github.com/theseer/tokenizer/issues"
             },
-            "time": "2025-12-08T12:19:18+01:00",
-            "notification-url": "https://packagist.org/downloads/"
+            "time": "2025-12-08T12:19:18+01:00"
         }
     ],
     "aliases": [],

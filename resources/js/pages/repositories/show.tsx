@@ -8,6 +8,7 @@ import { CopyButton } from '@/components/copy-button';
 import { EmptyState } from '@/components/empty-state';
 import { FindingsPanel } from '@/components/findings/findings-panel';
 import { LinkManager } from '@/components/link-manager';
+import { McpPanel } from '@/components/mcp-panel';
 import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
 import { EditRepositoryDialog } from '@/components/repository-dialogs';
@@ -21,7 +22,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLivePoll } from '@/hooks/use-live-poll';
 import AppLayout from '@/layouts/app-layout';
-import type { Finding, FindingFilters, Option, Paginated, Profile, Repository, Scan, StatusCounts } from '@/types';
+import type { Finding, FindingFilters, Mcp, Option, Paginated, Profile, Repository, Scan, StatusCounts } from '@/types';
 
 type Props = {
     repository: Repository;
@@ -34,7 +35,8 @@ type Props = {
     allTargets: (Option & { verified: boolean })[];
     credentials: { id: string; name: string; hint: string | null; status: string }[];
     profiles: Profile[];
-    tab: 'findings' | 'scans' | 'targets';
+    mcp: Mcp | null;
+    tab: 'findings' | 'scans' | 'targets' | 'mcp';
 };
 
 export default function RepositoryShow(props: Props) {
@@ -179,6 +181,7 @@ export default function RepositoryShow(props: Props) {
                     <TabsTrigger value="targets">
                         Linked targets <Badge variant="muted" className="h-5 px-1.5 font-mono">{targets.length}</Badge>
                     </TabsTrigger>
+                    {props.mcp && <TabsTrigger value="mcp">MCP</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="findings">
                     <FindingsPanel
@@ -237,6 +240,11 @@ export default function RepositoryShow(props: Props) {
                         )}
                     </Card>
                 </TabsContent>
+                {props.mcp && (
+                    <TabsContent value="mcp">
+                        <McpPanel mcp={props.mcp} />
+                    </TabsContent>
+                )}
             </Tabs>
 
             <StartScanDialog

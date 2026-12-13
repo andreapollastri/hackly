@@ -7,6 +7,7 @@ import { ConfirmAction } from '@/components/confirm-action';
 import { EmptyState } from '@/components/empty-state';
 import { FindingsPanel } from '@/components/findings/findings-panel';
 import { LinkManager } from '@/components/link-manager';
+import { McpPanel } from '@/components/mcp-panel';
 import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
 import { ScansTable } from '@/components/scans/scans-table';
@@ -22,7 +23,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLivePoll } from '@/hooks/use-live-poll';
 import AppLayout from '@/layouts/app-layout';
 import { formatNumber } from '@/lib/format';
-import type { Finding, FindingFilters, Option, Paginated, Profile, Scan, StatusCounts, Target } from '@/types';
+import type { Finding, FindingFilters, Mcp, Option, Paginated, Profile, Scan, StatusCounts, Target } from '@/types';
 
 type Props = {
     target: Target;
@@ -36,7 +37,8 @@ type Props = {
     repositories: { id: string; full_name: string; default_branch: string; is_private: boolean; last_scanned_at: string | null }[];
     allRepositories: Option[];
     profiles: Profile[];
-    tab: 'findings' | 'scans' | 'repositories';
+    mcp: Mcp | null;
+    tab: 'findings' | 'scans' | 'repositories' | 'mcp';
 };
 
 export default function TargetShow(props: Props) {
@@ -192,6 +194,7 @@ export default function TargetShow(props: Props) {
                     <TabsTrigger value="repositories">
                         Linked repositories <Badge variant="muted" className="h-5 px-1.5 font-mono">{repositories.length}</Badge>
                     </TabsTrigger>
+                    {props.mcp && <TabsTrigger value="mcp">MCP</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="findings">
                     <FindingsPanel
@@ -254,6 +257,11 @@ export default function TargetShow(props: Props) {
                         )}
                     </Card>
                 </TabsContent>
+                {props.mcp && (
+                    <TabsContent value="mcp">
+                        <McpPanel mcp={props.mcp} />
+                    </TabsContent>
+                )}
             </Tabs>
 
             <StartScanDialog kind="target" open={dialog === 'scan'} onOpenChange={(open) => !open && setDialog(null)} profiles={profiles} subject={{ id: target.id, name: target.value, linked: repositories.length > 0 }} />

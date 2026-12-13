@@ -20,7 +20,7 @@ import AppLayout from '@/layouts/app-layout';
 type Props = {
     profile: { name: string; email: string };
     twoFactor: { app: boolean; email: boolean; recovery_codes_left: number; setup: { secret: string; qr: string } | null; mail_configured: boolean };
-    tokens: { id: number; name: string; abilities: string; last_used_at: string | null; created_at: string }[];
+    tokens: { id: number; name: string; abilities: string; subject: string | null; last_used_at: string | null; created_at: string }[];
     abilities: { value: string; label: string; description: string }[];
     apiDocs: string;
     passkeys: { id: number; name: string; created_at: string | null; last_used_at: string | null }[];
@@ -395,7 +395,7 @@ function TokensCard({ tokens, abilities, apiDocs, issued, onDismiss }: { tokens:
         <Card id="tokens" className="scroll-mt-20">
             <CardHeader>
                 <CardTitle>API tokens</CardTitle>
-                <CardDescription>Personal tokens for the Hackly API. The secret is shown once and stored only as a hash. Send it as <code className="font-mono">Authorization: Bearer hk_…</code>.</CardDescription>
+                <CardDescription>Personal tokens for the Hackly API and, for AI clients, the MCP server. The secret is shown once and stored only as a hash. Send it as <code className="font-mono">Authorization: Bearer hk_…</code>.</CardDescription>
                 <CardAction className="flex gap-2">
                     <Button variant="ghost" size="sm" asChild>
                         <a href={apiDocs} target="_blank" rel="noopener">
@@ -429,7 +429,8 @@ function TokensCard({ tokens, abilities, apiDocs, issued, onDismiss }: { tokens:
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-sm font-medium">{token.name}</p>
                                     <p className="text-xs text-muted-foreground">
-                                        {token.abilities} · created <RelativeTime value={token.created_at} /> · {token.last_used_at ? <>used <RelativeTime value={token.last_used_at} /></> : 'never used'}
+                                        {token.abilities}
+                                        {token.subject ? `: ${token.subject}` : ''} · created <RelativeTime value={token.created_at} /> · {token.last_used_at ? <>used <RelativeTime value={token.last_used_at} /></> : 'never used'}
                                     </p>
                                 </div>
                                 <Button variant="ghost" size="icon-sm" aria-label={`Revoke ${token.name}`} onClick={() => router.delete(`/profile/tokens/${token.id}`, { preserveScroll: true })}>

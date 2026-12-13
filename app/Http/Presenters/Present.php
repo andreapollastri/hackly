@@ -331,12 +331,55 @@ class Present
      */
     public static function token(PersonalAccessToken $token): array
     {
+        $subject = ApiTokenAbilities::subject($token->abilities ?? []);
+
         return [
             'id' => $token->id,
             'name' => $token->name,
             'abilities' => ApiTokenAbilities::label($token->abilities ?? []),
+            'subject' => match ($subject['kind'] ?? null) {
+                ApiTokenAbilities::REPOSITORY => Repository::query()->whereKey($subject['id'])->value('full_name') ?? 'a deleted repository',
+                ApiTokenAbilities::TARGET => Asset::query()->whereKey($subject['id'])->value('value') ?? 'a deleted target',
+                default => null,
+            },
             'last_used_at' => self::date($token->last_used_at),
             'created_at' => self::date($token->created_at),
+        ];
+    }
+
+    /**
+     * The MCP server of one application, for the MCP tab of its repository or target: the
+     * address bound to it, the address of the workspace, and the person's tokens limited to it.
+     *
+     * @return array<string, mixed>|null null when the MCP server is switched off
+     */
+    public static function mcp(Repository|Asset $subject, User $user): ?array
+    {
+        if (! config('hackly.mcp.enabled', true)) {
+            return null;
+        }
+
+        $kind = $subject instanceof Repository ? ApiTokenAbilities::REPOSITORY : ApiTokenAbilities::TARGET;
+
+        return [
+            'kind' => $kind,
+            'id' => $subject->id,
+            'name' => $subject instanceof Repository ? $subject->full_name : $subject->value,
+            'endpoint' => $subject instanceof Repository ? route('mcp.repository', $subject->id) : route('mcp.target', $subject->id),
+            'workspace_endpoint' => route('mcp'),
+            'linked' => $subject instanceof Repository
+                ? $subject->assets()->orderBy('value')->pluck('value')->all()
+                : $subject->repositories()->orderBy('full_name')->pluck('full_name')->all(),
+            'scans' => (bool) config('hackly.mcp.scans', true),
+            'tokens' => $user->tokens()->latest()->get()
+                ->filter(fn (PersonalAccessToken $token): bool => ApiTokenAbilities::subject($token->abilities ?? []) === ['kind' => $kind, 'id' => $subject->id])
+                ->map(fn (PersonalAccessToken $token): array => [
+                    'id' => $token->id,
+                    'name' => $token->name,
+                    'last_used_at' => self::date($token->last_used_at),
+                ])
+                ->values()
+                ->all(),
         ];
     }
 

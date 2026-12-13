@@ -44,6 +44,7 @@ use App\Domain\Scanning\Services\DnsOwnershipVerifier;
 use App\Domain\Scanning\Services\ScanDispatcher;
 use App\Domain\Scanning\Services\ScannerRegistry;
 use App\Domain\Scanning\Services\TargetGuard;
+use App\Mcp\McpScope;
 use App\Sso\EndProviderSession;
 use App\Updates\Updater;
 use App\Updates\UpdateState;
@@ -58,6 +59,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // One per request: who is calling the MCP server, and what the endpoint is bound to.
+        $this->app->scoped(McpScope::class);
+
         $this->app->singleton(BinaryRunner::class);
         $this->app->singleton(TargetGuard::class);
         $this->app->singleton(DnsOwnershipVerifier::class);
@@ -122,6 +126,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
         });
+
+        // The MCP server, per token owner.
+        RateLimiter::for('mcp', fn (Request $request) => Limit::perMinute(max(1, (int) config('hackly.mcp.per_minute', 120)))->by('mcp|'.($request->user()?->id ?: $request->ip())));
 
         // The second step after the password, by authenticator app, passkey or email.
         RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)->by(($request->session()->get('login.id') ?? '').'|'.$request->ip()));
