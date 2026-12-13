@@ -3,6 +3,17 @@
 All notable changes to Hackly. Releases follow [semantic versioning](https://semver.org/); the updater installs the
 release tags of the stable channel.
 
+## 2.2.0
+
+**MCP server** per repository: an AI client reads a finding, fixes it in your checkout and marks it fixed, with a token that opens that application and nothing else.
+
+### MCP server
+
+- Three addresses: `/mcp/repositories/{id}` (one repository and its linked targets — the one to add in the repository itself), `/mcp/targets/{id}` (one target and its linked repositories) and `/mcp` (the whole workspace).
+- Tools: `list-subjects`, `security-posture`, `list-findings`, `get-finding`, `finding-history`, `prepare-fix`, `update-finding-status`, `list-scans`, `start-scan`; prompts `fix-finding` and `triage`.
+- A status change goes into the audit log under the token owner's name, marked as made from MCP; a fixed finding that a later scan finds again reopens by itself.
+- Tokens for GitHub never leave the server, and the secrets a scanner finds are redacted before they are stored.
+
 ## 2.1.0
 
 Sign-in for teams — single sign-on, passkeys and an audit log — and a new colour. Three new migrations, run by the updater.
