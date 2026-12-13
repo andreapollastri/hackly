@@ -63,7 +63,7 @@
       <h5>Operate</h5>
     <ul><li><a href="/docs/scanner-binaries/">Scanner binaries</a></li><li><a href="/docs/users-and-two-factor/">Users &amp; two-factor</a></li><li><a href="/docs/single-sign-on/">Single sign-on</a></li><li><a href="/docs/audit-log/">Audit log</a></li><li><a href="/docs/notifications-and-digest/">Notifications &amp; digest</a></li><li><a href="/docs/updates/">Updates</a></li><li><a href="/docs/production/">In production</a></li></ul>
       <h5>Reference</h5>
-    <ul><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/api/">API</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/compared/">Compared</a></li></ul>
+    <ul><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/commands/">Commands</a></li><li><a href="/docs/api/">API</a></li><li><a href="/docs/mcp/">MCP server</a></li><li><a href="/docs/security/">Security model</a></li><li><a href="/docs/compared/">Compared</a></li></ul>
   </nav>
 <main id="main">
 <section class="hero">
@@ -182,6 +182,7 @@ curl -s -H &quot;Authorization: Bearer $HACKLY_TOKEN&quot; &quot;https://hackly.
           <li>A fixed finding that comes back reopens; a target finding a later scan no longer sees closes</li>
           <li>Triage many at once, filter, export CSV</li>
           <li>Copy as Markdown or as a prompt for an AI; a public link you can turn off</li>
+          <li>An <a href="/docs/mcp/">MCP server</a> per repository: Claude Code, Cursor or VS Code fix a finding in your checkout and mark it fixed, with a token that opens nothing else</li>
         </ul>
         <a class="more" href="/docs/findings/">Findings and triage <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>

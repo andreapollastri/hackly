@@ -43,6 +43,7 @@
 - **Gentle by default.** Rate limits, jitter, task spacing, quiet hours and cooldowns keep production hosts — and their WAFs — calm.
 - **Open-source scanners, orchestrated.** nmap, Nuclei, OWASP ZAP, Nikto, WPScan, Semgrep, Trivy, Gitleaks, Checkov, Composer audit and OSV, the Laravel checks and [Checkpoint](https://checkpoint.web.ap.it/).
 - **Evidence for the auditor.** A posture grade and twelve packs — DORA, SOC 2, NIS2, ISO 27001, PCI DSS, GDPR and more — scored from scans you already ran. A worksheet, not a certificate.
+- **Fixed where the code is.** An [MCP server](https://hackly.web.ap.it/docs/mcp/) per repository: your AI client reads a finding, fixes it in your checkout and marks it fixed — with a token that opens that application and nothing else.
 - **Yours.** MIT, self-hosted. Findings, raw output and GitHub tokens (encrypted) stay on your server.
 
 ## What’s new in 2.0
@@ -128,6 +129,27 @@ php artisan hackly:token you@example.com --ability=read --name=ci
 ```
 
 `/api/v1` covers targets, repositories, scans, findings, penetration tests, compliance and a **CI gate** (`GET /api/v1/gates/ci?threshold=high&fail=1`). A running Hackly serves its reference at `/api/docs`; see also the [API guide](https://hackly.web.ap.it/docs/api/) and [every command](https://hackly.web.ap.it/docs/commands/).
+
+## MCP server
+
+Hackly speaks the [Model Context Protocol](https://modelcontextprotocol.io/): an AI client reads the findings of an application, fixes them in your checkout, and records what it did.
+
+| Endpoint | Reaches |
+|---|---|
+| `/mcp/repositories/{id}` | One repository and the targets linked to it — the one to add in the repository itself |
+| `/mcp/targets/{id}` | One target and the repositories linked to it |
+| `/mcp` | The whole workspace |
+
+Open the **MCP** tab of a repository, create a token for it (it opens the MCP server for that application and nothing of the REST API) and copy the snippet for your client. For Claude Code, from the root of the repository:
+
+```bash
+claude mcp add --transport http hackly https://hackly.acme.dev/mcp/repositories/$REPOSITORY \
+  --header "Authorization: Bearer $HACKLY_TOKEN"
+```
+
+Then ask in plain words: *what are the open high findings here?*, *fix the most severe one that is reachable from the code*, *triage the unresolved findings*, *what did we fix or dismiss this month, and why?*
+
+Tools: `list-subjects`, `security-posture`, `list-findings`, `get-finding`, `finding-history`, `prepare-fix`, `update-finding-status`, `list-scans`, `start-scan` — and the prompts `fix-finding` and `triage`. A change of status goes into the audit log under the token owner's name, marked as made from MCP; a fixed finding that a later scan finds again reopens by itself. Tokens for GitHub never leave, and the secrets a scanner finds are redacted before they are stored. More in [MCP server](https://hackly.web.ap.it/docs/mcp/).
 
 ## Updates
 

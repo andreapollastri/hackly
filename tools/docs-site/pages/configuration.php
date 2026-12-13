@@ -93,6 +93,12 @@ HACKLY_DB_UPDATE_TIME=03:30         # daily: Nuclei templates, the Trivy databas
 HACKLY_DB_UPDATE_TIMEZONE=
 HACKLY_DB_UPDATE_TIMEOUT=900', 'dotenv') ?>
 
+<h2 id="mcp">The MCP server</h2>
+<p>For AI clients: see <a href="/docs/mcp/">MCP server</a>.</p>
+<?= code('HACKLY_MCP_ENABLED=true             # /mcp, /mcp/repositories/{id}, /mcp/targets/{id}
+HACKLY_MCP_SCANS=true               # a token that can write may start a scan from an AI client
+HACKLY_MCP_PER_MINUTE=120           # requests a minute per person', 'dotenv') ?>
+
 <h2 id="updates">Updates</h2>
 <p>The <code>APP_UPDATE_*</code> settings are on <a href="/docs/updates/#configuration">Updates</a>.</p>
 <?php },

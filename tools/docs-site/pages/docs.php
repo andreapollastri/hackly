@@ -37,6 +37,7 @@ return [
     ['/docs/compliance/', 'Compliance', 'The posture grade and twelve packs, by workspace or by application.'],
     ['/docs/production/', 'In production', 'The worker, the scheduler, Supervisor, mail, the allowlist, updates.'],
     ['/docs/api/', 'API', 'Personal tokens, abilities, the CI gate and the OpenAPI reference.'],
+    ['/docs/mcp/', 'MCP server', 'Your AI client reads the findings of an application, fixes them in the repository and reports back.'],
 ]) ?>
 
 <?= callout('<p><strong>Only scan what you are authorized to assess.</strong> Unauthorized scanning may be illegal where you are, and where the target is. The DNS gate proves that someone controls a domain; it is not a permission, and it does not replace a scoped agreement with whoever owns the host.</p>', 'warn') ?>
