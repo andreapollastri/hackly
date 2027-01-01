@@ -3,6 +3,17 @@
 All notable changes to Hackly. Releases follow [semantic versioning](https://semver.org/); the updater installs the
 release tags of the stable channel.
 
+## 2.2.1
+
+**Security**: the packages Hackly is built on, without the vulnerabilities published for them. Update as soon as you can.
+
+### Security
+
+- **Laravel 13.50**, Guzzle 8.9, `league/commonmark` 2.13, Carbon 3.17, `nette/utils` 4.1.7, `egulias/email-validator` 4.0.7 and the Symfony components on their latest patch.
+- What reads passkeys: `spomky-labs/cbor-php` 3.5.2 and `spomky-labs/pki-framework` 1.7. What reads HTML: `masterminds/html5` 2.15.
+- `composer audit` finds nothing any more. Nothing changes in how Hackly works, and there is nothing to do but update.
+- The tool that draws the images of the documentation moves to `sharp` 0.35. It never runs on your server.
+
 ## 2.2.0
 
 **MCP server** per repository: an AI client reads a finding, fixes it in your checkout and marks it fixed, with a token that opens that application and nothing else.
