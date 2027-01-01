@@ -65,7 +65,7 @@ Coming from 1.x: no data migration — see [Upgrading to 2.0](https://hackly.web
 
 ## Quick start
 
-PHP 8.3+, Composer and git. SQLite by default; MySQL, MariaDB and PostgreSQL work too.
+PHP 8.6 (8.3 or newer), Composer and git. SQLite by default; MySQL, MariaDB and PostgreSQL work too.
 
 ```bash
 git clone https://github.com/andreapollastri/hackly.git && cd hackly

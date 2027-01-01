@@ -138,7 +138,7 @@ file_put_contents($out.'/sitemap.xml', "<?xml version=\"1.0\" encoding=\"UTF-8\"
 file_put_contents($out.'/robots.txt', "User-agent: *\nAllow: /\n\nSitemap: ".SITE."/sitemap.xml\n");
 
 $llms = "# Hackly\n\n> Hackly is an open-source (MIT), self-hosted attack-surface and application security scanner for Laravel teams (andreapollastri/hackly). It scans only what you prove you own: a domain waits for a DNS TXT record, a GitHub repository for a read-only token. Target scans run dig, whois, nmap, Nuclei and OWASP ZAP; repository scans run Semgrep, Trivy, Gitleaks, Checkov, Composer audit and OSV, Composer outdated, the Laravel checks and Checkpoint. A penetration test reuses the standing DNS check; compliance packs (SOC 2, ISO 27001, NIS2, DORA, PCI DSS, GDPR and more) score evidence from those scans. Findings are deduplicated, triaged (open, acknowledged, fixed, false positive) and exported as PDF or Markdown. Laravel 13, Inertia, React and shadcn/ui; one queue worker and the scheduler. Version ".VERSION.".\n\n"
-    .'Install: `'.INSTALL.'` on a server with PHP 8.3+, Composer and git. The whole documentation as one text file: '.SITE."/llms-full.txt\n";
+    .'Install: `'.INSTALL.'` on a server with PHP 8.6 (8.3 or newer), Composer and git. The whole documentation as one text file: '.SITE."/llms-full.txt\n";
 foreach (nav_sections() as $section => $paths) {
     $llms .= "\n## {$section}\n\n";
     foreach ($paths as $p) {

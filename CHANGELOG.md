@@ -14,6 +14,10 @@ release tags of the stable channel.
 - `composer audit` finds nothing any more. Nothing changes in how Hackly works, and there is nothing to do but update.
 - The tool that draws the images of the documentation moves to `sharp` 0.35. It never runs on your server.
 
+### PHP 8.6
+
+- Hackly runs on PHP 8.6, the one the documentation now suggests. 8.3 or newer still works, so an update never stops on the PHP you have. The tests pass on 8.4 and 8.6.
+
 ## 2.2.0
 
 **MCP server** per repository: an AI client reads a finding, fixes it in your checkout and marks it fixed, with a token that opens that application and nothing else.

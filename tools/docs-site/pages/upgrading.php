@@ -36,7 +36,7 @@ php artisan up', 'bash') ?>
 
 <h2 id="check">Three things to check</h2>
 <ol class="numbered">
-  <li><strong>PHP 8.3 or newer</strong> for the user that runs the update and the worker. 2.0 installs on 8.3, 8.4 and 8.5.</li>
+  <li><strong>PHP 8.3 or newer</strong> for the user that runs the update and the worker. 2.0 installs on 8.3 to 8.6.</li>
   <li><strong>Leftovers of Filament.</strong> A git checkout drops the files Filament published (<code>public/css/filament</code>, <code>public/js/filament</code>, <code>public/fonts/filament</code>) by itself. A copy unpacked by hand keeps them: delete them, they are no longer served by anything.</li>
   <li><strong>A custom theme or page</strong> you added to the Filament panel does not carry over: the panel is a different program. Your data does.</li>
 </ol>

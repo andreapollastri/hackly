@@ -376,7 +376,7 @@ URL: https://hackly.web.ap.it/docs/
 
 The Hackly documentation: install it, verify a domain, scan it and its GitHub code, triage findings, run a penetration test, score compliance, and run Hackly in production.
 
-QuickstartPHP 8.3, Composer and git: clone, set up, create a user, install the scanners, start a worker.
+QuickstartPHP 8.6 (8.3 or newer), Composer and git: clone, set up, create a user, install the scanners, start a worker.
  How it worksOne week of a team, screen by screen: from a new domain to a fixed finding.
  Targets & ownershipDomains, the DNS TXT gate, the scanner IP, the allowlist and private addresses.
  ScansQuick, Standard and Deep, what each one runs, modes, limits and reports.
@@ -1238,7 +1238,7 @@ Scans leave from the server’s address: targets must be reachable from it, and 
 
 URL: https://hackly.web.ap.it/docs/quickstart/
 
-Install Hackly: PHP 8.3, Composer and git; composer run setup; the first user; the scanners on Ubuntu; a queue worker under Supervisor and the scheduler; MySQL or PostgreSQL; a deploy with Cipi; the demo workspace.
+Install Hackly: PHP 8.6 (8.3 or newer), Composer and git; composer run setup; the first user; the scanners on Ubuntu; a queue worker under Supervisor and the scheduler; MySQL or PostgreSQL; a deploy with Cipi; the demo workspace.
 
 Click the terminal to skip to the end of a step. The full walkthrough, with MySQL, PostgreSQL and a deploy with Cipi, is in the Quickstart.
 
@@ -1255,7 +1255,7 @@ migrate done
 Requirements
 
 WhatNotes
-PHP8.3 or newerwith the usual Laravel extensions, plus sqlite3, pdo_mysql or pdo_pgsql for your database
+PHP8.6 (8.3 or newer)with the usual Laravel extensions, plus sqlite3, pdo_mysql or pdo_pgsql for your database
 Composer2.xalso used by the repository scanners (composer audit, composer outdated)
 gitany recentfor repository clones and for the updates
 DatabaseSQLite, MySQL, MariaDB or PostgreSQLSQLite is the default and is enough for one team
@@ -1836,7 +1836,7 @@ APP_UPDATE_BACKUP=true
 APP_UPDATE_ASSETS=true
 
 # Empty: found on the PATH (PHP: the one running the update)
-# APP_UPDATE_PHP=/usr/bin/php8.4
+# APP_UPDATE_PHP=/usr/bin/php8.6
 # APP_UPDATE_COMPOSER=/usr/local/bin/composer
 # APP_UPDATE_NPM=/usr/bin/npm
 # APP_UPDATE_GIT=git
@@ -1893,7 +1893,7 @@ Notificationskept, and shown in the new bell
 
 Three things to check
 
- PHP 8.3 or newer for the user that runs the update and the worker. 2.0 installs on 8.3, 8.4 and 8.5.
+ PHP 8.3 or newer for the user that runs the update and the worker. 2.0 installs on 8.3 to 8.6.
 
  Leftovers of Filament. A git checkout drops the files Filament published (public/css/filament, public/js/filament, public/fonts/filament) by itself. A copy unpacked by hand keeps them: delete them, they are no longer served by anything.
 

@@ -10,7 +10,7 @@ return [
     'body' => function () { ?>
 
 <?= cards([
-    ['/docs/quickstart/', 'Quickstart', 'PHP 8.3, Composer and git: clone, set up, create a user, install the scanners, start a worker.', 'terminal'],
+    ['/docs/quickstart/', 'Quickstart', 'PHP 8.6 (8.3 or newer), Composer and git: clone, set up, create a user, install the scanners, start a worker.', 'terminal'],
     ['/docs/how-it-works/', 'How it works', 'One week of a team, screen by screen: from a new domain to a fixed finding.', 'radar'],
     ['/docs/targets/', 'Targets & ownership', 'Domains, the DNS TXT gate, the scanner IP, the allowlist and private addresses.', 'target'],
     ['/docs/scans/', 'Scans', 'Quick, Standard and Deep, what each one runs, modes, limits and reports.', 'zap'],

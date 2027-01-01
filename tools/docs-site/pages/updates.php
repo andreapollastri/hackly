@@ -55,7 +55,7 @@ APP_UPDATE_BACKUP=true
 APP_UPDATE_ASSETS=true
 
 # Empty: found on the PATH (PHP: the one running the update)
-# APP_UPDATE_PHP=/usr/bin/php8.4
+# APP_UPDATE_PHP=/usr/bin/php8.6
 # APP_UPDATE_COMPOSER=/usr/local/bin/composer
 # APP_UPDATE_NPM=/usr/bin/npm
 # APP_UPDATE_GIT=git', 'dotenv') ?>

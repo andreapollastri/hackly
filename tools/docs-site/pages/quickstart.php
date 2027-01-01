@@ -4,7 +4,7 @@ return [
     'path' => '/docs/quickstart/',
     'title' => 'Quickstart',
     'h1' => 'From a clone to your first scan',
-    'description' => 'Install Hackly: PHP 8.3, Composer and git; composer run setup; the first user; the scanners on Ubuntu; a queue worker under Supervisor and the scheduler; MySQL or PostgreSQL; a deploy with Cipi; the demo workspace.',
+    'description' => 'Install Hackly: PHP 8.6 (8.3 or newer), Composer and git; composer run setup; the first user; the scanners on Ubuntu; a queue worker under Supervisor and the scheduler; MySQL or PostgreSQL; a deploy with Cipi; the demo workspace.',
     'lead' => 'Hackly is a Laravel application: a clone, <code>composer run setup</code>, a user, a queue worker and the scheduler. The scanners it drives are separate programs; two scripts install them on Ubuntu.',
     'og' => ['title' => 'From a clone to {your first scan}', 'kicker' => 'Docs · Quickstart'],
     'body' => function () { ?>
@@ -13,7 +13,7 @@ return [
 
 <h2 id="requirements">Requirements</h2>
 <?= table(['', 'What', 'Notes'], [
-    ['PHP', '8.3 or newer', 'with the usual Laravel extensions, plus <code>sqlite3</code>, <code>pdo_mysql</code> or <code>pdo_pgsql</code> for your database'],
+    ['PHP', '8.6 (8.3 or newer)', 'with the usual Laravel extensions, plus <code>sqlite3</code>, <code>pdo_mysql</code> or <code>pdo_pgsql</code> for your database'],
     ['Composer', '2.x', 'also used by the repository scanners (<code>composer audit</code>, <code>composer outdated</code>)'],
     ['git', 'any recent', 'for repository clones and for the updates'],
     ['Database', 'SQLite, MySQL, MariaDB or PostgreSQL', 'SQLite is the default and is enough for one team'],
